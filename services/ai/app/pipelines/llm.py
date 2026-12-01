@@ -201,6 +201,11 @@ def buat_klien_dari_settings() -> LlmKlien:
     provider selain openai gagal-tertutup sampai implementasinya ada,
     bukan diam-diam memanggil OpenAI dengan kunci kosong."""
     s = get_settings()
+    if s.LLM_PROVIDER == "demo":
+        # Impor lokal: `llm_demo` mengimpor `PemakaianLlm` dari berkas ini.
+        from app.pipelines.llm_demo import KlienDemo
+
+        return KlienDemo()
     if s.LLM_PROVIDER == "openai":
         return KlienOpenAI(
             api_key=s.OPENAI_API_KEY, model=s.LLM_MODEL, base_url=s.LLM_BASE_URL

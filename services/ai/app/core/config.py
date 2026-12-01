@@ -32,7 +32,10 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379"
 
     # ── LLM ─────────────────────────────────────────────────────────────
-    LLM_PROVIDER: Literal["openai", "gemini"] = "openai"
+    # `demo` = mode demo (docs/PLAN-RAMPUNG.md): tanpa vendor, keluaran
+    # disusun dari masukan. Ditolak bersamaan dengan kunci vendor asli —
+    # pagar yang sama dengan `pastikanDemoTidakBercampur` di sisi Node.
+    LLM_PROVIDER: Literal["openai", "gemini", "demo"] = "openai"
     OPENAI_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
     LLM_MODEL: str = "gpt-4o"
@@ -44,6 +47,15 @@ class Settings(BaseSettings):
     # jadi nilainya selain bawaan DI TOLAK KERAS saat NODE_ENV=production
     # (audit AI-07 C1).
     LLM_BASE_URL: str = _BAWAAN_LLM_BASE_URL
+
+    @model_validator(mode="after")
+    def _demo_tidak_bercampur(self) -> "Settings":
+        if self.LLM_PROVIDER == "demo" and (self.OPENAI_API_KEY or self.GEMINI_API_KEY):
+            raise ValueError(
+                "LLM_PROVIDER=demo tidak boleh bersamaan dengan OPENAI_API_KEY/GEMINI_API_KEY: "
+                "kosongkan kuncinya, atau pilih provider sungguhan."
+            )
+        return self
 
     @model_validator(mode="after")
     def _llm_base_url_produksi(self) -> "Settings":

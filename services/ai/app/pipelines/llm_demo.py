@@ -1,0 +1,196 @@
+"""Klien LLM MODE DEMO — `docs/PLAN-RAMPUNG.md` §"Mode demo".
+
+Site demo harus bisa dicoba tanpa kunci vendor apa pun. Klien ini memenuhi
+protokol `LlmKlien` yang SAMA dengan `KlienOpenAI`, jadi seluruh jalur di
+sekelilingnya tetap berjalan apa adanya: cache, validasi skema, batas
+token, `validasi_keterlacakan`, skor ATS deterministik, render PDF, dan
+pembukuan `ai_jobs` + hold koin di sisi Node (aturan keras 8 tetap: Node
+memanggil layanan AI, layanan AI memanggil "model").
+
+── Keluarannya disusun DARI masukan ──
+
+Untuk CV, JSON disusun dengan heuristik dari teks sumber yang tertanam di
+permintaan — bukan template berisi nama karangan. Alasannya dua: (1) setiap
+item yang tidak bisa dilacak ke sumber akan DIBUANG `validasi_keterlacakan`,
+jadi template karangan menghasilkan CV kosong; (2) pengguna demo yang
+mengunggah CV-nya sendiri melihat CV-NYA, bukan CV orang lain.
+
+Untuk teks bebas (Prompt Lab, Mastery), keluarannya selalu diawali penanda
+DEMO yang jelas, supaya tidak ada yang mengira ini jawaban model sungguhan.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+
+from app.pipelines.llm import PemakaianLlm
+
+MODEL_DEMO = "demo"
+PENANDA_DEMO = "[DEMO — contoh keluaran, bukan jawaban model AI]"
+
+_PENANDA_SUMBER = "Sumber (teks mentah hasil ekstraksi):\n"
+_HEADER = {
+    "pengalaman": re.compile(r"^(pengalaman|experience|work experience)\b", re.I),
+    "pendidikan": re.compile(r"^(pendidikan|education)\b", re.I),
+    "keterampilan": re.compile(r"^(keterampilan|skills?|keahlian)\b\s*:?\s*", re.I),
+}
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+_TELEPON = re.compile(r"\+?\d[\d \-]{7,}\d")
+_LINKEDIN = re.compile(r"(?:https?://)?(?:www\.)?linkedin\.com/\S+", re.I)
+# "posisi, perusahaan (mulai - selesai). deskripsi" — bentuk `susun_dari_profil`.
+# Pemisah rentang WAJIB berspasi (" - "): tanggal seperti "2024-01" memuat
+# tanda hubung sendiri, dan pemisah tanpa spasi memotongnya di tengah.
+_BARIS_PENGALAMAN = re.compile(r"^(.+?),\s*(.+?)\s*\((.+?)\s+-\s+(.+?)\)(?:\.\s*(.*))?$")
+# "gelar, institusi (mulai - selesai)" — tahun opsional.
+_BARIS_PENDIDIKAN = re.compile(r"^(.+?),\s*(.+?)(?:\s*\((.+?)\))?$")
+
+
+def _perkiraan_token(teks: str) -> int:
+    # Kasar dan cukup: demo tidak membayar siapa pun, tapi kolom token
+    # `ai_jobs` tetap diisi angka masuk akal supaya laporan biaya tidak
+    # menampilkan nol yang terbaca seperti galat pencatatan.
+    return max(1, len(teks) // 4)
+
+
+def _ambil_sumber(permintaan: str) -> str:
+    i = permintaan.find(_PENANDA_SUMBER)
+    return permintaan[i + len(_PENANDA_SUMBER) :] if i >= 0 else permintaan
+
+
+def susun_cv_demo(sumber: str) -> dict[str, object]:
+    """Heuristik deterministik: teks sumber → bentuk `StructuredCV`."""
+    baris = [b.strip() for b in sumber.splitlines() if b.strip()]
+    cv: dict[str, object] = {
+        "nama": None,
+        "headline": None,
+        "ringkasan": None,
+        "kontak": {"email": None, "telepon": None, "linkedin": None},
+        "pengalaman": [],
+        "pendidikan": [],
+        "keterampilan": [],
+        "saran": True,
+    }
+    if not baris:
+        return cv
+
+    teks = "\n".join(baris)
+    kontak = cv["kontak"]
+    assert isinstance(kontak, dict)
+    if m := _EMAIL.search(teks):
+        kontak["email"] = m.group(0)
+    if m := _LINKEDIN.search(teks):
+        kontak["linkedin"] = m.group(0)
+    if m := _TELEPON.search(teks):
+        kontak["telepon"] = m.group(0).strip()
+
+    cv["nama"] = baris[0][:120]
+    bagian = "awal"
+    awal_lain: list[str] = []
+    pengalaman: list[dict[str, object]] = []
+    pendidikan: list[dict[str, object]] = []
+    keterampilan: list[str] = []
+
+    for b in baris[1:]:
+        if _HEADER["keterampilan"].match(b):
+            bagian = "keterampilan"
+            sisa = _HEADER["keterampilan"].sub("", b, count=1)
+            if sisa:
+                keterampilan.extend(_pisah_keterampilan(sisa))
+            continue
+        if _HEADER["pengalaman"].match(b):
+            bagian = "pengalaman"
+            continue
+        if _HEADER["pendidikan"].match(b):
+            bagian = "pendidikan"
+            continue
+
+        if bagian == "pengalaman" and (m := _BARIS_PENGALAMAN.match(b)):
+            selesai = m.group(4).strip()
+            pengalaman.append(
+                {
+                    "posisi": m.group(1).strip(),
+                    "perusahaan": m.group(2).strip(),
+                    "mulai": m.group(3).strip(),
+                    "selesai": None if selesai.lower() == "sekarang" else selesai,
+                    "deskripsi": (m.group(5) or "").strip() or None,
+                }
+            )
+        elif bagian == "pendidikan" and (m := _BARIS_PENDIDIKAN.match(b)):
+            pendidikan.append(
+                {
+                    "gelar": m.group(1).strip(),
+                    "institusi": m.group(2).strip(),
+                    "tahun": (m.group(3) or "").strip() or None,
+                }
+            )
+        elif bagian == "keterampilan":
+            keterampilan.extend(_pisah_keterampilan(b))
+        elif bagian == "awal":
+            awal_lain.append(b)
+
+    # Baris pembuka setelah nama: yang bukan kontak jadi headline, sisanya
+    # ringkasan — urutan yang sama dengan `susun_dari_profil`.
+    tanpa_kontak = [b for b in awal_lain if not (_EMAIL.search(b) or _LINKEDIN.search(b))]
+    if tanpa_kontak:
+        cv["headline"] = tanpa_kontak[0][:200]
+    if len(tanpa_kontak) > 1:
+        cv["ringkasan"] = " ".join(tanpa_kontak[1:])[:1500]
+
+    cv["pengalaman"] = pengalaman
+    cv["pendidikan"] = pendidikan
+    cv["keterampilan"] = keterampilan[:40]
+    return cv
+
+
+def _pisah_keterampilan(teks: str) -> list[str]:
+    return [s.strip() for s in re.split(r"[,;•·|]", teks) if s.strip()][:40]
+
+
+class KlienDemo:
+    """`LlmKlien` tanpa vendor. Deterministik: masukan sama → keluaran sama."""
+
+    @property
+    def model_nama(self) -> str:
+        return MODEL_DEMO
+
+    async def json(self, system: str, user: str, temperature: float) -> tuple[str, PemakaianLlm]:
+        keluaran = json.dumps(susun_cv_demo(_ambil_sumber(user)), ensure_ascii=False)
+        return keluaran, PemakaianLlm(
+            model=MODEL_DEMO,
+            input_tokens=_perkiraan_token(system + user),
+            output_tokens=_perkiraan_token(keluaran),
+        )
+
+    async def teks(
+        self,
+        system: str,
+        user: str,
+        temperature: float,
+        maks_token: int,
+        timeout_detik: float,
+    ) -> tuple[str, PemakaianLlm]:
+        tugas = _bagian(user, "Tugas (task):") or "permintaan Anda"
+        keluaran = (
+            f"{PENANDA_DEMO}\n\n"
+            f"Di mode demo tidak ada model AI yang dipanggil. Untuk tugas “{tugas[:300]}”, "
+            "model sungguhan akan menjawab di sini mengikuti peran, konteks, bentuk keluaran, "
+            "dan batasan yang Anda tulis. Coba ubah salah satu bagian prompt lalu jalankan "
+            "lagi untuk melihat alurnya: koin ditahan, kuota harian berkurang, dan riwayat "
+            "run tercatat persis seperti dengan model sungguhan."
+        )
+        # `maks_token` tetap dihormati — kenop biaya berlaku juga untuk demo.
+        keluaran = keluaran[: max(1, maks_token) * 4]
+        return keluaran, PemakaianLlm(
+            model=MODEL_DEMO,
+            input_tokens=_perkiraan_token(system + user),
+            output_tokens=_perkiraan_token(keluaran),
+        )
+
+
+def _bagian(teks: str, label: str) -> str | None:
+    i = teks.find(label)
+    if i < 0:
+        return None
+    sisa = teks[i + len(label) :].lstrip("\n")
+    return sisa.split("\n\n", 1)[0].strip() or None

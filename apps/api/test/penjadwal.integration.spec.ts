@@ -76,7 +76,7 @@ describe('PenjadwalService terhadap Redis + PostgreSQL nyata (isu #203)', () => 
     expect(JADWAL.length).toBeGreaterThan(0);
   });
 
-  it('sembilan job terdaftar — bertambah berarti penjadwalnya ikut diperbarui', () => {
+  it('sepuluh job terdaftar — bertambah berarti penjadwalnya ikut diperbarui', () => {
     // Angka ditulis di sini DENGAN SENGAJA. `JADWAL` yang bertambah tanpa
     // seseorang menyentuh berkas test ini berarti job baru masuk tanpa ada
     // yang memeriksa iramanya — dan irama adalah hal yang paling mudah
@@ -85,7 +85,10 @@ describe('PenjadwalService terhadap Redis + PostgreSQL nyata (isu #203)', () => 
     // plus ai-reaper #131 plus order-expiry #121), dan penjaga ini yang
     // memberi tahu. Itu persis gunanya: ia menolak daftar yang bertambah
     // tanpa seseorang menyentuh berkas ini.
-    expect(JADWAL).toHaveLength(9);
+    //
+    // 9 → 10: `scan-demo` (mode demo, docs/PLAN-RAMPUNG.md). Iramanya
+    // diperiksa: 5 detik, sama dengan outbox, dan no-op di luar DEMO_MODE.
+    expect(JADWAL).toHaveLength(10);
   });
 
   it('setiap job punya irama positif dan ALASAN tertulis', () => {
