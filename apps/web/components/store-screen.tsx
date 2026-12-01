@@ -14,6 +14,7 @@ import {
   unduhGagal,
   type StoreState,
 } from '@/lib/store-screen';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Etalase Strive Store — ST-02 (PRD §7 E14). Komponen hanya fetch + buka URL;
@@ -23,10 +24,7 @@ import {
  */
 
 export function StoreScreen() {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [state, setState] = useState<StoreState>(mulaiStore);
   const kunciRef = useRef<string | null>(null);

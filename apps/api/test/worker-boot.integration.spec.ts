@@ -105,6 +105,26 @@ async function tungguStatus(id: string, batasMs = 15_000): Promise<string> {
   }
 }
 
+/** Menunggu baris `cv_documents` job ini, atau job berakhir `failed`. */
+async function tungguDokumenCv(jobId: string, batasMs = 15_000): Promise<unknown[]> {
+  const habis = Date.now() + batasMs;
+  for (;;) {
+    const baris = await db
+      .selectFrom('cv_documents')
+      .selectAll()
+      .where('job_id', '=', jobId)
+      .execute();
+    if (baris.length > 0) return baris;
+    const job = await db
+      .selectFrom('ai_jobs')
+      .select('status')
+      .where('id', '=', jobId)
+      .executeTakeFirstOrThrow();
+    if (job.status === 'failed' || Date.now() > habis) return baris;
+    await new Promise((s) => setTimeout(s, 150));
+  }
+}
+
 beforeAll(async () => {
   db = createDatabase(url);
   const probe = createBullConnection(redisUrl);
@@ -198,10 +218,14 @@ describe('MODE=worker — konsumen antrean benar-benar hidup', () => {
 
     // EFEK finalisasi AI-07 — status done tanpa efek-efek ini berarti hook
     // tidak terlihat dispatcher (binding tidak diekspor / salah bentuk).
-    expect(
-      await db.selectFrom('cv_documents').selectAll().where('job_id', '=', id).execute(),
-      'finalisasi ats_cv tidak berjalan',
-    ).toHaveLength(1);
+    //
+    // DITUNGGU, bukan dibaca seketika: dispatcher menulis `done` SEBELUM hook
+    // finalisasi berjalan (urutan yang disengaja — biaya tercatat dulu). Test
+    // yang membaca `cv_documents` tepat setelah `done` balapan dengan hook-nya
+    // sendiri, gagal, lalu `TRUNCATE` test berikutnya menghapus hold yang
+    // sedang di-settle — dan log "Tidak ada hold" yang muncul menunjuk ke
+    // tempat yang salah.
+    expect(await tungguDokumenCv(id), 'finalisasi ats_cv tidak berjalan').toHaveLength(1);
     const settle = await db
       .selectFrom('audit_log')
       .selectAll()

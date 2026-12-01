@@ -21,6 +21,7 @@ import {
   simpanDraf,
   totalRubrik,
 } from '@/lib/review-queue';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Antrean review + form rubrik — PR-03 (Dev B), PRD §7 E11. Bagian dari
@@ -38,10 +39,7 @@ import {
  *   men-disable tombol, tidak pernah memutuskan poin.
  */
 export function ReviewQueueScreen() {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [fase, setFase] = useState<'memuat' | 'gagal' | 'siap'>('memuat');
   const [antrean, setAntrean] = useState<AntreanItem[]>([]);

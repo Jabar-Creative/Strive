@@ -1,6 +1,7 @@
 import { BadRequestException, ForbiddenException, Inject, Injectable } from '@nestjs/common';
 import type { Kysely } from 'kysely';
 
+import { modeDemo } from '../../common/demo';
 import { pastikanTopUpNyala } from '../../common/fitur';
 import { DATABASE, type DB } from '../../infra/kysely';
 import { PricingConfigService } from './pricing-config.service';
@@ -117,7 +118,10 @@ export class CheckoutService {
         amount_idr: paket.amount_idr,
         idempotency_key: input.idempotencyKey,
         status: 'pending',
-        provider: 'midtrans',
+        // `demo` membedakan order mode demo di baris itu sendiri: rute
+        // pelunasan demo hanya mau menyentuh order ber-provider `demo`, jadi
+        // order Midtrans sungguhan tidak pernah bisa dilunasi tombol demo.
+        provider: modeDemo() ? 'demo' : 'midtrans',
       })
       .returningAll()
       .executeTakeFirstOrThrow();

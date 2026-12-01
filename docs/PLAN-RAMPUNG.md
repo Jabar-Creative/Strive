@@ -50,9 +50,13 @@ dengan vendor asli.
 1. API **menolak boot** kalau `DEMO_MODE=true` bersamaan dengan
    `MIDTRANS_IS_PRODUCTION=true` atau kunci vendor asli terisi. Gagal keras
    dan terlihat, bukan diam.
-2. Rute dan halaman bayar demo **tidak terdaftar sama sekali** saat
-   `DEMO_MODE` tidak menyala. Ini lebih kuat daripada rute yang ada tapi
-   menolak.
+2. Di luar `DEMO_MODE`, rute pelunasan demo menjawab **404 `NOT_FOUND`**,
+   kode yang sama dengan rute yang tidak ada. Rencana awalnya "tidak
+   terdaftar sama sekali", tapi `access-matrix.drift.spec.ts` (isu #68)
+   memeriksa matriks akses terhadap rute yang terpasang, dan rute yang
+   muncul-hilang menurut env membuat matriks itu tidak bisa benar di kedua
+   mode sekaligus. Penjaganya test "di luar DEMO_MODE" di
+   `demo-payment.integration.spec.ts`.
 3. Spanduk **"Mode demo"** di setiap layar, dan di laporan scan, CV, dan
    Mastery.
 4. **Database demo tidak pernah dipromosikan menjadi database produksi.**

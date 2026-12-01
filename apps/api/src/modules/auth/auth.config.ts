@@ -199,6 +199,21 @@ export function createAuth(opts: AuthOptions): StriveAuth {
         }
       : {}),
 
+    // Mode demo: lihat `AuthOptions.autoVerifyEmail`. Hook `before`, bukan
+    // UPDATE sesudahnya: nilainya ikut di INSERT yang sama, jadi tidak ada
+    // jendela di mana pengguna demo ada tapi belum terverifikasi.
+    ...(opts.autoVerifyEmail
+      ? {
+          databaseHooks: {
+            user: {
+              create: {
+                before: async (user) => ({ data: { ...user, emailVerified: true } }),
+              },
+            },
+          },
+        }
+      : {}),
+
     advanced: {
       database: {
         // HARUS 'uuid'. Bukan `false`, dan bukan dibiarkan default.

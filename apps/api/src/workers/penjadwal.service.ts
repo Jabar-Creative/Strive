@@ -9,7 +9,7 @@ import { type Job, type Queue, Worker } from 'bullmq';
 
 import { JADWAL_QUEUE, QUEUE, bullConnection } from '../infra/bullmq';
 import { OrderExpiryService } from '../modules/payment';
-import { ScanService } from '../modules/scan';
+import { DemoScanService, ScanService } from '../modules/scan';
 import { AiDispatchService } from './ai-dispatch.service';
 import { LeagueRollupService } from './league-rollup.service';
 import { MetricsService } from './metrics.service';
@@ -94,7 +94,8 @@ export type IdJadwal =
   | 'partition'
   | 'reconcile-balance'
   | 'ai-reaper'
-  | 'order-expiry';
+  | 'order-expiry'
+  | 'scan-demo';
 
 const DETIK = 1_000;
 const MENIT = 60 * DETIK;
@@ -177,6 +178,15 @@ export const JADWAL: readonly JobBerkala[] = [
       'jam akurat dalam satu jam.',
   },
   {
+    id: 'scan-demo',
+    setiapMs: 5 * DETIK,
+    alasan:
+      'Mode demo saja (DEMO_MODE): pengganti vendor plagiarisme yang membawa ' +
+      'scan `queued` ber-provider demo ke `done`. Lima detik sama dengan outbox — ' +
+      'layar antrean K-04 mem-poll lebih jarang dari itu, jadi lebih cepat tidak ' +
+      'terlihat siapa pun. Di luar demo handler-nya kembali seketika tanpa query.',
+  },
+  {
     id: 'reconcile-balance',
     setiapMs: 24 * JAM,
     alasan:
@@ -205,6 +215,7 @@ export class PenjadwalService implements OnApplicationBootstrap, OnApplicationSh
     // permanen. `sapu()` di dispatcher juga memanggil hook `gagal` per baris.
     private readonly aiDispatch: AiDispatchService,
     private readonly orders: OrderExpiryService,
+    private readonly scanDemo: DemoScanService,
   ) {}
 
   /**
@@ -221,6 +232,7 @@ export class PenjadwalService implements OnApplicationBootstrap, OnApplicationSh
       metrics: () => this.metrics.runOnce(),
       'ai-reaper': () => this.aiDispatch.sapu(),
       'order-expiry': () => this.orders.run(),
+      'scan-demo': () => this.scanDemo.runOnce(),
       partition: () => this.partition.run(),
       'reconcile-balance': () => this.reconcile.run(),
     };

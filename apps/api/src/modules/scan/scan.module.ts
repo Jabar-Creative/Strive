@@ -5,6 +5,7 @@ import { WalletModule } from '../wallet';
 
 import { CopyleaksProvider } from './copyleaks.provider';
 import { DocumentUploadService } from './document-upload.service';
+import { DemoScanService } from './demo-scan.service';
 import { PLAGIARISM_PROVIDER } from './plagiarism-provider';
 import { ScanHistoryService } from './scan-history.service';
 import { ScanWebhookController } from './scan-webhook.controller';
@@ -36,11 +37,18 @@ import { ScansController } from './scans.controller';
     DocumentUploadService,
     ScanService,
     ScanHistoryService,
+    DemoScanService,
     // Satu provider aktif per proses. Sekarang Copyleaks, yang GAGAL TERTUTUP
     // selama kredensialnya belum ada (isu #90) — bukan tiruan yang
     // mengembalikan `true` supaya "bisa dites".
     { provide: PLAGIARISM_PROVIDER, useClass: CopyleaksProvider },
   ],
-  exports: [DocumentUploadService, ScanService, ScanHistoryService, PLAGIARISM_PROVIDER],
+  exports: [
+    DocumentUploadService,
+    ScanService,
+    ScanHistoryService,
+    DemoScanService,
+    PLAGIARISM_PROVIDER,
+  ],
 })
 export class ScanModule {}

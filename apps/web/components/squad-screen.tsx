@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ApiError, createApiClient } from '@/lib/api-client';
 import type { SquadInfo, SquadMember } from '@/lib/api-client';
 import { useRealtime } from '@/lib/use-realtime';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Layar squad & papan mingguan — Q-05 (Dev B), PRD §7 E5 + RT-5.
@@ -23,8 +24,8 @@ import { useRealtime } from '@/lib/use-realtime';
 type Fase = 'memuat' | 'gagal' | 'siap' | 'kosong';
 
 export function SquadScreen() {
-  const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
-  const api = useMemo(() => createApiClient({ baseUrl: apiBase }), [apiBase]);
+  const dasarApi = apiBase();
+  const api = useMemo(() => createApiClient({ baseUrl: dasarApi }), [dasarApi]);
 
   const [fase, setFase] = useState<Fase>('memuat');
   const [galat, setGalat] = useState<ApiError | null>(null);
@@ -72,7 +73,7 @@ export function SquadScreen() {
   const squadId = squad?.squad_id ?? null;
   const { mode } = useRealtime({
     squadId,
-    apiBase,
+    apiBase: dasarApi,
     ambil: async () => {
       // squadId null (squad belum termuat): polling-murni tanpa tembakan —
       // mesin tetap terpasang supaya transisi null → id tidak memasang ulang.

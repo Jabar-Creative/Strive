@@ -20,6 +20,7 @@ import {
   pesanGalat,
   type LabState,
 } from '@/lib/prompt-lab';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Layar Prompt Lab — PL-01 + PL-02 (Dev B), PRD §7 E13. Formulir 5 bagian,
@@ -30,10 +31,7 @@ import {
  * input pengguna; catatan audit #239).
  */
 export function PromptLabScreen() {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [state, setState] = useState<LabState>(mulaiLab);
   const kunciRef = useRef<string | null>(null);

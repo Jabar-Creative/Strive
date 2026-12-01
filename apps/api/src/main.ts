@@ -3,7 +3,7 @@ import { json } from 'body-parser';
 import { NestApplication, NestFactory } from '@nestjs/core';
 import { Logger } from '@nestjs/common';
 import { AppModule } from './app.module';
-import { StructuredLogger, appOrigins, headerKeamanan } from './common';
+import { StructuredLogger, appOrigins, headerKeamanan, pastikanDemoTidakBercampur } from './common';
 import { ruteHealthTanpaPrefiks } from './modules/health';
 import { RedisIoAdapter } from './realtime';
 import { WorkerModule } from './workers';
@@ -118,6 +118,9 @@ async function bootstrapWorker(): Promise<void> {
 
 async function bootstrap(): Promise<void> {
   const mode = resolveMode();
+  // Mode demo yang bercampur kredensial vendor asli ditolak SEBELUM modul apa
+  // pun dirakit, untuk kedua mode proses — lihat `common/demo.ts`.
+  pastikanDemoTidakBercampur();
   if (mode === 'worker') {
     await bootstrapWorker();
     return;

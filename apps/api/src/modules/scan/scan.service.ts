@@ -1,5 +1,6 @@
 import { ConflictException, Inject, Injectable, Logger } from '@nestjs/common';
 import { type Kysely, sql } from 'kysely';
+import { modeDemo } from '../../common/demo';
 
 import { DATABASE, type DB } from '../../infra/kysely';
 import { CoinLedgerService, type Trx } from '../wallet';
@@ -22,6 +23,19 @@ export const STALE_HOLD_MINUTES = 30;
  * manusia, bukan lewat formulir Retool.
  */
 export const PROVIDER_DEFAULT = 'copyleaks';
+
+/**
+ * Provider scan MODE DEMO (docs/PLAN-RAMPUNG.md). Nilainya masuk
+ * `plagiarism_scans.provider`, dan itu yang memisahkan skor demo dari cache
+ * dedup: KL-3 mencari hash DAN provider yang sama, jadi skor buatan demo
+ * tidak pernah bisa disalin sebagai hasil sungguhan.
+ */
+export const PROVIDER_DEMO = 'demo';
+
+/** Provider yang dipakai scan BARU di proses ini. */
+export function providerAktif(): string {
+  return modeDemo() ? PROVIDER_DEMO : PROVIDER_DEFAULT;
+}
 
 /** Status yang masih menahan koin. `done`/`failed`/`released` sudah selesai. */
 const STATUS_MENGGANTUNG = ['queued', 'running'] as const;
@@ -182,7 +196,7 @@ export class ScanService {
         .selectFrom('plagiarism_scans')
         .select(['id', 'similarity_score', 'report_key', 'word_count', 'provider_scan_id'])
         .where('document_sha256', '=', doc.sha256)
-        .where('provider', '=', PROVIDER_DEFAULT)
+        .where('provider', '=', providerAktif())
         .where('status', '=', 'done')
         .orderBy('completed_at', 'asc')
         .executeTakeFirst();
@@ -197,7 +211,7 @@ export class ScanService {
           document_sha256: doc.sha256,
           document_key: doc.key,
           filename: input.document.filename,
-          provider: PROVIDER_DEFAULT,
+          provider: providerAktif(),
           status: 'queued',
           cost_coins: harga.scan_cost_coins,
         })
@@ -452,7 +466,7 @@ export class ScanService {
         document_sha256: doc.sha256,
         document_key: doc.key,
         filename: input.document.filename,
-        provider: PROVIDER_DEFAULT,
+        provider: providerAktif(),
         provider_scan_id: asal.provider_scan_id,
         status: 'done',
         cost_coins: harga.scan_cached_cost_coins,

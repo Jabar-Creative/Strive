@@ -84,6 +84,9 @@ export const ACCESS_MATRIX: readonly AccessRule[] = [
   { route: 'GET /wallet', allow: BELAJAR },
   { route: 'GET /wallet/ledger', allow: BELAJAR },
   { route: 'POST /payments/checkout', allow: BELAJAR },
+  // Mode demo (docs/PLAN-RAMPUNG.md): melunasi order demo MILIK SENDIRI lewat
+  // jalur webhook bertanda tangan. Di luar DEMO_MODE service menjawab 404.
+  { route: 'POST /payments/demo/:orderId/complete', allow: BELAJAR },
   {
     route: 'POST /webhooks/copyleaks',
     allow: [],

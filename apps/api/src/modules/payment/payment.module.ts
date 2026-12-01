@@ -6,6 +6,8 @@ import { WalletModule } from '../wallet';
 import { AdminPricingController } from './admin-pricing.controller';
 import { CheckoutController } from './checkout.controller';
 import { CheckoutService } from './checkout.service';
+import { DemoPaymentController } from './demo-payment.controller';
+import { DemoPaymentService } from './demo-payment.service';
 import { OrderReadService } from './order-read.service';
 import { OrdersController } from './orders.controller';
 import { PaymentWebhookController } from './payment-webhook.controller';
@@ -39,6 +41,7 @@ import { PricingController } from './pricing.controller';
     AdminPricingController,
     OrdersController,
     PaymentWebhookController,
+    DemoPaymentController,
   ],
   providers: [
     OrderExpiryService,
@@ -47,6 +50,7 @@ import { PricingController } from './pricing.controller';
     SnapClient,
     OrderReadService,
     PaymentWebhookService,
+    DemoPaymentService,
   ],
   exports: [OrderExpiryService, PricingConfigService, CheckoutService, OrderReadService],
 })

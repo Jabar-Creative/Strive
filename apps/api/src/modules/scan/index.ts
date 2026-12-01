@@ -7,3 +7,4 @@ export * from './copyleaks.provider';
 export * from './scan-webhook.controller';
 export * from './scan-history.service';
 export * from './scans.controller';
+export * from './demo-scan.service';

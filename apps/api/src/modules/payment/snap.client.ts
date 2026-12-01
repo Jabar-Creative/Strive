@@ -1,5 +1,8 @@
 import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 
+import { appOrigins } from '../../common/app-origin';
+import { modeDemo } from '../../common/demo';
+
 export interface SnapOrder {
   orderId: string;
   amountIdr: number;
@@ -48,6 +51,19 @@ export class SnapClient {
   }
 
   async createTransaction(order: SnapOrder): Promise<SnapTransaction> {
+    // Mode demo (docs/PLAN-RAMPUNG.md): tidak ada Midtrans sama sekali. Yang
+    // dikembalikan halaman bayar demo milik web di origin yang SAMA — bukan
+    // "token palsu yang membuka halaman yang tidak ada" (lihat cabang di
+    // bawah): halamannya ada, dan pelunasannya tetap lewat webhook bertanda
+    // tangan (`DemoPaymentService`), bukan dari redirect klien.
+    if (modeDemo()) {
+      const origin = appOrigins()[0] ?? '';
+      return {
+        token: `demo-${order.orderId}`,
+        redirect_url: `${origin}/wallet/topup/demo?order=${encodeURIComponent(order.orderId)}`,
+      };
+    }
+
     if (!this.configured()) {
       // Gagal EKSPLISIT, bukan mengembalikan token palsu. Token palsu akan
       // mengalir ke klien, membuka halaman yang tidak ada, dan gejalanya

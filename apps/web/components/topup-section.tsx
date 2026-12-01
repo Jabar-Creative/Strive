@@ -13,8 +13,10 @@ import {
   paketTiba,
   pilihPaket,
   type TopupState,
-  urlSnapAman,
+  urlBayarAman,
 } from '@/lib/topup';
+import { apiBase } from '@/lib/api-base';
+import { MODE_DEMO } from '@/lib/demo';
 
 /**
  * Seksi top-up di layar dompet — P-04 (PRD §7 E6 + §6.3).
@@ -37,10 +39,10 @@ const rupiah = (idr: number) =>
   }).format(idr);
 
 export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
+  // Halaman bayar demo hidup di origin web ini sendiri; di luar demo null,
+  // dan `urlBayarAman` jadi identik dengan pintu Midtrans-saja yang lama.
+  const originDemo = MODE_DEMO && typeof window !== 'undefined' ? window.location.origin : null;
 
   const [state, setState] = useState<TopupState>(mulaiTopup);
   // Kunci idempoten MILIK PERCOBAAN (PA-3): retry percobaan yang sama kunci
@@ -93,12 +95,12 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
     if (
       state.fase === 'menunggu' &&
       !snapSudahDibukaRef.current &&
-      urlSnapAman(state.redirectUrl)
+      urlBayarAman(state.redirectUrl, originDemo)
     ) {
       snapSudahDibukaRef.current = true;
       window.open(state.redirectUrl, '_blank', 'noopener');
     }
-  }, [state.fase, state.redirectUrl]);
+  }, [state.fase, state.redirectUrl, originDemo]);
 
   const koinMasukRef = useRef(onKoinMasuk);
   koinMasukRef.current = onKoinMasuk;
@@ -161,17 +163,19 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
         <p className="font-medium">Menunggu pembayaran</p>
         <p className="mt-1 text-sm text-ink-500">
           {state.order.coins.toLocaleString('id-ID')} koin · {rupiah(state.order.amountIdr)} —
-          selesaikan QRIS di tab Midtrans yang terbuka.
+          {MODE_DEMO
+            ? 'selesaikan di tab bayar demo yang terbuka (tanpa uang sungguhan).'
+            : 'selesaikan QRIS di tab Midtrans yang terbuka.'}
         </p>
         <p className="mt-2 font-mono text-sm tabular-nums" data-testid="topup-hitungan">
           Batas waktu {mnt}:{String(dtk).padStart(2, '0')}
         </p>
-        {urlSnapAman(state.redirectUrl) ? (
+        {urlBayarAman(state.redirectUrl, originDemo) ? (
           <button
             type="button"
             className="mt-2 rounded-ctl border border-line px-3 py-1.5 text-sm hover:bg-line"
             onClick={() => {
-              if (urlSnapAman(state.redirectUrl))
+              if (urlBayarAman(state.redirectUrl, originDemo))
                 window.open(state.redirectUrl, '_blank', 'noopener');
             }}
           >
