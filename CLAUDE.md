@@ -186,7 +186,7 @@ pnpm dev:ai               # FastAPI
 pnpm lint                 # ESLint seluruh workspace
 pnpm typecheck            # tsc --noEmit seluruh workspace
 pnpm test                 # Vitest unit + integrasi
-pnpm test:e2e             # BELUM ADA — item R-01
+pnpm test:e2e             # R-01: Playwright, butuh stack mode demo menyala — apps/web/e2e/README.md
 pnpm build                # workspace TypeScript. services/ai lewat pytest
 
 cd services/ai && ./.venv/bin/python -m pytest        # macOS / Linux
