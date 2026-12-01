@@ -30,7 +30,8 @@ export type RegisterErrors = Partial<Record<RegisterField, string>>;
 
 /** Ambil pesan issue pertama untuk tiap field — issue kedua field yang sama tidak menambah apa pun. */
 function pesanPerField(
-  issues: readonly { path: (string | number)[]; message: string }[],
+  // zod 4: `path` bertipe PropertyKey[] (boleh symbol), bukan (string | number)[].
+  issues: readonly { path: readonly PropertyKey[]; message: string }[],
 ): Map<string, string> {
   const perField = new Map<string, string>();
   for (const issue of issues) {

@@ -140,6 +140,19 @@ strive-academy/
 
 ### Kepemilikan file
 
+> **Sejak 1 Des 2026 Dev A memegang SELURUH repo** — keputusan Dev A (isu #266,
+> `docs/PLAN-RAMPUNG.md`). Baris "Dev B saja" dan "Dev B menulis" di bawah
+> dipertahankan sebagai sejarah pembagian, tapi tidak lagi menahan siapa pun:
+> `packages/ui`, `packages/contracts`, `apps/web`, dan `services/ai` kini boleh
+> diubah Dev A langsung.
+>
+> **Yang hilang karenanya:** tidak ada lagi PR yang punya reviewer manusia —
+> arah review satu-satunya (Dev A me-review Dev B) ikut habis. Penggantinya
+> tetap yang tiga di bagian DoD (CI, test integrasi terhadap DB sungguhan,
+> membaca ulang secara bermusuhan), ditambah `/code-review` sebelum merge dan
+> sabotase penjaga di setiap jalur uang. Itu lebih lemah daripada mata kedua,
+> dan itu harga yang diketahui.
+
 | Path | Pemilik | Aturan |
 |---|---|---|
 | `db/migrations/` | **Dev A saja** | Dev B mengajukan kebutuhan skema sebagai isu, bukan migrasi tandingan |

@@ -45,7 +45,7 @@ export const notificationSchema = z.object({
   kind: notificationKindSchema,
   title: z.string(),
   body: z.string(),
-  data: z.record(z.unknown()).nullable(),
+  data: z.record(z.string(), z.unknown()).nullable(),
   read_at: isoDateTimeSchema.nullable(),
   sent_at: isoDateTimeSchema.nullable(),
   created_at: isoDateTimeSchema,
