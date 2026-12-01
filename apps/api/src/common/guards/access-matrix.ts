@@ -121,6 +121,8 @@ export const ACCESS_MATRIX: readonly AccessRule[] = [
   { route: 'GET /career/cv/jobs/:id', allow: BELAJAR },
   { route: 'GET /career/prompt-lab/history', allow: BELAJAR },
   { route: 'GET /mastery/sessions', allow: BELAJAR },
+  // MT-8: membuka kembali sesi milik sendiri (kepemilikan di service, 404 untuk orang lain).
+  { route: 'GET /mastery/sessions/:id', allow: BELAJAR },
   { route: 'GET /mentor/queue', allow: KONSOL },
   { route: 'GET /mentor/squads', allow: KONSOL },
   // Superadmin DILARANG di sini: memvalidasi review adalah pekerjaan mentor,

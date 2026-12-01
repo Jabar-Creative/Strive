@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { AiModule, PENYELESAI_JOB_AI } from '../ai';
 import { PaymentModule } from '../payment';
 import { WalletModule } from '../wallet';
+import { InterviewFinalizeService, MasteryModule, StatementFinalizeService } from '../mastery';
 import { KyselyModule } from '../../infra/kysely';
 import { StorageModule } from '../../infra/storage';
 import { CareerController } from './career.controller';
@@ -39,7 +40,7 @@ import { PromptLabService } from './prompt-lab.service';
  * tokennya perlu berevolusi jadi registry pengumpul. Satu penyedia hari ini.
  */
 @Module({
-  imports: [KyselyModule, StorageModule, WalletModule, PaymentModule, AiModule],
+  imports: [KyselyModule, StorageModule, WalletModule, PaymentModule, AiModule, MasteryModule],
   controllers: [CareerController],
   providers: [
     CareerReadService,
@@ -48,8 +49,14 @@ import { PromptLabService } from './prompt-lab.service';
     CvFinalizeService,
     {
       provide: PENYELESAI_JOB_AI,
-      useFactory: (cv: CvFinalizeService) => [cv],
-      inject: [CvFinalizeService],
+      // SATU factory untuk seluruh penyedia: token array yang didaftarkan
+      // dua modul saling menimpa diam-diam. Mastery (MT-02/MT-03) ikut di sini.
+      useFactory: (
+        cv: CvFinalizeService,
+        wawancara: InterviewFinalizeService,
+        statement: StatementFinalizeService,
+      ) => [cv, wawancara, statement],
+      inject: [CvFinalizeService, InterviewFinalizeService, StatementFinalizeService],
     },
   ],
   exports: [CareerReadService, PENYELESAI_JOB_AI],

@@ -20,15 +20,12 @@ type Trx = Transaction<DB>;
  * dan tidak bisa bolong; baris hasil (`prompt_runs`, `cv_documents`) lahir
  * hanya saat sukses — dan baris run yang gagal bahkan dihapus.
  *
- * ── `cv_documents` DIBUANG dari query sejak AI-07 ──
+ * ── `cv_documents` dan `mastery_sessions` DIBUANG dari query ──
  *
- * Dulu ia proxy satu-satunya untuk percobaan CV (CV belum menulis hold apa
- * pun). Sekarang tiap scan CV menulis hold `'ai_job'` SEBELUM LLM dijalankan,
- * jadi mempertahankan sisi cv_documents berarti scan yang BERHASIL terhitung
- * dua kali: sekali sebagai hold, sekali sebagai baris dokumen. Saat Mastery
- * juga berpindah ke hold `'ai_job'`, sisi `mastery_sessions` dibuang dengan
- * alasan yang sama — sampai itu terjadi, sisi itu tetap karena mastery
- * menulis `mastery_sessions` tanpa hold.
+ * Keduanya dulu proxy percobaan untuk fitur yang belum menulis hold. Sejak
+ * AI-07 (CV) dan MT-02/MT-03 (Mastery) setiap percobaan menulis hold
+ * `'ai_job'` SEBELUM LLM dijalankan, jadi mempertahankan sisi tabel hasil
+ * berarti percobaan yang sama terhitung dua kali. Satu sumber: ledger.
  *
  * ── Hari LOKAL pengguna, dihitung di Postgres (aturan keras 5) ──
  *
@@ -46,21 +43,14 @@ export const KUOTA_AI_HARIAN = 10;
 
 export async function pastikanKuotaAi(trx: Trx, userId: string): Promise<void> {
   const r = await sql<{ n: string }>`
-    SELECT (
-      (SELECT count(*) FROM coin_ledger cl
-        JOIN streaks st ON st.user_id = cl.user_id
-        WHERE cl.user_id = s.user_id
-          AND cl.ref_type IN ('prompt_run', 'ai_job')
-          AND cl.entry_type = 'hold'
-          AND (cl.created_at AT TIME ZONE st.timezone)::date
-              = (now() AT TIME ZONE st.timezone)::date)
-    + (SELECT count(*) FROM mastery_sessions ms
-        JOIN streaks st ON st.user_id = ms.user_id
-        WHERE ms.user_id = s.user_id
-          AND (ms.created_at AT TIME ZONE st.timezone)::date
-              = (now() AT TIME ZONE st.timezone)::date)
-    ) AS n
-    FROM streaks s WHERE s.user_id = ${userId}`.execute(trx);
+    SELECT count(*) AS n
+    FROM coin_ledger cl
+    JOIN streaks st ON st.user_id = cl.user_id
+    WHERE cl.user_id = ${userId}
+      AND cl.ref_type IN ('prompt_run', 'ai_job')
+      AND cl.entry_type = 'hold'
+      AND (cl.created_at AT TIME ZONE st.timezone)::date
+          = (now() AT TIME ZONE st.timezone)::date`.execute(trx);
 
   const jumlah = Number(r.rows[0]?.n ?? 0);
   if (jumlah >= KUOTA_AI_HARIAN) {

@@ -20,7 +20,7 @@ import {
 import { PricingConfigService } from '../payment';
 import { CoinLedgerService } from '../wallet';
 
-import { pastikanKuotaAi } from './kuota-ai';
+import { pastikanKuotaAi } from '../ai';
 
 /**
  * `PL-01` sisi Node — `POST /career/prompt-lab/run` (PRD §7 E13, §10.3).

@@ -17,11 +17,10 @@ client = TestClient(app)
 # Empat jalur persis konstanta JALUR_AI di apps/api (isu #132).
 JALUR = ["/v1/cv", "/v1/prompt", "/v1/interview", "/v1/statement"]
 
-# Rute yang masih skeleton AI-01 (503 NOT_IMPLEMENTED). `/v1/prompt` (PL-01)
-# dan `/v1/cv` (AI-07) sudah punya implementasi nyata: dengan input kosong
-# keduanya menjawab 422 VALIDATION_ERROR, bukan 503 — jadi tidak boleh ikut
-# parametrize 503 lagi.
-JALUR_SKELETON = ["/v1/interview", "/v1/statement"]
+# Keempat rute sudah punya implementasi nyata (cv AI-07, prompt PL-01,
+# interview MT-02, statement MT-03): input kosong dijawab 422
+# VALIDATION_ERROR — gagal permanen yang memang benar di sisi Node — bukan
+# 503 skeleton.
 
 BODY = {"job_id": "11111111-1111-4111-8111-111111111111", "input": {}}
 
@@ -45,16 +44,13 @@ def test_skema_bukan_bearer_401(jalur: str) -> None:
     assert hasil.status_code == 401
 
 
-@pytest.mark.parametrize("jalur", JALUR_SKELETON)
-def test_token_benar_bukan_401(jalur: str, token_terpasang: str) -> None:
+@pytest.mark.parametrize("jalur", JALUR)
+def test_token_benar_input_kosong_422(jalur: str, token_terpasang: str) -> None:
     hasil = client.post(
         jalur, json=BODY, headers={"Authorization": f"Bearer {token_terpasang}"}
     )
-    # Skeleton belum mengimplementasikan pekerjaan (AI-02+): 503 sementara,
-    # BUKAN 4xx — 4xx dibaca Node sebagai gagal permanen (isu #132) dan
-    # akan menandai job failed padahal hanya belum ada implementasinya.
-    assert hasil.status_code == 503
-    assert hasil.json()["error"]["code"] == "NOT_IMPLEMENTED"
+    assert hasil.status_code == 422
+    assert hasil.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
 def test_prompt_sudah_diimplementasi_bukan_503(token_terpasang: str) -> None:

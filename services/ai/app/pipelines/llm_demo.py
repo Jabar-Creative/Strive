@@ -155,7 +155,15 @@ class KlienDemo:
         return MODEL_DEMO
 
     async def json(self, system: str, user: str, temperature: float) -> tuple[str, PemakaianLlm]:
-        keluaran = json.dumps(susun_cv_demo(_ambil_sumber(user)), ensure_ascii=False)
+        # Baris `Jenis: …` di awal permintaan memilih skema (app/prompts/mastery.py);
+        # tanpa penanda, permintaan adalah penyusunan CV.
+        if user.startswith("Jenis: interview_feedback"):
+            isi: object = feedback_wawancara_demo(user)
+        elif user.startswith("Jenis: statement_review"):
+            isi = review_statement_demo(user)
+        else:
+            isi = susun_cv_demo(_ambil_sumber(user))
+        keluaran = json.dumps(isi, ensure_ascii=False)
         return keluaran, PemakaianLlm(
             model=MODEL_DEMO,
             input_tokens=_perkiraan_token(system + user),
@@ -194,3 +202,74 @@ def _bagian(teks: str, label: str) -> str | None:
         return None
     sisa = teks[i + len(label) :].lstrip("\n")
     return sisa.split("\n\n", 1)[0].strip() or None
+
+
+# ── Mastery (MT-02/MT-03): umpan balik heuristik DARI isi jawaban ──────────
+
+_KATA_PROGRAM = {
+    "Chevening": ("leader", "network", "uk", "britain", "return"),
+    "LPDP": ("indonesia", "kontribusi", "pulang", "masyarakat", "negara"),
+    "Fulbright": ("culture", "exchange", "us", "america", "ambassador"),
+}
+
+
+def _program(user: str) -> str:
+    m = re.search(r"^Program: (\w+)", user, re.M)
+    return m.group(1) if m else ""
+
+
+def _umpan_balik_satu(jawaban: str, program: str) -> dict[str, list[str]]:
+    kata = jawaban.split()
+    kecil = jawaban.lower()
+    kekuatan: list[str] = []
+    perbaikan: list[str] = []
+    if re.search(r"\d", jawaban):
+        kekuatan.append("Menyebut angka atau waktu konkret — pewawancara bisa menilai skalanya.")
+    else:
+        perbaikan.append("Tambahkan satu angka konkret (jumlah orang, persentase, durasi) untuk menunjukkan skala.")
+    if len(kata) >= 80:
+        kekuatan.append("Panjang jawaban cukup untuk menjelaskan konteks dan tindakan.")
+    else:
+        perbaikan.append("Kembangkan dengan pola situasi–tindakan–hasil; jawaban ini masih di bawah 80 kata.")
+    if any(k in kecil for k in _KATA_PROGRAM.get(program, ())):
+        kekuatan.append(f"Sudah dikaitkan dengan nilai program {program}.")
+    else:
+        perbaikan.append(f"Kaitkan jawaban dengan tujuan program {program} secara eksplisit di kalimat penutup.")
+    if not kekuatan:
+        kekuatan.append("Jawaban langsung menjawab pertanyaan tanpa berputar-putar.")
+    return {"kekuatan": kekuatan[:3], "perbaikan": perbaikan[:3] or ["Tutup dengan rencana atau pelajaran yang ingin kamu bawa."]}
+
+
+def feedback_wawancara_demo(user: str) -> dict[str, object]:
+    program = _program(user)
+    jawaban = re.findall(r"Jawaban \d+:\n(.*?)(?=\n\nPertanyaan \d+:|\Z)", user, re.S)
+    return {
+        "per_jawaban": [_umpan_balik_satu(j.strip(), program) for j in jawaban],
+        "ringkasan": f"{PENANDA_DEMO} Umpan balik disusun aturan sederhana dari jawabanmu, bukan model AI.",
+    }
+
+
+def review_statement_demo(user: str) -> dict[str, object]:
+    program = _program(user)
+    teks = user.split("Draf personal statement:\n", 1)[-1]
+    paragraf = [p for p in teks.split("\n\n") if p.strip()]
+    kata = teks.split()
+    ada_angka = bool(re.search(r"\d", teks))
+    return {
+        "struktur": {
+            "catatan": f"{PENANDA_DEMO} Draf terdiri dari {len(paragraf)} paragraf dan sekitar {len(kata)} kata.",
+            "saran": ["Pastikan paragraf pertama langsung menyebut tujuan studimu."],
+        },
+        "kejelasan": {
+            "catatan": "Kalimat panjang lebih sulit diikuti pembaca seleksi.",
+            "saran": ["Pecah kalimat yang lebih dari 30 kata menjadi dua."],
+        },
+        "bukti": {
+            "catatan": "Ada angka konkret di draf." if ada_angka else "Belum ada angka konkret yang mendukung klaim.",
+            "saran": ["Dukung setiap klaim capaian dengan satu fakta yang bisa diperiksa."],
+        },
+        "kesesuaian_program": {
+            "catatan": f"Program sasaran: {program or 'tidak disebut'}.",
+            "saran": [f"Sebutkan secara eksplisit mengapa {program or 'program ini'} cocok dengan rencanamu."],
+        },
+    }
