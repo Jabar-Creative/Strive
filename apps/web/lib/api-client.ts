@@ -83,6 +83,25 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Satu scan klinik sebagaimana dijawab API (`ScanHistoryService`).
+ * `similarity_score` datang sebagai STRING (kolom `numeric` PostgreSQL) —
+ * pemanggil yang mengubahnya ke angka, tidak pernah diandaikan number.
+ */
+export interface ScanItem {
+  id: string;
+  filename: string;
+  word_count: number | null;
+  status: 'queued' | 'running' | 'done' | 'failed' | 'released';
+  similarity_score: string | number | null;
+  cost_coins: number;
+  from_cache: boolean;
+  error_message: string | null;
+  created_at: string;
+  completed_at: string | null;
+  report_url?: string | null;
+}
+
 export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   body?: unknown;
@@ -211,7 +230,11 @@ export interface SquadMeResponse {
 export function createApiClient(config: ApiClientConfig) {
   async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
     const headers: Record<string, string> = {};
-    if (opts.body !== undefined) headers['content-type'] = 'application/json';
+    // FormData (unggahan klinik) dikirim apa adanya: browser yang menyusun
+    // `content-type: multipart/form-data; boundary=…`, dan menimpanya dengan
+    // JSON — atau menyetelnya sendiri tanpa boundary — merusak unggahannya.
+    const multipart = typeof FormData !== 'undefined' && opts.body instanceof FormData;
+    if (opts.body !== undefined && !multipart) headers['content-type'] = 'application/json';
     if (opts.idempotencyKey) headers['idempotency-key'] = opts.idempotencyKey;
 
     const res = await fetch(`${config.baseUrl}/api/v1${path}`, {
@@ -223,7 +246,12 @@ export function createApiClient(config: ApiClientConfig) {
       // kodenya ada — AC "akurat setelah refresh" bergantung padanya.
       cache: 'no-store',
       headers,
-      body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+      body:
+        opts.body === undefined
+          ? undefined
+          : multipart
+            ? (opts.body as FormData)
+            : JSON.stringify(opts.body),
       signal: opts.signal,
     });
 
@@ -557,6 +585,35 @@ export function createApiClient(config: ApiClientConfig) {
         `/payments/demo/${encodeURIComponent(orderId)}/complete`,
         { method: 'POST', body: { outcome }, signal: opts?.signal },
       );
+    },
+
+    /**
+     * POST /scans (⚡) — `multipart/form-data`, field `file` (PRD §10.3, K-04).
+     * Kunci idempoten MILIK PERCOBAAN: satu berkas yang dipilih = satu kunci,
+     * dikirim ulang apa adanya saat retry jaringan.
+     */
+    unggahScan(berkas: File, idempotencyKey: string, opts?: Pick<RequestOptions, 'signal'>) {
+      const form = new FormData();
+      form.append('file', berkas, berkas.name);
+      return request<ScanItem>('/scans', {
+        method: 'POST',
+        body: form,
+        idempotencyKey,
+        signal: opts?.signal,
+      });
+    },
+
+    /** GET /scans/:id — status + skor + URL laporan (signed, 15 menit). */
+    getScan(scanId: string, opts?: Pick<RequestOptions, 'signal'>) {
+      return request<ScanItem>(`/scans/${encodeURIComponent(scanId)}`, { signal: opts?.signal });
+    },
+
+    /** GET /scans?cursor= — riwayat scan milik sendiri (F-14). */
+    listScans(cursor?: string, opts?: Pick<RequestOptions, 'signal'>) {
+      const q = cursor ? `?cursor=${encodeURIComponent(cursor)}` : '';
+      return request<{ data: ScanItem[]; next_cursor: string | null }>(`/scans${q}`, {
+        signal: opts?.signal,
+      });
     },
 
     /** GET /store/purchases/:id/download — signed URL 15 menit (SR-5). */

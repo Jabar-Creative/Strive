@@ -1,7 +1,13 @@
 import { createHash } from 'node:crypto';
-import { BadRequestException, Injectable, PayloadTooLargeException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  PayloadTooLargeException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 
 import { StorageService, bucketDocuments } from '../../infra/storage';
+import { MAKS_KATA_SCAN, estimasiKata } from './estimasi-kata';
 
 /** KL-1: maksimal 25 MB. Dinyatakan dalam byte supaya tidak ada pembulatan diam-diam. */
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
@@ -23,6 +29,8 @@ export interface StoredDocument {
   bytes: number;
   /** `true` kalau objek dengan hash ini SUDAH ada — tidak ditulis ulang. */
   deduplicated: boolean;
+  /** Estimasi jumlah kata (KL-1/KL-11). `0` = tidak bisa diperkirakan (mis. PDF pindaian). */
+  wordCount: number;
 }
 
 /**
@@ -94,6 +102,19 @@ export class DocumentUploadService {
       });
     }
 
+    // 2b · Panjang (KL-1), SEBELUM storage: dokumen yang ditolak tidak boleh
+    // pernah tersimpan. Ditolak dengan saran memecah, bukan dipotong diam-diam.
+    const wordCount = estimasiKata(doc.buffer, type);
+    if (wordCount > MAKS_KATA_SCAN) {
+      throw new UnprocessableEntityException({
+        error: {
+          code: 'DOCUMENT_TOO_LONG',
+          message: `Dokumen sekitar ${wordCount.toLocaleString('id-ID')} kata melebihi batas ${MAKS_KATA_SCAN.toLocaleString('id-ID')} — pecah per bab lalu periksa terpisah`,
+          details: { words: wordCount, max_words: MAKS_KATA_SCAN },
+        },
+      });
+    }
+
     // 3 · Hash, dari buffer yang sama dengan yang akan disimpan.
     const sha256 = createHash('sha256').update(doc.buffer).digest('hex');
 
@@ -120,6 +141,7 @@ export class DocumentUploadService {
       type,
       bytes: doc.buffer.byteLength,
       deduplicated: sudahAda,
+      wordCount,
     };
   }
 }
