@@ -142,10 +142,10 @@ Status yang sah: `todo` · `in_progress` · `blocked` · `review` · `done`
 | `SA-04` | Dasbor Retool: transaksi, harga, audit, health | A | W8 | 0,5 | `blocked` | — | 2026-09-20 | BLOCKED: butuh langganan Retool (blocker non-kode, `docs/reports/blocker-non-kode.pdf`) — isu #77. AC-nya "superadmin bisa bekerja tanpa membuka database" mustahil tanpa dasbornya. Panel `health` juga menunggu `SA-03`. Yang SUDAH ada: seluruh query-nya di `docs/retool/queries.sql`, diverifikasi berjalan sebagai role `strive_readonly` (6 test integrasi) dan tidak satu pun menyentuh tabel mentah. Saat lisensinya ada, perakitannya setengah jam. |
 | `SA-05` | PATCH /admin/users/:id/role — ubah peran pengguna | A | W7 | 0,5 | `done` | #97 | 2026-09-21 | Butuh kode error baru: `ROLE_CHANGE_FORBIDDEN` ditambahkan ke PRD §10.2 lewat PR TERSENDIRI (#96) sebelum dipakai — yang pertama mengikuti urutan itu. Larangan 'ubah peran sendiri' saja TIDAK cukup: dua superadmin yang saling menurunkan bersamaan menyisakan NOL superadmin, permanen. Diverifikasi merah — tanpa advisory lock hitungannya nol di tengah jendela test. |
 | `R-05` | Cadangan perbaikan bug | AB | W8 | 2 | `todo` | — | — | — |
-| `MT-02` | Wawancara terpandu: bank soal statis + jawaban te… | B | W8 | 1,5 | `done` | PR Mastery | 2026-12-01 | Bank soal 36 pertanyaan (12 × Chevening/LPDP/Fulbright). Feedback per jawaban: kekuatan + perbaikan konkret (skema divalidasi, satu percobaan ulang, jumlah feedback = jumlah jawaban). Jalur uang pola AI-07: users FOR UPDATE → kuota gabungan → ai_jobs → hold `ai_job`, enqueue setelah commit; settle/release lewat hook `PENYELESAI_JOB_AI`. **Penyimpangan AC-MT-1 (tercatat):** hold saat KIRIM, bukan saat sesi dibuka — hold tanpa job menggantung selamanya dan index unik menolak hold ulang (AC-MT-3). **AC-MT-4:** 404 untuk sesi orang lain (pola MT-01), bukan 403. Terbukti di browser (mode demo). |
-| `MT-03` | Review personal statement (LLM terstruktur) | B | W8 | 1 | `done` | PR Mastery | 2026-12-01 | Review empat aspek (struktur, kejelasan, bukti, kesesuaian program), masing-masing catatan + saran. `saran: true` dijamin kode dan DITOLAK finalisasi kalau hilang (MT-5). Hold 500 → settle/release seperti MT-02. Terbukti di browser (mode demo). |
-| `MT-04` | UI kedua modul Mastery | B | W8 | 1 | `done` | PR Mastery | 2026-12-01 | **AC terbukti di browser sungguhan (375px):** draf jawaban tersimpan otomatis — bertahan setelah muat ulang (localStorage, dibungkus try/catch); riwayat sesi dibuka kembali lengkap dengan transkrip dan feedback; label "Saran, bukan penilaian resmi." tampil; biaya di tombol kirim; sesi gagal bisa dikirim ulang. |
-| `R-01` | E2E Playwright: daftar -> belajar -> streak -> to… | B | W8 | 1 | `todo` | — | — | — |
+| `MT-02` | Wawancara terpandu: bank soal statis + jawaban te… | B | W8 | 1,5 | `done` | #271 `8e88250` | 2026-12-01 | Bank soal 36 pertanyaan (12 × Chevening/LPDP/Fulbright). Feedback per jawaban: kekuatan + perbaikan konkret (skema divalidasi, satu percobaan ulang, jumlah feedback = jumlah jawaban). Jalur uang pola AI-07: users FOR UPDATE → kuota gabungan → ai_jobs → hold `ai_job`, enqueue setelah commit; settle/release lewat hook `PENYELESAI_JOB_AI`. **Penyimpangan AC-MT-1 (tercatat):** hold saat KIRIM, bukan saat sesi dibuka — hold tanpa job menggantung selamanya dan index unik menolak hold ulang (AC-MT-3). **AC-MT-4:** 404 untuk sesi orang lain (pola MT-01), bukan 403. Terbukti di browser (mode demo). |
+| `MT-03` | Review personal statement (LLM terstruktur) | B | W8 | 1 | `done` | #271 `8e88250` | 2026-12-01 | Review empat aspek (struktur, kejelasan, bukti, kesesuaian program), masing-masing catatan + saran. `saran: true` dijamin kode dan DITOLAK finalisasi kalau hilang (MT-5). Hold 500 → settle/release seperti MT-02. Terbukti di browser (mode demo). |
+| `MT-04` | UI kedua modul Mastery | B | W8 | 1 | `done` | #271 `8e88250` | 2026-12-01 | **AC terbukti di browser sungguhan (375px):** draf jawaban tersimpan otomatis — bertahan setelah muat ulang (localStorage, dibungkus try/catch); riwayat sesi dibuka kembali lengkap dengan transkrip dan feedback; label "Saran, bukan penilaian resmi." tampil; biaya di tombol kirim; sesi gagal bisa dikirim ulang. |
+| `R-01` | E2E Playwright: daftar -> belajar -> streak -> to… | B | W8 | 1 | `done` | #272 | 2026-12-01 | **Kedua AC terbukti di CI PR #272:** job `e2e` jalan di setiap PR (`pull_request:` tanpa filter) dan selesai **±2 menit** (target <8) — `1 passed (15.9s)` terhadap HASIL BUILD (`node dist/main.js`, `next start`) di atas PostgreSQL/Redis/MinIO sungguhan. Alur PRD §18.3 dalam mode demo: daftar → lesson (saldo naik) → Hub → top-up demo → scan (biaya + estimasi SEBELUM kirim, skor) → dompet (ledger ≥3 entri). Belum jadi required status check — sarannya setelah beberapa PR membuktikannya stabil. |
 
 ### Ringkasan progres
 
@@ -160,11 +160,11 @@ Status yang sah: `todo` · `in_progress` · `blocked` · `review` · `done`
 | | Jumlah | Dev-hari |
 |---|---:|---:|
 | Total | 80 | 78,5 |
-| `done` | 73 | 70,5 |
+| `done` | 74 | 71,5 |
 | `review` | 0 | 0,0 |
 | `in_progress` | 0 | 0,0 |
 | `blocked` | 5 | 5,0 |
-| `todo` | 2 | 3,0 |
+| `todo` | 1 | 2,0 |
 
 ---
 ## Ringkasan per epik
@@ -193,8 +193,8 @@ Status yang sah: `todo` · `in_progress` · `blocked` · `review` · `done`
 | `E12` | International Mastery Track | 4,0 | 4 | 4/4 · **100%** | — |
 | `E13` | Prompt Lab | 1,5 | 2 | 2/2 · **100%** | — |
 | `E9` | Panel Superadmin | 2,5 | 5 | 4/5 · **80%** | 1 |
-| `E10` | Pengerasan & Rilis | 6,0 | 5 | 3/5 · **50%** | — |
-| | **Total** | **78,5** | **80** | **73/80 · 90%** | **5** |
+| `E10` | Pengerasan & Rilis | 6,0 | 5 | 4/5 · **67%** | — |
+| | **Total** | **78,5** | **80** | **74/80 · 91%** | **5** |
 
 ---
 
