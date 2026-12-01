@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { sql, type Kysely } from 'kysely';
 
+import { kunciMidtransDemo, modeDemo } from '../../common/demo';
 import { DATABASE, type DB } from '../../infra/kysely';
 import { CoinLedgerService } from '../wallet';
 import { tandaTanganSah } from './midtrans-signature';
@@ -90,7 +91,14 @@ export class PaymentWebhookService {
     private readonly coins: CoinLedgerService,
   ) {}
 
+  /**
+   * Kunci untuk memeriksa tanda tangan. Di mode demo kunci TURUNAN
+   * (`kunciMidtransDemo`, HMAC dari `AUTH_SECRET`) — gerbang tanda tangannya
+   * tetap sama persis; yang berganti hanya rahasianya. Boot sudah menolak
+   * `MIDTRANS_SERVER_KEY` yang terisi bersamaan dengan mode demo.
+   */
   private get serverKey(): string {
+    if (modeDemo()) return kunciMidtransDemo();
     return process.env['MIDTRANS_SERVER_KEY'] ?? '';
   }
 

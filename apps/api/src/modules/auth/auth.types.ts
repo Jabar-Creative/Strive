@@ -38,6 +38,17 @@ export interface AuthOptions {
    * produksi satu-domain tidak boleh ikut berubah.
    */
   crossSiteCookie?: boolean;
+  /**
+   * Mode demo (docs/PLAN-RAMPUNG.md): pendaftar baru langsung
+   * `email_verified = true`.
+   *
+   * Demo tidak mengirim email sama sekali, dan tanpa ini AU-8 memblokir
+   * top-up untuk SETIAP pengguna demo selamanya — fitur yang justru ingin
+   * dicoba. Yang TIDAK ikut dibuka: reset password. Menampilkan tautan reset
+   * di layar sebagai pengganti email berarti siapa pun bisa mengambil alih
+   * akun siapa pun, jadi tanpa pengirim email ia tetap `RESET_PASSWORD_DISABLED`.
+   */
+  autoVerifyEmail?: boolean;
 }
 
 /** Bentuk minimal pengiriman email yang dibutuhkan auth. */
