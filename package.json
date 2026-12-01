@@ -23,7 +23,7 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --no-bail typecheck",
     "test": "pnpm -r --no-bail test",
-    "test:e2e": "node scripts/not-implemented.mjs test:e2e R-01",
+    "test:e2e": "pnpm --filter @strive/web test:e2e",
     "build": "pnpm -r build",
     "prepare": "husky",
     "audit:kebijakan": "node scripts/audit-deps.mjs"

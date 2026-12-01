@@ -292,6 +292,136 @@ jobs:
   # Nama job ini BELUM masuk status check wajib di branch protection (setelan
   # itu di luar repo). Workflow `CI` yang gagal tetap menahan `workflow_run`
   # deploy. Yang belum tertahan: merge, selama tiga check lama tetap hijau.
+  # R-01 — alur inti PRD §18.3 di browser sungguhan (Playwright), terhadap
+  # stack LENGKAP dalam mode demo: API + worker + layanan AI + web, di atas
+  # PostgreSQL, Redis, dan MinIO sungguhan. Mode demo karena tidak ada vendor
+  # di CI; jalur uangnya sama dengan vendor sungguhan (docs/PLAN-RAMPUNG.md).
+  #
+  # Yang dijalankan adalah HASIL BUILD (`node dist/main.js`, `next start`),
+  # bukan dev server: pola "build hijau tapi rusak saat dijalankan" sudah
+  # lima kali menggigit repo ini, dan dev server tidak pernah menangkapnya.
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: strive
+          POSTGRES_PASSWORD: strive_ci
+          POSTGRES_DB: strive_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U strive -d strive_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://strive:strive_ci@localhost:5432/strive_ci
+      REDIS_URL: redis://localhost:6379
+      S3_ENDPOINT: http://localhost:9000
+      S3_ACCESS_KEY: strive
+      S3_SECRET_KEY: strive_ci_only
+      S3_BUCKET_DOCUMENTS: strive-documents
+      S3_BUCKET_ASSETS: strive-assets
+      AUTH_SECRET: e2e-ci-bukan-rahasia-minimal-tiga-puluh-dua-byte
+      AI_SERVICE_TOKEN: e2e-ci-token-bukan-rahasia
+      AI_SERVICE_URL: http://127.0.0.1:3802
+      DEMO_MODE: 'true'
+      LLM_PROVIDER: demo
+      NEXT_PUBLIC_DEMO_MODE: 'true'
+      NEXT_PUBLIC_API_URL: http://localhost:3801
+      API_URL: http://localhost:3801
+      APP_URL: http://localhost:3800
+      API_PORT: '3801'
+      E2E_BASE_URL: http://localhost:3800
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: services/ai/requirements.txt
+
+      - run: pnpm install --frozen-lockfile
+
+      # Runtime saja (#215) — test Python milik job `ai service · test`.
+      - run: pip install -r requirements.txt
+        working-directory: services/ai
+
+      - name: MinIO + bucket
+        run: |
+          set -euo pipefail
+          docker run -d --name minio -p 9000:9000 \
+            -e MINIO_ROOT_USER=strive -e MINIO_ROOT_PASSWORD=strive_ci_only \
+            chainguard/minio@sha256:bd014394a80898e68c149f2311fdf8d5a2c2f3bb2c33b9327ae6d02b4b065ae1 server /data
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:9000/minio/health/live && break
+            [ "$i" = 60 ] && { echo "::error::MinIO tidak siap"; docker logs minio; exit 1; }
+            sleep 1
+          done
+          export AWS_ACCESS_KEY_ID=strive AWS_SECRET_ACCESS_KEY=strive_ci_only AWS_DEFAULT_REGION=us-east-1
+          for b in strive-documents strive-assets; do
+            aws --endpoint-url http://localhost:9000 s3api create-bucket --bucket "$b" \
+              || aws --endpoint-url http://localhost:9000 s3api head-bucket --bucket "$b"
+          done
+
+      - name: Migrasi + semai
+        run: pnpm db:migrate && pnpm seed
+
+      # Web di-build DENGAN env demo: NEXT_PUBLIC_* di-inline saat build.
+      - name: Build API dan web
+        run: pnpm --filter @strive/api build && pnpm --filter @strive/web build
+
+      - name: Nyalakan stack (hasil build)
+        run: |
+          set -euo pipefail
+          mkdir -p logs
+          (cd apps/api && MODE=api nohup node dist/main.js > ../../logs/api.log 2>&1 &)
+          (cd apps/api && MODE=worker nohup node dist/main.js > ../../logs/worker.log 2>&1 &)
+          (cd services/ai && nohup python -m uvicorn app.main:app --port 3802 > ../../logs/ai.log 2>&1 &)
+          (cd apps/web && nohup npx next start -p 3800 > ../../logs/web.log 2>&1 &)
+          for i in $(seq 1 90); do
+            curl -sf http://localhost:3801/health/ready \
+              && curl -sf http://127.0.0.1:3802/health \
+              && curl -sf -o /dev/null http://localhost:3800/login && break
+            [ "$i" = 90 ] && { echo "::error::stack tidak siap dalam 90 detik"; tail -n 50 logs/*.log; exit 1; }
+            sleep 1
+          done
+
+      - name: Browser Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+
+      - name: E2E (R-01)
+        run: pnpm test:e2e
+
+      - name: Log stack + laporan saat gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-gagal
+          path: |
+            logs/
+            apps/web/playwright-report/
+            apps/web/test-results/
+          retention-days: 7
+
   image:
     name: image runtime
     runs-on: ubuntu-latest

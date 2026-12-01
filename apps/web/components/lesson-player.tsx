@@ -244,6 +244,7 @@ function KartuPilihan({
             key={opsi.id}
             type="button"
             onClick={() => onJawab(opsi.id)}
+            data-testid="opsi-kartu"
             className="min-h-12 w-full rounded-ctl border border-line bg-background px-4 py-3 text-left text-body transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {opsi.text}
