@@ -66,43 +66,93 @@ galat dari daftar putih §10.2.
 **Gerbang:** ketujuh `todo` jadi `done` di papan (kecuali yang terbukti hanya
 bisa ditutup vendor), dan E2E hijau di CI.
 
-## Fase 2 — Infrastruktur (mulai hari 1, paralel dengan Fase 1)
+## Fase 2 — Infrastruktur gratis (mulai hari 1, paralel dengan Fase 1)
+
+**Keputusan 1 Des: hosting gratis penuh, beta tertutup dengan Midtrans
+sandbox, domain dibeli.** Satu-satunya biaya wajib adalah domainnya.
+
+### Kenapa bukan rangkaian free tier serverless
+
+Strive punya tiga proses yang **harus hidup terus**: API (WebSocket di proses
+yang sama), worker (BullMQ, tujuh job berkala, outbox), dan layanan AI. Postgres
+dan Redis-nya juga tidak pernah benar-benar diam. Free tier yang tidur saat sepi
+tidak cocok dengan pola itu:
+
+| Kandidat | Kenapa tidak cocok |
+|---|---|
+| Render free | Web service tidur setelah 15 menit tanpa trafik; WebSocket dan worker ikut mati |
+| Neon free (Postgres) | 100 CU-jam per bulan. Worker yang mem-poll outbox membuat compute tidak pernah turun ke nol; 0,25 CU × 730 jam ≈ 182 CU-jam |
+| Upstash free (Redis) | 500 ribu perintah per bulan. BullMQ, rate limit per request, dan leaderboard akan menghabiskannya dalam hitungan hari |
+| Vercel Hobby (web) | Bukan untuk pemakaian komersial, dan web di domain lain mengembalikan masalah #176 |
+
+### Rekomendasi: satu VM Oracle Cloud Always Free + Cloudflare
+
+| Komponen | Tempat | Catatan |
+|---|---|---|
+| web, api, worker, ai, Postgres 16, Redis 7 | **Satu VM ARM Oracle Always Free**, `docker compose` | Kuota A1 dilaporkan dipotong pada 2026 dari 4 OCPU / 24 GB menjadi **2 OCPU / 12 GB**. Itu masih cukup untuk beta tertutup |
+| TLS dan reverse proxy | Caddy di VM yang sama | Sertifikat otomatis. `app.<domain>` ke web, `api.<domain>` ke API |
+| DNS + proxy | Cloudflare (gratis) | |
+| Object storage | Cloudflare R2 (sudah dipakai staging lama) | Gratis sampai batas tertentu, cukup untuk beta |
+| Backup | `pg_dump` harian ke R2 | Pengganti PITR. **Lebih lemah daripada §19.1**, dan itu harus tertulis |
+| Image | GitHub Actions (runner ARM) → GHCR → SSH `docker compose pull` | Tetap lewat CI. Tidak ada integrasi Git yang melewati gerbang |
+
+**Risiko yang harus diterima dengan sadar:**
+
+- **Reklamasi instance menganggur.** Oracle bisa menghentikan instance Always Free
+  yang CPU persentil ke-95-nya di bawah 20% selama 7 hari. Beta yang sepi
+  masuk kriteria ini. Penangkalnya: upgrade akun ke Pay As You Go (sumber daya
+  Always Free tetap gratis). Pastikan kebijakan ini di dokumen Oracle sebelum
+  mengandalkannya.
+- **Kapasitas ARM di region Singapura sering habis.** Pembuatan instance bisa
+  perlu dicoba berkali-kali.
+- **Build ARM64 belum pernah dibuktikan.** `infra/Dockerfile.*` selama ini
+  dibangun untuk amd64. Dependensi native (`@node-rs/argon2`, paket Python)
+  harus dibuktikan di arm64.
+- **Satu VM berarti satu titik gagal.** Tidak ada staging terpisah: satu
+  environment `beta` merangkap dua peran sampai ada anggaran. PRD §19.1 meminta
+  tiga environment; potongan ini wajib dicatat.
+- Daftar Oracle butuh kartu untuk verifikasi, walau tidak ditagih.
+
+**Cadangan kalau Oracle gagal** (kapasitas, akun ditolak, atau instance
+direklamasi): Railway Hobby sekitar US$5/bulan ditambah pemakaian. Pipeline dan
+config-nya sudah terbukti di 12 dari 13 V.
+
+### Langkah-langkahnya
 
 1. **Domain dengan satu domain induk**: `app.<domain>` untuk web dan
    `api.<domain>` untuk API, cookie `Domain=.<domain>`. Satu langkah ini menutup
    tiga hal: `#176`/`A-04` (middleware web akhirnya melihat cookie),
    `SameSite=None` (`AUTH_COOKIE_CROSS_SITE` dibuang), dan pemblokiran cookie
    pihak ketiga oleh Safari/ITP. Resend juga butuh domain terverifikasi untuk
-   email verifikasi dan reset password.
-2. **Hosting** (rekomendasi: Railway berbayar untuk semuanya). Pipeline,
-   `infra/Dockerfile.*`, dan `infra/railway/*.json` sudah terbukti di 12 dari 13
-   V. Web ikut pindah ke Railway, karena paket Hobby Vercel bukan untuk
-   pemakaian komersial dan web di domain yang sama menyederhanakan langkah 1.
-   Satu project, dua environment: `staging` (kecil) dan `production`.
-3. **Pipeline produksi.** Tambah `deploy-production.yml`, dipicu manual dari tag
-   setelah staging hijau, dengan urutan yang sama: migrasi → cek skema → api,
-   worker, ai → web → smoke. Hidupkan lagi pemicu otomatis `deploy-staging.yml`.
-4. **Data.** Postgres dengan backup/PITR (PRD §19.1 meminta PITR untuk
-   produksi; cek fitur paketnya). Redis `noeviction`. Bucket R2 terpisah per
-   environment.
-5. **`F-05` dibuktikan ulang.** V1–V13 dijalankan di staging baru, termasuk
-   **V13 (rollback terukur)**. Bukti lama tidak otomatis berlaku untuk instance
-   baru. Setelah itu kamu mengumumkan "staging ready", dan baris DoD
-   "ter-deploy ke staging" dikembalikan.
+   email. Nameserver domain diarahkan ke Cloudflare.
+2. **Compose produksi.** `infra/docker-compose.prod.yml` + `Caddyfile`. Port
+   Postgres dan Redis **tidak** dipublikasikan (aturan yang sama dengan
+   `127.0.0.1:` di compose dev). Redis `noeviction`.
+3. **Pipeline.** `deploy-beta.yml`: build image arm64 → GHCR → SSH ke VM →
+   migrasi → cek skema hanya-baca → api, worker, ai → web → smoke. Urutan dan
+   penjaganya diambil dari `deploy-staging.yml`. Secret disimpan di GitHub
+   Environments, tidak di VM image.
+4. **Backup + uji restore.** Backup yang belum pernah di-restore belum terbukti
+   berfungsi.
+5. **`F-05` dibuktikan ulang** di environment `beta`: V1–V13, termasuk
+   **V13 (rollback terukur)**, yang di sini berarti `docker compose` kembali ke
+   tag image sebelumnya. Bukti lama tidak berlaku untuk infra baru. Setelah itu
+   kamu mengumumkan "staging ready", dan baris DoD dikembalikan.
 6. Jadikan `image runtime` required status check (disetujui 5 Okt, belum
    dipasang).
 
-## Fase 3 — Vendor (ajukan hari 1; lead time-nya yang paling panjang)
+## Fase 3 — Vendor (rekomendasi untuk beta gratis)
 
-| Vendor | Membuka | Catatan |
-|---|---|---|
-| Midtrans | `P-02`, top-up sungguhan | Kunci sandbox langsung jadi → `P-02` bisa `done`. Kunci **produksi** butuh verifikasi bisnis, jadi ajukan sekarang |
-| Copyleaks | `K-03`, scan di `K-04` | Tanpa kredensial ia gagal tertutup, jadi klinik tetap aman tapi mati |
-| OpenAI/Gemini | `AI-07`, `MT-02`, `MT-03`, Prompt Lab | Pasang batas pemakaian di sisi vendor + alert biaya (`SA-03`) |
-| Resend | Email verifikasi, reset password, peringatan streak | Butuh domain dari Fase 2 |
-| Retool | `SA-04` | Query siap di `docs/retool/queries.sql`; perakitannya ±30 menit. Cek apakah paket gratisnya cukup |
+| Vendor | Rekomendasi | Membuka | Catatan |
+|---|---|---|---|
+| Midtrans | **Ambil: sandbox** (gratis, langsung jadi) | `P-02` → `done`, top-up bisa dicoba ujung ke ujung | Sesuai keputusan beta sandbox. Kunci produksi baru diajukan saat mau memakai uang sungguhan |
+| Resend | **Ambil: paket gratis** | Email verifikasi, reset password, peringatan streak | Butuh domain. Tanpa Resend, reset password mustahil (pelajaran staging lama) |
+| LLM | **Ambil: berbayar dengan batas kecil** (mis. isi saldo US$5–10 dan pasang hard limit di vendor) | `AI-07`, `MT-02`, `MT-03`, Prompt Lab | Free tier Gemini boleh dipakai untuk pengembangan, **tidak** untuk CV dan personal statement pengguna: di layanan gratis, konten bisa dipakai vendor untuk memperbaiki produknya, sementara PRD §16.2 menggolongkan data itu Sensitif |
+| Retool | **Coba paket gratis** | `SA-04` | Query siap di `docs/retool/queries.sql`. Catatan: Retool cloud perlu menjangkau Postgres di VM, artinya port DB dibuka **hanya** untuk IP Retool, dengan TLS dan role `strive_readonly`. Kalau terasa terlalu berisiko, tunda |
+| Copyleaks | **Lewati dulu** | `K-03` | Tidak ada free tier yang berarti. Klinik tetap dibangun (`K-04`), tapi scan gagal tertutup. Dicatat sebagai potongan v0.1 |
+| Sentry | Opsional, paket gratis | Pelacakan galat (`R-04`) | |
 
-Vendor yang tidak dibeli **tidak menahan rilis**: fiturnya gagal tertutup dan
+Vendor yang tidak diambil **tidak menahan rilis**: fiturnya gagal tertutup dan
 kartunya dicatat sebagai potongan v0.1 secara eksplisit (preseden: #223).
 
 ## Fase 4 — Gerbang rilis dan go-live
@@ -113,30 +163,36 @@ Seluruh gerbang E10 (PRD) wajib terpenuhi:
 - [ ] p95 `/hub` dan leaderboard < 250 ms pada 500 rps, **diulang di infra staging** (`R-02` lulus di lokal)
 - [ ] Checklist §16.1 tuntas: baris ⏸ (TLS 1.3/HSTS, ASVS transport) dibuktikan di domain sungguhan
 - [ ] Retensi 90 hari aktif (#123)
-- [ ] **Rekonsiliasi koin nol selisih 3 hari berturut-turut** di staging (jalankan alur demo lewat API sungguhan tiap hari)
+- [ ] **Rekonsiliasi koin nol selisih 3 hari berturut-turut** di `beta` sebelum undangan dikirim (jalankan alur demo lewat API sungguhan tiap hari)
 - [ ] Alert biaya vendor aktif dan **pernah diuji memicu**
 - [ ] Runbook tiga skenario (`R-04`, sudah ada; baca ulang terhadap infra baru)
 
-Lalu: deploy produksi → smoke → **beta tertutup** (PRD §19.1) → `R-05`
-cadangan bug selama minggu pertama beta.
+Lalu: undangan **beta tertutup** dikirim → `R-05` cadangan bug selama minggu
+pertama beta. Load test 500 rps di satu VM gratis kemungkinan **tidak** lulus;
+hasilnya dicatat apa adanya sebagai batas beta, bukan diakali.
 
 ## Perkiraan kalender
 
 | Minggu | Isi |
 |---|---|
-| 1 | Fase 0 · AI-07 · K-04 · MT-02 · domain + Railway + vendor diajukan |
-| 2 | MT-03 · MT-04 · #123 · R-01 · isu sisa · staging hidup + V1–V13 |
-| 3 | Soak 3 hari (rekonsiliasi) · load test ulang · checklist §16 · produksi · beta |
+| 1 | Fase 0 · AI-07 · K-04 · MT-02 · beli domain · akun Oracle + VM · Midtrans sandbox · Resend |
+| 2 | MT-03 · MT-04 · #123 · R-01 · isu sisa · compose produksi + pipeline arm64 · `beta` hidup + V1–V13 |
+| 3 | Soak 3 hari (rekonsiliasi) · load test · checklist §16 · undangan beta |
 
-Kurang lebih **3 minggu**, dengan syarat keputusan di bawah diambil di hari
-pertama. Yang paling mungkin menggeser jadwal adalah verifikasi Midtrans
-produksi, bukan kode.
+Kurang lebih **3 minggu**. Yang paling mungkin menggeser jadwal adalah
+mendapatkan VM ARM di Oracle, bukan kode.
 
-## Keputusan yang hanya bisa diambil pemilik
+## Yang sudah diputuskan (1 Des)
 
-1. Hosting dan anggaran (rekomendasi: Railway berbayar untuk semuanya).
-2. Domain.
-3. Vendor mana yang dibeli sekarang; sisanya jadi potongan v0.1 yang tertulis.
-4. Produksi langsung memakai uang sungguhan, atau beta tertutup dengan Midtrans
-   sandbox dulu.
-5. `#98`: jenis entri koin untuk pembelian kredit freeze (menyentuh `coin_ledger`).
+- Dev A mengambil alih seluruh sisa pekerjaan.
+- Hosting: gratis penuh (rekomendasi di Fase 2).
+- Domain: dibeli.
+- Rilis: beta tertutup dengan Midtrans sandbox.
+
+## Yang masih menunggu pemilik
+
+1. Setuju rekomendasi Oracle + Cloudflare, termasuk risiko reklamasi dan
+   tanpa staging terpisah?
+2. Setuju rekomendasi vendor di Fase 3?
+3. `#98`: jenis entri koin untuk pembelian kredit freeze (menyentuh `coin_ledger`).
+4. `#123`: kalau retensi 90 hari butuh kolom baru, skemanya disetujui dulu.
