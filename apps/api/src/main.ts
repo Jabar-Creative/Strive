@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { json } from 'body-parser';
 import { NestApplication, NestFactory } from '@nestjs/core';
 import { Logger } from '@nestjs/common';
 import { AppModule } from './app.module';
@@ -17,6 +18,9 @@ import { WorkerModule } from './workers';
  * Worker dipisah dari API karena pekerjaan menit-an tidak boleh menahan koneksi
  * HTTP, dan skalanya independen dari trafik (docs/PRD.md §8.2).
  */
+/** Prefiks rute API — docs/PRD.md §10. Satu konstanta supaya parser CV dan prefiks global tidak menyimpang. */
+const PREFIKS_API = 'api/v1';
+
 type Mode = 'api' | 'worker';
 
 function resolveMode(): Mode {
@@ -55,10 +59,20 @@ async function bootstrapApi(): Promise<void> {
   });
 
   // Batas 11 MB = `cvGenerateRequestSchema.document_base64.max(11_000_000)`
-  // + amplop JSON. urlencoded ikut naik supaya tidak ada rute yang diam-diam
-  // berubah perilaku karena parser bawaannya hilang.
-  app.useBodyParser('json', { limit: '11mb' });
-  app.useBodyParser('urlencoded', { limit: '11mb', extended: true });
+  // + amplop JSON — HANYA untuk rute CV, dipasang lebih dulu sehingga parser
+  // global di bawahnya melewati request yang sudah di-parse (`req._body`).
+  //
+  // Bukan 11 MB untuk semua rute: parsing terjadi SEBELUM guard dan rate
+  // limiter, jadi batas global sebesar itu membuat siapa pun — tanpa sesi —
+  // bisa mengirim JSON 11 MB berulang-ulang ke `/auth/sign-in` dan membakar
+  // CPU sebelum ada yang sempat menolak. Rute CV tidak butuh `rawBody`
+  // (bukan webhook), jadi parser khususnya tidak memasang tangkapan itu.
+  app.use(`/${PREFIKS_API}/career/cv`, json({ limit: '11mb' }));
+
+  // Rute lain: batas bawaan body-parser (100 kb), dengan `rawBody` utuh untuk
+  // tanda tangan webhook Midtrans/Copyleaks.
+  app.useBodyParser('json');
+  app.useBodyParser('urlencoded', { extended: true });
 
   // Prefiks /api/v1 — docs/PRD.md §10. `/health` dikecualikan agar probe
   // orkestrator tidak ikut terpengaruh saat versi API naik.
@@ -67,7 +81,7 @@ async function bootstrapApi(): Promise<void> {
   // `health` saja, jadi `/health/ready` mendarat di `/api/v1/health/ready` —
   // dan seluruh alasan pengecualian ini ada adalah supaya probe orkestrator
   // TIDAK ikut berubah. Lihat `rute-tanpa-prefiks.ts`.
-  app.setGlobalPrefix('api/v1', { exclude: ruteHealthTanpaPrefiks() });
+  app.setGlobalPrefix(PREFIKS_API, { exclude: ruteHealthTanpaPrefiks() });
 
   // Header keamanan §16.1 — DIPASANG SEBELUM rute apa pun, supaya respons
   // galat dan 404 ikut membawanya.

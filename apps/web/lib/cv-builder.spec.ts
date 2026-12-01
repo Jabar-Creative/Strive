@@ -95,6 +95,9 @@ describe('mesin CV — fase percobaan', () => {
       ats_score: 80,
       ats_findings: [],
       pdf_url: 'http://lokal/pdf',
+      // zod 4: field `z.unknown()` WAJIB ada di tipe inferensi (zod 3
+      // menjadikannya opsional). Respons API memang selalu membawanya.
+      structured: null,
     };
     let s = mulaiGenerate(mulaiCv());
     s = jobDiterima(s, 'j-1');

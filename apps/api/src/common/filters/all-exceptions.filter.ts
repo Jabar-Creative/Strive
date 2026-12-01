@@ -59,8 +59,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
       getHeader(n: string): unknown;
     }>();
 
+    const klien = galatParser(exception);
     const status =
-      exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
+      exception instanceof HttpException
+        ? exception.getStatus()
+        : (klien?.status ?? HttpStatus.INTERNAL_SERVER_ERROR);
 
     if (status >= 500) {
       const id = res.getHeader(HEADER_REQUEST_ID);
@@ -84,6 +87,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
  * mengubur `code` yang justru kontraknya.
  */
 function bentukGalat(exception: unknown, status: number): unknown {
+  const klien = galatParser(exception);
+  if (klien) {
+    return { error: { code: klien.code, message: klien.message, details: {} } };
+  }
+
   if (exception instanceof HttpException) {
     const isi = exception.getResponse();
     // Diperiksa bahwa `error` adalah OBJEK ber-`code`, bukan sekadar ada.
@@ -114,6 +122,31 @@ function bentukGalat(exception: unknown, status: number): unknown {
       details: {},
     },
   };
+}
+
+/**
+ * Galat dari body-parser Express — request yang SALAH DARI KLIEN, bukan galat
+ * server.
+ *
+ * body-parser melempar `Error` biasa (bukan `HttpException`) dengan `status`
+ * 4xx dan `type` seperti `entity.too.large` atau `entity.parse.failed`. Tanpa
+ * pengenalan ini keduanya jatuh ke cabang 500 `INTERNAL_ERROR`: klien yang
+ * mengirim JSON rusak diberi tahu server yang rusak, dan setiap kejadian ikut
+ * dilaporkan ke pelacak galat sebagai insiden — persis bahan alarm palsu.
+ *
+ * Yang dikenali hanya galat ber-`type` milik body-parser dengan status 4xx;
+ * galat lain yang kebetulan membawa `status` tetap 500, karena status dari
+ * objek sembarang bukan sesuatu yang layak dipercaya.
+ */
+function galatParser(e: unknown): { status: number; code: string; message: string } | null {
+  if (typeof e !== 'object' || e === null) return null;
+  const { status, type } = e as { status?: unknown; type?: unknown };
+  if (typeof status !== 'number' || status < 400 || status >= 500) return null;
+  if (typeof type !== 'string' || !/^(entity|request|encoding|charset)\./.test(type)) return null;
+  if (status === 413) {
+    return { status, code: 'FILE_TOO_LARGE', message: 'Badan permintaan terlalu besar' };
+  }
+  return { status: 400, code: 'VALIDATION_ERROR', message: 'Badan permintaan tidak sah' };
 }
 
 /** `true` hanya untuk badan yang SUDAH berbentuk `{ error: { code, … } }`. */
