@@ -4,7 +4,12 @@ import { z } from 'zod';
  * UUID — dipakai untuk seluruh primary key / foreign key di response API.
  * `users.id`, `lessons.id`, dst semuanya `uuid PK` (docs/PRD.md §9.3).
  */
-export const uuidSchema = z.string().uuid();
+//
+// `z.guid()`, bukan `z.uuid()`: sejak zod 4 `uuid()` menegakkan bit versi dan
+// varian RFC 9562, sementara zod 3 menerima 8-4-4-4-12 hex apa pun. Kolom
+// `uuid` PostgreSQL juga menerima bentuk apa pun, jadi validasi ketat di sini
+// akan menolak id sah yang dibuat di luar gen_random_uuid() (seed, fixture).
+export const uuidSchema = z.guid();
 
 /**
  * Timestamp ISO 8601 DENGAN offset — docs/PRD.md §10.1 ("Tanggal selalu ISO

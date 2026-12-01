@@ -17,7 +17,7 @@ export const mentorQueueItemSchema = z.object({
   review_id: uuidSchema,
   attempt_id: uuidSchema,
   reviewer_id: uuidSchema,
-  rubric_scores: z.record(z.number()),
+  rubric_scores: z.record(z.string(), z.number()),
   comment: z.string().nullable(),
   weighted_points: z.number(),
   created_at: isoDateTimeSchema,

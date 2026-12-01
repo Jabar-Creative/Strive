@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { localDateSchema } from '../common';
+import { localDateSchema, uuidSchema } from '../common';
 
 /**
  * GET /hub — PRD §10.3: "satu panggilan untuk seluruh layar Hub".
@@ -25,7 +25,7 @@ export const hubQuestSchema = z.object({
 export type HubQuest = z.infer<typeof hubQuestSchema>;
 
 export const hubSquadSchema = z.object({
-  squad_id: z.string().uuid(),
+  squad_id: uuidSchema,
   name: z.string(),
   /** Peringkat pengguna di DALAM squad-nya, 1 = teratas. */
   rank: z.number().int(),
@@ -35,7 +35,7 @@ export const hubSquadSchema = z.object({
 export type HubSquad = z.infer<typeof hubSquadSchema>;
 
 export const hubNextCardSchema = z.object({
-  lesson_id: z.string().uuid(),
+  lesson_id: uuidSchema,
   lesson_title: z.string(),
   track_title: z.string(),
 });

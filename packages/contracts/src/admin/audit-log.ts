@@ -18,8 +18,8 @@ export const auditLogEntrySchema = z.object({
   action: z.string(),
   subject_type: z.string().nullable(),
   subject_id: z.string().nullable(),
-  before: z.record(z.unknown()).nullable(),
-  after: z.record(z.unknown()).nullable(),
+  before: z.record(z.string(), z.unknown()).nullable(),
+  after: z.record(z.string(), z.unknown()).nullable(),
   created_at: isoDateTimeSchema,
 });
 export type AuditLogEntry = z.infer<typeof auditLogEntrySchema>;
