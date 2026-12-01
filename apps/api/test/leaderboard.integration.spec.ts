@@ -3,7 +3,7 @@ import { Kysely, sql } from 'kysely';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { createDatabase, type DB } from '../src/infra/kysely';
-import { createRedis } from '../src/infra/redis';
+import { createRedis, redisSiap } from '../src/infra/redis';
 import { LeaderboardService, LB_TTL_SECONDS, squadKey } from '../src/modules/league';
 
 /**
@@ -37,6 +37,9 @@ beforeAll(async () => {
   lb = new LeaderboardService(db, redis);
   try {
     await db.selectFrom('squads').select('id').limit(1).execute();
+    // Perintah PERTAMA setelah createRedis(): enableOfflineQueue=false menolak,
+    // bukan mengantre, kalau koneksinya belum siap (CLAUDE.md, jebakan emitter).
+    await redisSiap(redis);
     await redis.ping();
     reachable = true;
   } catch {

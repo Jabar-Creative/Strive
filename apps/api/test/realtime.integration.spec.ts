@@ -8,7 +8,7 @@ import { io, type Socket as ClientSocket } from 'socket.io-client';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { KyselyModule, createDatabase, type DB } from '../src/infra/kysely';
-import { RedisModule, createRedis } from '../src/infra/redis';
+import { RedisModule, createRedis, redisSiap } from '../src/infra/redis';
 import { LeaderboardService } from '../src/modules/league';
 import { SquadModule, SquadReadService } from '../src/modules/squad';
 import {
@@ -110,6 +110,9 @@ beforeAll(async () => {
   redis = createRedis(redisUrl);
   try {
     await db.selectFrom('squads').select('id').limit(1).execute();
+    // Perintah PERTAMA setelah createRedis(): enableOfflineQueue=false menolak,
+    // bukan mengantre, kalau koneksinya belum siap (CLAUDE.md, jebakan emitter).
+    await redisSiap(redis);
     await redis.ping();
     reachable = true;
   } catch {

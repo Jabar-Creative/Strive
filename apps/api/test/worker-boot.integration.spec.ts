@@ -66,7 +66,10 @@ async function tungguStatus(id: string, batasMs = 15_000): Promise<string> {
       .select('status')
       .where('id', '=', id)
       .executeTakeFirstOrThrow();
-    if (r.status !== 'queued') return r.status;
+    // Tunggu status AKHIR. `running` berarti konsumennya ADA tapi belum
+    // selesai — berhenti di situ membuat test balapan dengan worker-nya
+    // sendiri dan gagal dengan pesan "tidak punya konsumen" yang menyesatkan.
+    if (r.status !== 'queued' && r.status !== 'running') return r.status;
     if (Date.now() > habis) return r.status;
     await new Promise((s) => setTimeout(s, 150));
   }
