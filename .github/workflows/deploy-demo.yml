@@ -1,0 +1,158 @@
+# Deploy SITE DEMO ke satu VM (Oracle Cloud Always Free, ARM) —
+# docs/PLAN-RAMPUNG.md, langkah lengkap di docs/runbooks/deploy-demo.md.
+#
+# MANUAL saja (workflow_dispatch). Pemicu otomatis dari `main` sengaja belum
+# dipasang: staging lama menunjukkan bahwa pipeline yang merah terus karena
+# servernya mati berhenti dibaca orang (#165). Nyalakan otomatisnya setelah
+# VM terbukti stabil.
+#
+# Tidak ada integrasi Git di VM: yang naik hanya image yang dibangun di sini,
+# dari commit yang lulus CI (CLAUDE.md, "jangan menyambungkan integrasi Git").
+#
+# Secret/variabel di environment GitHub `demo`:
+#   vars.DEMO_HOST              hostname publik (domain atau x-x-x-x.sslip.io)
+#   secrets.DEMO_SSH_HOST       alamat VM
+#   secrets.DEMO_SSH_USER       pengguna SSH (mis. ubuntu)
+#   secrets.DEMO_SSH_KEY        kunci privat SSH khusus deploy
+#   secrets.DEMO_SSH_KNOWN_HOSTS  baris known_hosts VM — DISEMATKAN, bukan
+#                               ssh-keyscan saat deploy (keyscan = percaya
+#                               siapa pun yang menjawab di alamat itu)
+name: Deploy demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Commit, tag, atau branch yang di-deploy'
+        required: true
+        default: main
+
+# Satu deploy pada satu waktu; yang baru menunggu, tidak membatalkan yang jalan.
+concurrency:
+  group: deploy-demo
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  versi:
+    name: tentukan commit
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  image:
+    name: image ${{ matrix.nama }} (arm64)
+    needs: versi
+    # Runner ARM: image dibangun NATIVE untuk VM Ampere, bukan diemulasi QEMU
+    # (lambat, dan dependensi native seperti @node-rs/argon2 diuji di arsitektur
+    # yang sama dengan tempat ia berjalan).
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { nama: api, file: infra/Dockerfile.api, target: runtime }
+          - { nama: migrate, file: infra/Dockerfile.api, target: migrate }
+          - { nama: ai, file: infra/Dockerfile.ai, target: runtime }
+          - { nama: web, file: infra/Dockerfile.web, target: runtime }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.versi.outputs.sha }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          target: ${{ matrix.target }}
+          platforms: linux/arm64
+          push: true
+          tags: ghcr.io/jabar-creative/strive-${{ matrix.nama }}:${{ needs.versi.outputs.sha }}
+          # Web: mode demo dan URL API kosong (= origin yang sama, Caddy)
+          # di-inline SAAT BUILD. Argumen ini diabaikan Dockerfile lain.
+          build-args: |
+            NEXT_PUBLIC_DEMO_MODE=true
+            NEXT_PUBLIC_API_URL=
+          cache-from: type=gha,scope=${{ matrix.nama }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.nama }}
+
+  deploy:
+    name: deploy ke VM
+    needs: [versi, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: demo
+    env:
+      SHA: ${{ needs.versi.outputs.sha }}
+      DEMO_HOST: ${{ vars.DEMO_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.versi.outputs.sha }}
+
+      - name: Kunci SSH (known_hosts disematkan)
+        env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+          KNOWN: ${{ secrets.DEMO_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/demo && chmod 600 ~/.ssh/demo
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+
+      - name: Kirim berkas compose
+        env:
+          HOST: ${{ secrets.DEMO_SSH_HOST }}
+          USER_: ${{ secrets.DEMO_SSH_USER }}
+        run: |
+          set -euo pipefail
+          scp -i ~/.ssh/demo -o StrictHostKeyChecking=yes \
+            infra/demo/docker-compose.yml infra/demo/Caddyfile infra/demo/backup.sh \
+            "$USER_@$HOST:/opt/strive/"
+
+      # Urutan yang sama dengan staging lama: migrasi SEBELUM aplikasi baru
+      # menerima trafik (PRD §19.4). Migrasi gagal = berhenti, tidak ada yang naik.
+      - name: Migrasi lalu naikkan stack
+        env:
+          HOST: ${{ secrets.DEMO_SSH_HOST }}
+          USER_: ${{ secrets.DEMO_SSH_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/demo -o StrictHostKeyChecking=yes "$USER_@$HOST" \
+            "set -eu; cd /opt/strive; \
+             sed -i 's/^TAG=.*/TAG=$SHA/' .env; \
+             docker compose pull; \
+             docker compose run --rm minio-bucket; \
+             docker compose run --rm migrate; \
+             docker compose run --rm migrate node db/seeds/seed-dev.mjs; \
+             docker compose up -d --remove-orphans; \
+             docker compose ps"
+
+      - name: Smoke dari luar
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            if curl -sf "https://$DEMO_HOST/health/ready" | grep -q '"siap"'; then break; fi
+            [ "$i" = 60 ] && { echo "::error::/health/ready tidak siap dalam 5 menit"; exit 1; }
+            sleep 5
+          done
+          curl -sf -o /dev/null "https://$DEMO_HOST/login"
+          echo "Site demo hidup di https://$DEMO_HOST (commit $SHA)"

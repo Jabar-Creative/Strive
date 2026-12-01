@@ -153,6 +153,14 @@ untuk rewrite Next, bukan untuk reverse proxy di depan keduanya.
 **Cadangan kalau Oracle gagal:** Railway Hobby sekitar US$5/bulan ditambah
 pemakaian. Pipeline dan config-nya sudah terbukti di 12 dari 13 V.
 
+### Status (1 Des)
+
+Berkasnya sudah ada: `infra/demo/` (compose, Caddyfile, `env.contoh`,
+`backup.sh`), `.github/workflows/deploy-demo.yml` (manual, image ARM64 native),
+dan `docs/runbooks/deploy-demo.md`. **Yang menahan tinggal VM-nya** (langkah
+1–5 runbook, semuanya butuh manusia: akun Oracle, kartu, DNS, secret GitHub).
+Deploy pertama sekaligus pembuktian build ARM64 dan TLS.
+
 ### Langkah-langkahnya
 
 1. `infra/docker-compose.demo.yml` + `infra/Caddyfile`. Port Postgres, Redis,

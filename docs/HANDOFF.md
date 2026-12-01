@@ -6,7 +6,34 @@
 > (papan) + PR/isu terbuka. Protokol kerja: `AGENTS.md` (sembilan langkah,
 > WAJIB).
 
-## Keadaan sesaat (9 Nov 2026, malam)
+## Keadaan sesaat (1 Des 2026) — BACA INI DULU
+
+**Dev A memegang seluruh repo sejak 1 Des (#266).** Target: **site demo live**
+(semua vendor diganti penyedia demo, hosting gratis). Rencana lengkapnya
+`docs/PLAN-RAMPUNG.md`.
+
+- Papan: **74/80 done**. Sisa: `R-05` (cadangan bug, `todo`) + lima `blocked`
+  (`P-02` Midtrans, `K-03` Copyleaks, `SA-04` Retool, `A-04` dua domain,
+  `F-05` staging). A-04 tertutup dengan sendirinya begitu deploy satu-origin
+  berdiri (Caddy, `infra/demo/`) — buktikan di browser lalu ubah statusnya.
+- Ter-merge 1 Des: #268 (zod 4, kysely 0.29), #267 (AI-07, diambil alih),
+  #269 (mode demo), #270 (K-04), #271 (MT-02/03/04), #272 (R-01 E2E).
+- **Yang menahan "live" tinggal VM** — `docs/runbooks/deploy-demo.md`
+  langkah 1–5 (akun Oracle, kartu, DNS, secret GitHub `demo`) butuh manusia.
+  Workflow `Deploy demo` manual; deploy pertama sekaligus pembuktian build
+  ARM64 + TLS yang belum pernah dijalankan.
+- Penyimpangan AC yang disengaja (tercatat di kode dan PR #271): MT hold saat
+  KIRIM bukan saat buka (AC-MT-1); sesi orang lain 404 bukan 403 (AC-MT-4).
+- Job CI baru `e2e` (±2 menit) belum required status check.
+
+### Lingkungan cloud session (bukan WSL)
+
+Tanpa Docker: PostgreSQL 16 + Redis native di port 55432/56379, S3 = `moto`
+di 59000. tzdata Postgres lokal tanpa nama legacy → satu test
+`Asia/Calcutta` merah HANYA di lokal (CI hijau). Jangan jalankan suite
+integrasi selagi stack e2e (worker) hidup: ia mengambil job milik test.
+
+## Keadaan 9 Nov 2026 (riwayat)
 
 - **PR #267 (AI-07 CV builder, base `main`, branch `ai07-cv-builder`)
   menunggu review Fatihmaull.** Isi: M1-M7 lengkap (guard unggah #207,
