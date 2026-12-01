@@ -1,0 +1,24 @@
+# Satu origin untuk site demo — docs/runbooks/deploy-demo.md.
+#
+# Sertifikat TLS otomatis (Let's Encrypt) untuk {$DEMO_HOST}. Tanpa domain,
+# hostname berbasis IP seperti `203-0-113-7.sslip.io` juga bisa.
+{$DEMO_HOST} {
+	encode zstd gzip
+
+	# API + WebSocket + probe kesehatan → Core API. WebSocket socket.io
+	# diteruskan reverse_proxy apa adanya (Upgrade ditangani otomatis).
+	@api path /api/* /socket.io/* /health /health/*
+	handle @api {
+		reverse_proxy api:3001
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		# HSTS hanya di tepi yang memang selalu HTTPS (§16.1).
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

@@ -16,6 +16,19 @@ COPY packages packages
 COPY apps/api apps/api
 RUN pnpm --filter @strive/api build && pnpm prune --prod
 
+# ── Stage MIGRATE — deploy mode demo (docs/runbooks/deploy-demo.md) ──────
+# Image runtime sengaja tidak memuat `scripts/` maupun `db/`, jadi migrasi
+# dan semai butuh image sendiri. Ditaruh SEBELUM `runtime` supaya target
+# bawaan `docker build` tetap image runtime (job CI `image runtime`).
+# `pg` disematkan ke versi yang sama dengan lockfile; runner migrasi dan
+# semai hanya butuh itu (sisanya modul bawaan Node).
+FROM node:22-alpine AS migrate
+WORKDIR /repo
+RUN npm install --no-save --no-package-lock --omit=dev pg@8.23.0
+COPY scripts scripts
+COPY db db
+CMD ["node", "scripts/db-migrate.mjs"]
+
 FROM node:22-alpine AS runtime
 ENV NODE_ENV=production
 ENV MODE=api

@@ -13,6 +13,7 @@ langkah yang membuat orang mengulanginya terus karena tidak tahu apakah sudah be
 | Vendor scan down | [`vendor-scan-down.md`](vendor-scan-down.md) |
 | Biaya LLM melonjak | [`biaya-llm-melonjak.md`](biaya-llm-melonjak.md) |
 | Rollback staging | [`rollback-staging.md`](rollback-staging.md) |
+| Deploy + rollback site demo (VM Oracle) | [`deploy-demo.md`](deploy-demo.md) |
 
 ## Yang berlaku untuk ketiganya
 

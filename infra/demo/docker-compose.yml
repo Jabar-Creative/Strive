@@ -1,0 +1,163 @@
+# Stack SITE DEMO — docs/PLAN-RAMPUNG.md, docs/runbooks/deploy-demo.md.
+#
+# Satu VM, satu origin: Caddy menyajikan web dan `/api/*` dari host yang
+# SAMA, jadi cookie sesi first-party, CORS tidak ikut campur, dan
+# middleware web melihat sesinya (menutup #176 tanpa subdomain).
+#
+# HANYA Caddy yang membuka port ke luar (80/443). PostgreSQL, Redis, dan
+# MinIO tidak dipublikasikan sama sekali — aturan `127.0.0.1:` di compose dev,
+# satu langkah lebih ketat.
+#
+# Semua rahasia dari `.env` di sebelah berkas ini (lihat `env.contoh`), tidak
+# pernah dari image. Image dari GHCR, tag = sha commit (`TAG`).
+name: strive-demo
+
+x-api-env: &api-env
+  NODE_ENV: production
+  DEMO_MODE: 'true'
+  DATABASE_URL: postgres://strive:${POSTGRES_PASSWORD:?}@postgres:5432/strive
+  REDIS_URL: redis://redis:6379
+  AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET wajib, minimal 32 byte}
+  # API_URL di sini = URL PUBLIK API (Better-Auth menyusun tautan dengannya).
+  API_URL: https://${DEMO_HOST:?}
+  APP_URL: https://${DEMO_HOST:?}
+  # Tepat SATU proxy tepercaya di depan API: Caddy.
+  TRUST_PROXY_HOPS: '1'
+  S3_ENDPOINT: http://minio:9000
+  S3_REGION: us-east-1
+  S3_ACCESS_KEY: ${MINIO_USER:?}
+  S3_SECRET_KEY: ${MINIO_PASSWORD:?}
+  S3_BUCKET_DOCUMENTS: strive-documents
+  S3_BUCKET_ASSETS: strive-assets
+  AI_SERVICE_URL: http://ai:8000
+  AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?}
+  LOG_FORMAT: json
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: strive
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: strive
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U strive -d strive']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # noeviction: Redis menyimpan antrean BullMQ — kunci yang diusir diam-diam
+    # adalah job yang hilang diam-diam (sama dengan staging lama).
+    command: ['redis-server', '--maxmemory-policy', 'noeviction', '--appendonly', 'yes']
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: chainguard/minio@sha256:bd014394a80898e68c149f2311fdf8d5a2c2f3bb2c33b9327ae6d02b4b065ae1
+    restart: unless-stopped
+    command: ['server', '/data']
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:?}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:?}
+    volumes: [miniodata:/data]
+
+  # Sekali jalan: membuat bucket privat. Idempoten.
+  #   docker compose run --rm minio-bucket
+  minio-bucket:
+    image: amazon/aws-cli:2.22.35
+    depends_on: [minio]
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:?}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:?}
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        for i in $$(seq 1 60); do aws --endpoint-url http://minio:9000 s3api list-buckets >/dev/null 2>&1 && break; sleep 1; done
+        for b in strive-documents strive-assets; do
+          aws --endpoint-url http://minio:9000 s3api head-bucket --bucket $$b 2>/dev/null \
+            || aws --endpoint-url http://minio:9000 s3api create-bucket --bucket $$b
+        done
+    restart: 'no'
+    profiles: [setup]
+
+  # Sekali jalan, SEBELUM api naik:  docker compose run --rm migrate
+  # Semai (pricing, track contoh, store): docker compose run --rm migrate node db/seeds/seed-dev.mjs
+  migrate:
+    image: ghcr.io/jabar-creative/strive-migrate:${TAG:?TAG wajib diisi (sha commit)}
+    environment:
+      DATABASE_URL: postgres://strive:${POSTGRES_PASSWORD:?}@postgres:5432/strive
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: 'no'
+    profiles: [setup]
+
+  api:
+    image: ghcr.io/jabar-creative/strive-api:${TAG:?}
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      MODE: api
+      API_PORT: '3001'
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    image: ghcr.io/jabar-creative/strive-api:${TAG:?}
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      MODE: worker
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  ai:
+    image: ghcr.io/jabar-creative/strive-ai:${TAG:?}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      LLM_PROVIDER: demo
+      REDIS_URL: redis://redis:6379
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?}
+
+  web:
+    image: ghcr.io/jabar-creative/strive-web:${TAG:?}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: '3000'
+      # API_URL di sini = alamat INTERNAL API untuk middleware Next yang
+      # memanggil /me di sisi server. Arti yang berbeda dengan API_URL di api.
+      API_URL: http://api:3001
+    depends_on: [api]
+
+  caddy:
+    image: caddy:2.8.4-alpine
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    environment:
+      DEMO_HOST: ${DEMO_HOST:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [api, web]
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  caddydata:
+  caddyconfig:
