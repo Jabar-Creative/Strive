@@ -1,8 +1,8 @@
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, NotFoundException, Param, Query, UseGuards } from '@nestjs/common';
 
 import { CurrentUserId, Roles, RolesGuard, SessionGuard } from '../../common/guards';
 import type { HistoryPage } from '../../common/cursor';
-import { type MasterySessionSummary, MasteryService } from './mastery.service';
+import { type MasterySession, type MasterySessionSummary, MasteryService } from './mastery.service';
 
 /**
  * `GET /mastery/sessions` — PRD §10.3, item `F-14`.
@@ -40,5 +40,18 @@ export class MasteryController {
     @Query('limit') limit?: string,
   ): Promise<HistoryPage<MasterySessionSummary>> {
     return this.mastery.historyFor(userId, { cursor, limit });
+  }
+
+  /** `MT-8`: membuka kembali sesi MILIK SENDIRI — transkrip + feedback lengkap. */
+  @Get(':id')
+  async detail(@CurrentUserId() userId: string, @Param('id') id: string): Promise<MasterySession> {
+    // Bentuk uuid diperiksa dulu: Postgres melempar untuk string sembarang,
+    // dan itu 500, bukan 404.
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      throw new NotFoundException({
+        error: { code: 'NOT_FOUND', message: 'Sesi tidak ditemukan', details: {} },
+      });
+    }
+    return this.mastery.byId(userId, id);
   }
 }

@@ -7,6 +7,7 @@ import {
   PartitionService,
   WorkerModule,
 } from '../src/workers';
+import { PENYELESAI_JOB_AI, type PenyelesaiJobAi } from '../src/modules/ai';
 
 /**
  * `MODE=worker` adalah SEPARUH deployment — PRD §8.1, "satu image, dua peran".
@@ -35,6 +36,20 @@ describe('WorkerModule', () => {
     // `Q-03` mengimpor `LeagueModule` — modul BARU di WorkerModule. Kelas
     // kesalahan yang sama dengan isu #86: diambil, bukan cuma dikompilasi.
     expect(moduleRef.get(OutboxWorkerService)).toBeInstanceOf(OutboxWorkerService);
+    await moduleRef.close();
+  });
+
+  it('hook finalisasi AI terlihat dari konteks worker untuk SETIAP kind berbayar', async () => {
+    // Token array yang tidak terlihat di WorkerModule membuat dispatcher
+    // menerima `[]` (@Optional): job selesai di layanan AI, hold koin tidak
+    // pernah di-settle, tanpa galat. Mastery (MT-02/MT-03) menambah dua kind.
+    const moduleRef = await Test.createTestingModule({ imports: [WorkerModule] }).compile();
+    const penyedia = moduleRef.get<PenyelesaiJobAi[]>(PENYELESAI_JOB_AI);
+    expect(penyedia.map((p) => p.kind).sort()).toEqual([
+      'ats_cv',
+      'interview_feedback',
+      'statement_review',
+    ]);
     await moduleRef.close();
   });
 });

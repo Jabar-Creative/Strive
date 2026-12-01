@@ -14,7 +14,7 @@ import { detectType } from '../scan';
 import { PricingConfigService } from '../payment';
 import { CoinLedgerService } from '../wallet';
 
-import { pastikanKuotaAi } from './kuota-ai';
+import { pastikanKuotaAi } from '../ai';
 
 /**
  * `AI-07` sisi Node — `POST /career/cv` (PRD §7 E8, §10.3, §13.2 tahap 1).
