@@ -20,6 +20,7 @@ import {
   tandaiDibaca,
   type NotificationBellState,
 } from '@/lib/notification-bell';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Satu sumber kebenaran notifikasi untuk SELURUH layar student — N-02.
@@ -35,10 +36,7 @@ import {
  */
 
 function useNotifier() {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [state, setState] = useState<NotificationBellState>(mulaiBell);
 

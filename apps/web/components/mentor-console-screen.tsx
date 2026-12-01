@@ -15,6 +15,7 @@ import {
   totalRubrikMentor,
 } from '@/lib/mentor-console';
 import { KUNCI_RUBRIK, RUBRIC_KRITERIA } from '@/lib/review-queue';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Konsol mentor: antrean validasi review — PR-04 (Dev B), PRD §7 E11.
@@ -33,10 +34,7 @@ import { KUNCI_RUBRIK, RUBRIC_KRITERIA } from '@/lib/review-queue';
  *   mentor menunda — antrean singkat, satu layar satu keputusan.
  */
 export function MentorConsoleScreen() {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [fase, setFase] = useState<'memuat' | 'gagal' | 'siap'>('memuat');
   const [antrean, setAntrean] = useState<AntreanMentorItem[]>([]);

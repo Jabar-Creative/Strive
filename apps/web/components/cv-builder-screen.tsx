@@ -24,6 +24,7 @@ import {
   ulangiPercobaan,
   type CvState,
 } from '@/lib/cv-builder';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Layar ATS CV — AI-07 (Dev B), PRD §7 E8 + wireframe p06. Asinkron penuh:
@@ -38,10 +39,7 @@ const SELANG_POLL_MS = 2500;
 const MAKS_POLL = 120;
 
 export function CvBuilderScreen() {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [state, setState] = useState<CvState>(mulaiCv);
   const kunciRef = useRef<string | null>(null);

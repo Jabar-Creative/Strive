@@ -14,6 +14,7 @@ import {
   type PublicCard,
 } from '@/lib/api-client';
 import { answerCard, attemptPayload, startPlayer, type PlayerState } from '@/lib/lesson-player';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Pemain lesson bite-sized — L-04 (Dev B), PRD §7 E2 + §14.
@@ -50,10 +51,7 @@ type Fase = 'memuat' | 'gagal-muat' | 'gagal-kirim' | 'bermain' | 'mengirim' | '
 
 export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const reduksi = useReducedMotion();
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [lesson, setLesson] = useState<LessonCardsResponse | null>(null);
   const [fase, setFase] = useState<Fase>('memuat');

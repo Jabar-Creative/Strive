@@ -26,6 +26,7 @@ import {
   walletTiba,
   type WalletState,
 } from '@/lib/wallet-screen';
+import { apiBase } from '@/lib/api-base';
 
 // Zona waktu PENGGUNA untuk jam riwayat koin (isu #182): dari perambannya
 // sendiri — sumber yang benar untuk transaksi milik pengguna, tanpa request
@@ -80,10 +81,7 @@ const CHIP_ARAH = {
 
 export function WalletScreen() {
   const reduksi = useReducedMotion();
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [state, setState] = useState<WalletState>(mulaiWallet);
   /** id entri yang sedang diperluas penjelasannya; null = semua tertutup. */

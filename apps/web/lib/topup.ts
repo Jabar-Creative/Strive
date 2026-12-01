@@ -15,6 +15,7 @@
  */
 
 import type { CheckoutResponse, OrderResponse, PricingResponse } from '@strive/contracts';
+import { PATH_BAYAR_DEMO } from './demo';
 
 /** Batas polling status order: 10 menit (batas QRIS lazim). */
 export const BATAS_POLL_DETIK = 600;
@@ -145,6 +146,26 @@ export function urlSnapAman(url: string | null): url is string {
   try {
     const u = new URL(url);
     return u.protocol === 'https:' && HOST_SNAP.has(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * `urlSnapAman` + halaman bayar MODE DEMO.
+ *
+ * Di mode demo checkout mengarah ke `PATH_BAYAR_DEMO` milik web sendiri
+ * (API `SnapClient`), bukan ke Midtrans. Pintu ini dilebarkan SEMPIT:
+ * hanya origin yang sama persis dengan halaman ini, hanya path itu, dan hanya
+ * kalau pemanggil menyatakan sedang di mode demo (`originDemo` tidak null).
+ * Di luar demo perilakunya identik dengan `urlSnapAman`.
+ */
+export function urlBayarAman(url: string | null, originDemo: string | null): url is string {
+  if (urlSnapAman(url)) return true;
+  if (!url || !originDemo) return false;
+  try {
+    const u = new URL(url);
+    return u.origin === originDemo && u.pathname === PATH_BAYAR_DEMO;
   } catch {
     return false;
   }

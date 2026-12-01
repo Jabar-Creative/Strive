@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import { DemoBanner } from '@/components/demo-banner';
 
 // Tiga peran font Strive — docs/PRD.md §14.2. Dimuat lewat next/font/google
 // supaya file font di-self-host oleh Next.js (tidak ada request ke Google
@@ -57,7 +58,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         Token warna Strive sudah tersedia dan terbukti di /_specimen;
         pemasangannya ke document root lebih tepat dilakukan bersamaan F-07.
       */}
-      <body className="min-h-screen font-body text-body antialiased">{children}</body>
+      <body className="min-h-screen font-body text-body antialiased">
+        <DemoBanner />
+        {children}
+      </body>
     </html>
   );
 }

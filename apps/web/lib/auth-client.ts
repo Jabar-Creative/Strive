@@ -1,6 +1,7 @@
 'use client';
 
 import { createAuthClient } from 'better-auth/react';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Client Better-Auth untuk web (A-03).
@@ -16,6 +17,6 @@ import { createAuthClient } from 'better-auth/react';
  * §7 E1 AU-4 (isu #18).
  */
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001',
+  baseURL: apiBase() || undefined,
   basePath: '/api/v1/auth',
 });

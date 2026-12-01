@@ -543,6 +543,22 @@ export function createApiClient(config: ApiClientConfig) {
       });
     },
 
+    /**
+     * POST /payments/demo/:id/complete — MODE DEMO saja (docs/PLAN-RAMPUNG.md).
+     * Klien hanya memilih HASIL; jumlah dan kreditnya ditentukan server lewat
+     * jalur webhook bertanda tangan. Di luar demo rute ini menjawab 404.
+     */
+    selesaikanBayarDemo(
+      orderId: string,
+      outcome: 'settlement' | 'deny',
+      opts?: Pick<RequestOptions, 'signal'>,
+    ) {
+      return request<{ order_id: string; status: string; credited: boolean }>(
+        `/payments/demo/${encodeURIComponent(orderId)}/complete`,
+        { method: 'POST', body: { outcome }, signal: opts?.signal },
+      );
+    },
+
     /** GET /store/purchases/:id/download — signed URL 15 menit (SR-5). */
     storeDownload(purchaseId: string, opts?: Pick<RequestOptions, 'signal'>) {
       return request<StorePurchaseDownloadResponse>(

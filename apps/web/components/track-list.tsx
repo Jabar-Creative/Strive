@@ -10,6 +10,7 @@ import {
   type TrackDetailResponse,
   type TrackSummaryResponse,
 } from '@/lib/api-client';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Layar daftar track & progres — L-05 (Dev B), PRD §7 E2 LE-9.
@@ -30,10 +31,7 @@ import {
 type Fase = 'memuat' | 'gagal' | 'siap';
 
 export function TrackList() {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [fase, setFase] = useState<Fase>('memuat');
   const [galat, setGalat] = useState<ApiError | null>(null);

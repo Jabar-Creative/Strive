@@ -9,6 +9,7 @@ import type { HubResponse } from '@strive/contracts';
 import { ApiError, createApiClient } from '@/lib/api-client';
 import { jamSisaHariLokal, statusStreak } from '@/lib/streak-status';
 import { StreakWarningBanner } from './streak-warning-banner';
+import { apiBase } from '@/lib/api-base';
 
 /**
  * Layar Hub — S-03 (Dev B), PRD §7 E3 SK-9/SK-10 + §14.4.
@@ -27,10 +28,7 @@ import { StreakWarningBanner } from './streak-warning-banner';
 type Fase = 'memuat' | 'gagal' | 'siap';
 
 export function HubScreen() {
-  const api = useMemo(
-    () => createApiClient({ baseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001' }),
-    [],
-  );
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
 
   const [fase, setFase] = useState<Fase>('memuat');
   const [galat, setGalat] = useState<ApiError | null>(null);

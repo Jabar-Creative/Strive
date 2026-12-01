@@ -12,6 +12,7 @@ import {
   paketGagal,
   paketTiba,
   pilihPaket,
+  urlBayarAman,
   urlSnapAman,
 } from './topup';
 
@@ -149,6 +150,24 @@ describe('urlSnapAman — pintu terakhir sebelum window.open', () => {
     expect(urlSnapAman('https://penipu.example/snap')).toBe(false);
     expect(urlSnapAman('http://app.midtrans.com/snap')).toBe(false); // http ditolak
     expect(urlSnapAman(null)).toBe(false);
+  });
+});
+
+describe('urlBayarAman — halaman bayar demo, dilebarkan sempit', () => {
+  const ORIGIN = 'https://demo.strive.test';
+
+  it('di luar demo (originDemo null) identik dengan urlSnapAman', () => {
+    expect(urlBayarAman('https://app.midtrans.com/snap/x', null)).toBe(true);
+    expect(urlBayarAman(`${ORIGIN}/wallet/topup/demo?order=1`, null)).toBe(false);
+  });
+
+  it('demo: hanya origin SAMA dan path bayar demo yang lolos', () => {
+    expect(urlBayarAman(`${ORIGIN}/wallet/topup/demo?order=1`, ORIGIN)).toBe(true);
+    expect(urlBayarAman(`https://penipu.example/wallet/topup/demo?order=1`, ORIGIN)).toBe(false);
+    expect(urlBayarAman(`${ORIGIN}/wallet?order=1`, ORIGIN)).toBe(false);
+    expect(urlBayarAman(`${ORIGIN}/wallet/topup/demo/../../admin`, ORIGIN)).toBe(false);
+    expect(urlBayarAman('javascript:alert(1)', ORIGIN)).toBe(false);
+    expect(urlBayarAman(null, ORIGIN)).toBe(false);
   });
 });
 
