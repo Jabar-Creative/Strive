@@ -60,6 +60,7 @@ export type {
   WalletLedgerResponse,
   WalletResponse,
 } from '@strive/contracts';
+import type { SesiMastery } from './mastery';
 
 /** Bentuk error API yang dijanjikan docs/PRD.md §10.1. */
 export interface ApiErrorBody {
@@ -614,6 +615,61 @@ export function createApiClient(config: ApiClientConfig) {
       return request<{ data: ScanItem[]; next_cursor: string | null }>(`/scans${q}`, {
         signal: opts?.signal,
       });
+    },
+
+    /** POST /mastery/interview — buka sesi: lima pertanyaan, tanpa biaya (MT-02). */
+    bukaWawancara(target: string, opts?: Pick<RequestOptions, 'signal'>) {
+      return request<SesiMastery>('/mastery/interview', {
+        method: 'POST',
+        body: { target },
+        signal: opts?.signal,
+      });
+    },
+
+    /** POST /mastery/interview/:id/submit (⚡) — jawaban → feedback AI, hold koin. */
+    kirimJawabanWawancara(
+      sessionId: string,
+      answers: string[],
+      idempotencyKey: string,
+      opts?: Pick<RequestOptions, 'signal'>,
+    ) {
+      return request<SesiMastery>(`/mastery/interview/${encodeURIComponent(sessionId)}/submit`, {
+        method: 'POST',
+        body: { answers },
+        idempotencyKey,
+        signal: opts?.signal,
+      });
+    },
+
+    /** POST /mastery/statement (⚡) — draf → review terstruktur (MT-03). */
+    kirimStatement(
+      target: string,
+      text: string,
+      idempotencyKey: string,
+      opts?: Pick<RequestOptions, 'signal'>,
+    ) {
+      return request<SesiMastery>('/mastery/statement', {
+        method: 'POST',
+        body: { target, text },
+        idempotencyKey,
+        signal: opts?.signal,
+      });
+    },
+
+    /** GET /mastery/sessions/:id — membuka kembali sesi milik sendiri (MT-8). */
+    getSesiMastery(sessionId: string, opts?: Pick<RequestOptions, 'signal'>) {
+      return request<SesiMastery>(`/mastery/sessions/${encodeURIComponent(sessionId)}`, {
+        signal: opts?.signal,
+      });
+    },
+
+    /** GET /mastery/sessions?cursor= — riwayat sesi (tanpa transkrip). */
+    listSesiMastery(cursor?: string, opts?: Pick<RequestOptions, 'signal'>) {
+      const q = cursor ? `?cursor=${encodeURIComponent(cursor)}` : '';
+      return request<{
+        data: Omit<SesiMastery, 'turns'>[];
+        next_cursor: string | null;
+      }>(`/mastery/sessions${q}`, { signal: opts?.signal });
     },
 
     /** GET /store/purchases/:id/download — signed URL 15 menit (SR-5). */
