@@ -13,36 +13,6 @@
       "tinjau_ulang": "2026-12-23"
     },
     {
-      "id": "GHSA-8cpq-38p9-67gx",
-      "paket": "kysely",
-      "severity": "high",
-      "judul": "Kysely has a MySQL SQL Injection via Insufficient Backslash Escaping in `sql.lit(string)` ",
-      "tambal_ke": ">=0.28.14",
-      "jalur": "runtime",
-      "alasan": "Query builder runtime, versi 0.27.6. Ketiga advisory-nya menyentuh fitur JSON path (`jsonPath`/`->>`) dan escaping MySQL. Repo ini memakai PostgreSQL, dan penyisiran R-03 tidak menemukan SATU PUN pemakaian JSON path di apps/api maupun packages — jadi tidak ada jalur kode yang bisa dicapai. Naik ke 0.28.x adalah isu #48 (kompatibilitas better-auth), sekarang dengan alasan tambahan. Diperpanjang 23 Okt: alasan di atas diverifikasi ulang (PostgreSQL satu-satunya dialek; nol pemakaian JSON path di apps/api dan packages); naik ke 0.28.x tetap isu #48 — keputusan Dev A.",
-      "tinjau_ulang": "2026-11-21"
-    },
-    {
-      "id": "GHSA-pv5w-4p9q-p3v2",
-      "paket": "kysely",
-      "severity": "high",
-      "judul": "Kysely: JSON-path traversal injection via unsanitized path-leg metacharacters in `JSONPath",
-      "tambal_ke": ">=0.28.17",
-      "jalur": "runtime",
-      "alasan": "Query builder runtime, versi 0.27.6. Ketiga advisory-nya menyentuh fitur JSON path (`jsonPath`/`->>`) dan escaping MySQL. Repo ini memakai PostgreSQL, dan penyisiran R-03 tidak menemukan SATU PUN pemakaian JSON path di apps/api maupun packages — jadi tidak ada jalur kode yang bisa dicapai. Naik ke 0.28.x adalah isu #48 (kompatibilitas better-auth), sekarang dengan alasan tambahan. Diperpanjang 23 Okt: alasan di atas diverifikasi ulang (PostgreSQL satu-satunya dialek; nol pemakaian JSON path di apps/api dan packages); naik ke 0.28.x tetap isu #48 — keputusan Dev A.",
-      "tinjau_ulang": "2026-11-21"
-    },
-    {
-      "id": "GHSA-wmrf-hv6w-mr66",
-      "paket": "kysely",
-      "severity": "high",
-      "judul": "SQL Injection via unsanitized JSON path keys when ignoring/silencing compilation errors or",
-      "tambal_ke": ">=0.28.12",
-      "jalur": "runtime",
-      "alasan": "Query builder runtime, versi 0.27.6. Ketiga advisory-nya menyentuh fitur JSON path (`jsonPath`/`->>`) dan escaping MySQL. Repo ini memakai PostgreSQL, dan penyisiran R-03 tidak menemukan SATU PUN pemakaian JSON path di apps/api maupun packages — jadi tidak ada jalur kode yang bisa dicapai. Naik ke 0.28.x adalah isu #48 (kompatibilitas better-auth), sekarang dengan alasan tambahan. Diperpanjang 23 Okt: alasan di atas diverifikasi ulang (PostgreSQL satu-satunya dialek; nol pemakaian JSON path di apps/api dan packages); naik ke 0.28.x tetap isu #48 — keputusan Dev A.",
-      "tinjau_ulang": "2026-11-21"
-    },
-    {
       "id": "GHSA-c2c7-rcm5-vvqj",
       "paket": "picomatch",
       "severity": "high",
@@ -111,16 +81,6 @@
       "jalur": "dev/build",
       "alasan": "Hanya dev/test. Kerentanannya pada UI server Vitest, yang tidak pernah dijalankan di CI maupun produksi.",
       "tinjau_ulang": "2026-12-23"
-    },
-    {
-      "id": "GHSA-mrhx-c7xc-m3w5",
-      "paket": "zod",
-      "severity": "high",
-      "judul": "Zod can exhaust memory while validating oversized constrained collections",
-      "tambal_ke": ">=4.6.6",
-      "jalur": "runtime (hanya browser)",
-      "alasan": "DUA instance zod terpasang, dan hanya SATU yang tidak bisa ditambal. better-auth memakai zod 4 — sudah ditutup override `zod@4: ^4.6.6` (terpasang 4.6.7). Yang tersisa zod 3.25.76 milik `packages/contracts`, dan garis 3.x TIDAK punya versi perbaikan: tambalannya hanya ada di >=4.6.6. Tidak bisa dicapai dari server: `apps/api` punya NOL impor `from 'zod'` dan memvalidasi query secara manual dengan sengaja — alasannya terdokumentasi di `apps/api/src/modules/notification/list-query.util.ts` (mengimpor NILAI dari @strive/contracts membuat `node dist/main.js` crash ERR_UNSUPPORTED_DIR_IMPORT). Jadi tidak ada satu pun `.parse()`/`.safeParse()` di sisi server atas input penyerang. Satu-satunya pemanggil runtime ada di BROWSER: `apps/web/lib/auth-forms.ts` (login, register) dan `app/(auth)/reset/finish/page.tsx` (password) — ketiganya memvalidasi field yang DIKETIK pengguna sendiri, berbentuk objek datar berisi string, bukan collection ber-constraint yang jadi sasaran advisory ini. Menghabiskan memori di situ berarti menghabiskan memori tab sendiri. Perbaikan sebenarnya: isu #256 (zod 3 → 4 di packages/contracts, lajur Dev B). Diverifikasi 26 Okt 2026, bukan diasumsikan. Tanggal tinjau ulang dan analisis jangkauannya mengikuti #256/#258 (@kemalzaki, 25 Okt) — ia sampai ke kesimpulan yang sama sehari lebih dulu, dan tanggalnya lebih ketat daripada yang kutulis.",
-      "tinjau_ulang": "2026-11-08"
     }
   ]
 }
