@@ -213,6 +213,8 @@ export class ScanService {
           filename: input.document.filename,
           provider: providerAktif(),
           status: 'queued',
+          // KL-11: estimasi dari dokumen yang diunggah; 0 = tidak diketahui.
+          word_count: doc.wordCount > 0 ? doc.wordCount : null,
           cost_coins: harga.scan_cost_coins,
         })
         .returning('id')
@@ -292,7 +294,8 @@ export class ScanService {
             provider_scan_id: hasil.providerScanId,
             similarity_score: String(hasil.similarityScore),
             report_key: hasil.reportKey,
-            word_count: hasil.wordCount,
+            // Vendor yang tidak mengirim jumlah kata tidak menghapus estimasi unggah.
+            ...(hasil.wordCount !== null ? { word_count: hasil.wordCount } : {}),
             error_message: `hasil tiba setelah status '${scan.status}' — koin TIDAK ditagih`,
           })
           .where('id', '=', scanId)
@@ -320,7 +323,8 @@ export class ScanService {
           provider_scan_id: hasil.providerScanId,
           similarity_score: String(hasil.similarityScore),
           report_key: hasil.reportKey,
-          word_count: hasil.wordCount,
+          // Vendor yang tidak mengirim jumlah kata tidak menghapus estimasi unggah.
+          ...(hasil.wordCount !== null ? { word_count: hasil.wordCount } : {}),
           completed_at: sql`now()`,
         })
         .where('id', '=', scanId)

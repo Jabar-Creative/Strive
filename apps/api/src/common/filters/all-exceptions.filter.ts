@@ -162,6 +162,8 @@ const KODE_HTTP: Record<number, string> = {
   401: 'UNAUTHENTICATED',
   403: 'FORBIDDEN_ROLE',
   404: 'NOT_FOUND',
+  // multer (unggahan klinik) melempar PayloadTooLargeException tanpa kode kita.
+  413: 'FILE_TOO_LARGE',
   429: 'RATE_LIMITED',
 };
 
