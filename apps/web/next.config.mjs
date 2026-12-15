@@ -1,5 +1,11 @@
 import { fileURLToPath } from 'node:url';
 
+import { BATAS_BODY_PROXY_MB, ruteSatuOrigin } from './rute-satu-origin.mjs';
+
+// Satu origin lewat rewrite (site demo Railway) — lihat rute-satu-origin.mjs.
+// Dibaca SAAT BUILD; kosong = tidak ada rewrite.
+const ruteApi = ruteSatuOrigin(process.env['API_INTERNAL_URL']);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -66,6 +72,30 @@ const nextConfig = {
       },
     ];
   },
+
+  async rewrites() {
+    return { beforeFiles: ruteApi, afterFiles: [], fallback: [] };
+  },
+
+  // socket.io meminta `/api/v1/ws/?EIO=4…` — DENGAN garis miring di ujung,
+  // dan engine.io hanya mengenali path berakhiran `/`. Redirect bawaan Next
+  // (`/x/` → `/x`, 308) terjadi SEBELUM rewrite dan memutus handshake-nya.
+  // Hanya dimatikan saat rewrite aktif; dev lokal tidak berubah.
+  //
+  // `middlewareClientMaxBodySize`: selama `middleware.ts` ada, Next menyangga
+  // body SETIAP request — termasuk yang hanya diteruskan rewrite, walaupun
+  // matcher-nya tidak menyentuh `/api` — dan memotongnya di 10 MB. Diukur:
+  // body 10,5 MB ke `/api/v1/career/cv` berakhir `socket hang up` dan 500
+  // polos dari Next, bukan jawaban API. Unggahan terbesar yang sah adalah
+  // dokumen klinik (`MAX_UPLOAD_BYTES` = 25 MB, multipart) dan CV inline
+  // (11 MB), jadi `BATAS_BODY_PROXY_MB` = 25 MB + amplop multipart. Di bawah batas ini API
+  // tetap yang memutuskan (413 `FILE_TOO_LARGE`), bukan proxy-nya.
+  ...(ruteApi.length > 0
+    ? {
+        skipTrailingSlashRedirect: true,
+        experimental: { middlewareClientMaxBodySize: `${BATAS_BODY_PROXY_MB}mb` },
+      }
+    : {}),
 
   eslint: {
     // Lint dijalankan sekali untuk SELURUH workspace lewat `pnpm lint`

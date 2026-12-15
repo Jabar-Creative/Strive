@@ -1,4 +1,13 @@
-# Konfigurasi build Railway — hanya build
+# Railway
+
+> **Site demo (15 Des 2026) TIDAK memakai berkas JSON di folder ini.**
+> Lihat `docs/runbooks/deploy-railway.md` dan `.github/workflows/deploy-railway.yml`:
+> tiga service `app` (`MODE=all`), `ai`, `web`, Dockerfile dipilih lewat
+> variabel `RAILWAY_DOCKERFILE_PATH`, sisanya di Settings service. Berkas di
+> bawah milik staging lama (mati 26 Okt, #151) dan dipertahankan sebagai
+> sejarah — `deploy-staging.yml` masih merujuknya.
+
+## Staging lama — konfigurasi build saja
 
 Tiga berkas ini memaku **cara membangun** image. Mereka tidak memuat variabel
 runtime, perintah start, healthcheck, region, atau replika. Semua itu sudah

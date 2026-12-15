@@ -9,6 +9,7 @@ import { createDatabase, type DB } from '../src/infra/kysely';
 import { StorageService } from '../src/infra/storage';
 import { AI_SERVICE_CLIENT, AiJobsService, PENYELESAI_JOB_AI } from '../src/modules/ai';
 import type { AiRunResult, AiServiceClient } from '../src/modules/ai/ai-service.client';
+import { AllModule } from '../src/all.module';
 import { WorkerModule } from '../src/workers';
 
 /**
@@ -78,8 +79,8 @@ const klienDamai: AiServiceClient = {
  * bergantung pada MinIO lokal. */
 const storageDamai = { put: vi.fn().mockResolvedValue(undefined) };
 
-async function rakitWorker() {
-  const moduleRef = await Test.createTestingModule({ imports: [WorkerModule] })
+async function rakitWorker(modul: typeof WorkerModule | typeof AllModule = WorkerModule) {
+  const moduleRef = await Test.createTestingModule({ imports: [modul] })
     .overrideProvider(AI_SERVICE_CLIENT)
     .useValue(klienDamai)
     .overrideProvider(StorageService)
@@ -166,88 +167,98 @@ describe('MODE=worker — konsumen antrean benar-benar hidup', () => {
     expect(reachable).toBe(true);
   });
 
-  it('job ai_jobs yang diantrekan DIPROSES setelah WorkerModule di-init', async () => {
-    if (!reachable) return;
+  // `MODE=all` (site demo, `all.module.ts`) WAJIB lulus test yang sama: ia
+  // modul akar yang bisa di-boot sendiri, jadi kelas "provider berdiri tapi
+  // tidak pernah disuruh mulai" berlaku padanya persis seperti pada worker.
+  it.each([
+    ['MODE=worker', WorkerModule],
+    ['MODE=all', AllModule],
+  ] as const)(
+    '%s: job ai_jobs yang diantrekan DIPROSES setelah modulnya di-init',
+    async (mode, modul) => {
+      if (!reachable) return;
 
-    // Koin + hold seperti buatan CvBuilderService — finalisasi men-settle
-    // hold itu, dan settle tanpa hold melempar: justru itu yang mau
-    // dibuktikan benar-benar berjalan di dalam MODE=worker.
-    await db
-      .insertInto('coin_ledger')
-      .values({ user_id: PENGGUNA, entry_type: 'adjust', amount: 1000, balance_after: 1000 })
-      .execute();
+      // Koin + hold seperti buatan CvBuilderService — finalisasi men-settle
+      // hold itu, dan settle tanpa hold melempar: justru itu yang mau
+      // dibuktikan benar-benar berjalan di dalam MODE=worker.
+      await db
+        .insertInto('coin_ledger')
+        .values({ user_id: PENGGUNA, entry_type: 'adjust', amount: 1000, balance_after: 1000 })
+        .execute();
 
-    // Antrekan DULU, sebelum worker hidup: kalau konsumennya benar-benar
-    // berdiri, ia menemukan job yang sudah menunggu.
-    const jobs = new AiJobsService(db, queue);
-    const id = await db
-      .transaction()
-      .execute((trx) => jobs.buat(trx, { userId: PENGGUNA, kind: 'ats_cv', input: {} }));
-    await db
-      .insertInto('coin_ledger')
-      .values({
-        user_id: PENGGUNA,
-        entry_type: 'hold',
-        amount: -400,
-        balance_after: 600,
-        ref_type: 'ai_job',
-        ref_id: id,
-      })
-      .execute();
-    // Saldo mengikuti jejak ledger (semai langsung, bukan lewat service —
-    // yang diuji di sini pekerjanya worker, bukan hold).
-    await db.updateTable('users').set({ coin_balance: 600 }).where('id', '=', PENGGUNA).execute();
-    await jobs.enqueue(id);
-    expect(
-      (
-        await db
-          .selectFrom('ai_jobs')
-          .select('status')
-          .where('id', '=', id)
-          .executeTakeFirstOrThrow()
-      ).status,
-    ).toBe('queued');
+      // Antrekan DULU, sebelum worker hidup: kalau konsumennya benar-benar
+      // berdiri, ia menemukan job yang sudah menunggu.
+      const jobs = new AiJobsService(db, queue);
+      const id = await db
+        .transaction()
+        .execute((trx) => jobs.buat(trx, { userId: PENGGUNA, kind: 'ats_cv', input: {} }));
+      await db
+        .insertInto('coin_ledger')
+        .values({
+          user_id: PENGGUNA,
+          entry_type: 'hold',
+          amount: -400,
+          balance_after: 600,
+          ref_type: 'ai_job',
+          ref_id: id,
+        })
+        .execute();
+      // Saldo mengikuti jejak ledger (semai langsung, bukan lewat service —
+      // yang diuji di sini pekerjanya worker, bukan hold).
+      await db.updateTable('users').set({ coin_balance: 600 }).where('id', '=', PENGGUNA).execute();
+      await jobs.enqueue(id);
+      expect(
+        (
+          await db
+            .selectFrom('ai_jobs')
+            .select('status')
+            .where('id', '=', id)
+            .executeTakeFirstOrThrow()
+        ).status,
+      ).toBe('queued');
 
-    // Boot seperti `bootstrapWorker()` — konteks aplikasi, lalu init().
-    const moduleRef = await rakitWorker();
-    ctx = await moduleRef.init();
+      // Boot seperti `bootstrapWorker()` — konteks aplikasi, lalu init().
+      const moduleRef = await rakitWorker(modul);
+      ctx = await moduleRef.init();
 
-    // Tidak ada `Worker` yang dibuat test ini. Kalau `MODE=worker` tidak
-    // menyalakan konsumennya sendiri, baris ini tetap `queued` selamanya.
-    expect(await tungguStatus(id), 'antrean `ai` tidak punya konsumen di MODE=worker').toBe('done');
+      // Tidak ada `Worker` yang dibuat test ini. Kalau modulnya tidak
+      // menyalakan konsumennya sendiri, baris ini tetap `queued` selamanya.
+      expect(await tungguStatus(id), `antrean \`ai\` tidak punya konsumen di ${mode}`).toBe('done');
 
-    // EFEK finalisasi AI-07 — status done tanpa efek-efek ini berarti hook
-    // tidak terlihat dispatcher (binding tidak diekspor / salah bentuk).
-    //
-    // DITUNGGU, bukan dibaca seketika: dispatcher menulis `done` SEBELUM hook
-    // finalisasi berjalan (urutan yang disengaja — biaya tercatat dulu). Test
-    // yang membaca `cv_documents` tepat setelah `done` balapan dengan hook-nya
-    // sendiri, gagal, lalu `TRUNCATE` test berikutnya menghapus hold yang
-    // sedang di-settle — dan log "Tidak ada hold" yang muncul menunjuk ke
-    // tempat yang salah.
-    expect(await tungguDokumenCv(id), 'finalisasi ats_cv tidak berjalan').toHaveLength(1);
-    const settle = await db
-      .selectFrom('audit_log')
-      .selectAll()
-      .where('action', '=', 'coin.settle')
-      .where('subject_id', '=', id)
-      .execute();
-    expect(settle, 'settle hold tidak dicatat di audit').toHaveLength(1);
-    expect(storageDamai.put, 'PDF tidak diunggah').toHaveBeenCalledTimes(1);
-    expect(
-      (
-        await db
-          .selectFrom('users')
-          .select('coin_balance')
-          .where('id', '=', PENGGUNA)
-          .executeTakeFirstOrThrow()
-      ).coin_balance,
-    ).toBe(600); // settle tidak menggerakkan saldo — hold sudah memotongnya
+      // EFEK finalisasi AI-07 — status done tanpa efek-efek ini berarti hook
+      // tidak terlihat dispatcher (binding tidak diekspor / salah bentuk).
+      //
+      // DITUNGGU, bukan dibaca seketika: dispatcher menulis `done` SEBELUM hook
+      // finalisasi berjalan (urutan yang disengaja — biaya tercatat dulu). Test
+      // yang membaca `cv_documents` tepat setelah `done` balapan dengan hook-nya
+      // sendiri, gagal, lalu `TRUNCATE` test berikutnya menghapus hold yang
+      // sedang di-settle — dan log "Tidak ada hold" yang muncul menunjuk ke
+      // tempat yang salah.
+      expect(await tungguDokumenCv(id), 'finalisasi ats_cv tidak berjalan').toHaveLength(1);
+      const settle = await db
+        .selectFrom('audit_log')
+        .selectAll()
+        .where('action', '=', 'coin.settle')
+        .where('subject_id', '=', id)
+        .execute();
+      expect(settle, 'settle hold tidak dicatat di audit').toHaveLength(1);
+      expect(storageDamai.put, 'PDF tidak diunggah').toHaveBeenCalledTimes(1);
+      expect(
+        (
+          await db
+            .selectFrom('users')
+            .select('coin_balance')
+            .where('id', '=', PENGGUNA)
+            .executeTakeFirstOrThrow()
+        ).coin_balance,
+      ).toBe(600); // settle tidak menggerakkan saldo — hold sudah memotongnya
 
-    await ctx.close();
-    ctx = undefined;
-    storageDamai.put.mockClear();
-  }, 40_000);
+      await ctx.close();
+      ctx = undefined;
+      storageDamai.put.mockClear();
+    },
+    40_000,
+  );
 
   it('token PENYELESAI_JOB_AI berbentuk ARRAY dan memuat penyedia ats_cv', async () => {
     if (!reachable) return;

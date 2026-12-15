@@ -162,6 +162,21 @@ function bucketWajib(nama: string, bawaanDev: string): string {
 }
 
 /**
+ * Gaya alamat bucket. Bawaan `true` — MinIO (dev, `infra/demo`) dan R2
+ * (staging lama) sama-sama menerimanya, dan itulah yang terbukti.
+ *
+ * `S3_FORCE_PATH_STYLE=false` untuk penyedia yang menuntut virtual-hosted
+ * (`https://<bucket>.<endpoint>`) — Bucket Railway menyebut gayanya di panel
+ * kredensialnya, dan laporan komunitas soal itu saling bertentangan, jadi
+ * pilihannya dibuat bisa disetel alih-alih ditebak di kode
+ * (docs/runbooks/deploy-railway.md). Hanya `false` yang mematikan: salah
+ * ketik jatuh ke bawaan yang terbukti, bukan ke gaya yang belum.
+ */
+export function gayaPath(): boolean {
+  return envTeks('S3_FORCE_PATH_STYLE')?.toLowerCase() !== 'false';
+}
+
+/**
  * Klien S3 dari env. Satu-satunya tempat kredensial storage dibaca.
  *
  * ── Kenapa ini melempar, bukan diam-diam memakai bawaan ──
@@ -193,7 +208,7 @@ export function createS3FromEnv(): S3Client {
     // MinIO tidak punya DNS per-bucket. Tanpa ini, SDK membentuk
     // `http://strive-documents.localhost:59000` dan setiap panggilan gagal
     // dengan galat DNS yang tidak menyebut bucket sama sekali.
-    forcePathStyle: true,
+    forcePathStyle: gayaPath(),
     region: envTeks('S3_REGION') ?? 'us-east-1',
     credentials: {
       accessKeyId: envTeks('S3_ACCESS_KEY') ?? 'strive',

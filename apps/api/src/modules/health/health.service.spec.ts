@@ -29,11 +29,11 @@ describe('HealthService', () => {
     expect(healthResponseSchema.safeParse(service.check()).success).toBe(true);
   });
 
-  it('melaporkan mode dari env MODE', () => {
+  it.each(['worker', 'all'] as const)('melaporkan MODE=%s apa adanya', (m) => {
     const previous = process.env['MODE'];
-    process.env['MODE'] = 'worker';
+    process.env['MODE'] = m;
     try {
-      expect(service.check().mode).toBe('worker');
+      expect(service.check().mode).toBe(m);
     } finally {
       if (previous === undefined) delete process.env['MODE'];
       else process.env['MODE'] = previous;
