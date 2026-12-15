@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { MentorConsoleScreen } from '@/components/mentor-console-screen';
+
+export const metadata: Metadata = { title: 'Konsol mentor' };
 
 /**
  * /mentor — konsol mentor (PR-04, Dev B). `middleware.ts` sudah menjaga

@@ -37,7 +37,9 @@ const fontMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Strive Academy',
+  // Template supaya tab browser, riwayat, dan pembaca layar menyebut layar
+  // yang sedang dibuka — sebelumnya SEMUA rute berjudul "Strive Academy".
+  title: { default: 'Strive Academy', template: '%s · Strive Academy' },
   description: 'Platform belajar-karir untuk mahasiswa Indonesia.',
 };
 

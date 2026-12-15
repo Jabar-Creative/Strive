@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { PageStub } from '@/components/page-stub';
+
+export const metadata: Metadata = { title: 'Konsol superadmin' };
 
 export default function Page() {
   return (

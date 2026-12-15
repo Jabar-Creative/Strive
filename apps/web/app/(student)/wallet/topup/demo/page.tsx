@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { DemoPaymentScreen } from '@/components/demo-payment-screen';
+
+export const metadata: Metadata = { title: 'Bayar (demo)' };
 
 /**
  * Halaman bayar MODE DEMO — tujuan `redirect_url` checkout saat

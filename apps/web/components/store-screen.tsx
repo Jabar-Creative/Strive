@@ -135,7 +135,10 @@ export function StoreScreen() {
                 <p className="text-label text-ink-500">{labelJenisStore[i.kind]}</p>
                 <p className="mt-0.5 font-medium">{i.title}</p>
               </div>
-              <p className="font-mono text-sm tabular-nums" data-testid={`harga-${i.slug}`}>
+              <p
+                className="shrink-0 whitespace-nowrap font-mono text-sm tabular-nums"
+                data-testid={`harga-${i.slug}`}
+              >
                 {i.price_coins.toLocaleString('id-ID')} koin
               </p>
             </div>
