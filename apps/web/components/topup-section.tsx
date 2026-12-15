@@ -272,7 +272,9 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
         Lanjut bayar
       </button>
       <p className="mt-2 text-xs text-ink-500">
-        Pembayaran QRIS lewat Midtrans — halaman bayar terbuka di tab baru.
+        {MODE_DEMO
+          ? 'Mode demo: halaman bayar tiruan terbuka di tab baru — tanpa uang sungguhan.'
+          : 'Pembayaran QRIS lewat Midtrans — halaman bayar terbuka di tab baru.'}
       </p>
     </section>
   );

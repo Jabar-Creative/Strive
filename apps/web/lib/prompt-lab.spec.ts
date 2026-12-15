@@ -80,6 +80,23 @@ describe('jalankan', () => {
     expect(s.sedangJalan).toBe(false);
   });
 
+  it('sukses: run baru langsung masuk riwayat di depan, tanpa muat ulang', () => {
+    let s = labSiap(mulaiLab(), 20, [RUN]);
+    s = isiBagian(s, 'role', 'Dosen pembimbing');
+    const kini = new Date('2026-12-15T12:00:00.000Z');
+    s = jalanTiba(s, { id: RUN2.id, output: 'Hasil baru', balance: 960 }, kini);
+    expect(s.riwayat.map((r) => r.id)).toEqual([RUN2.id, RUN.id]);
+    expect(s.riwayat[0]?.structure.role).toBe('Dosen pembimbing');
+    expect(s.riwayat[0]?.output).toBe('Hasil baru');
+    expect(s.riwayat[0]?.created_at).toBe(kini.toISOString());
+  });
+
+  it('sukses ulang dengan id SAMA (kunci idempotensi sama) tidak menggandakan baris', () => {
+    let s = labSiap(mulaiLab(), 20, [RUN]);
+    s = jalanTiba(s, { id: RUN.id, output: 'Ringkasan bagus.', balance: 980 });
+    expect(s.riwayat.filter((r) => r.id === RUN.id)).toHaveLength(1);
+  });
+
   it('gagal: formulir TIDAK dibersihkan — pekerjaan pengguna jangan ikut dibuang', () => {
     let s = isiBagian(mulaiLab(), 'role', 'Editor mahasiswa');
     s = jalanGagal(s, 'PROVIDER_UNAVAILABLE');

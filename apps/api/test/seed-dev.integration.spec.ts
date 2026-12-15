@@ -215,6 +215,29 @@ describe('pnpm seed — data dev (F-13, database nyata)', () => {
     }
   });
 
+  it("kartu swipe_binary memakai id opsi 'true'/'false' — satu-satunya yang dicocokkan penilai", async () => {
+    if (!reachable) return;
+    jalankanSeed();
+    // Pemain lesson mengirim jawaban swipe sebagai BOOLEAN, dan gradeAttempt()
+    // mencocokkannya ke opsi ber-id String(answer). Seed lama memakai id
+    // 'setuju'/'tidak': tidak satu pun jawaban swipe bisa benar, jadi skor
+    // maksimal tiap lesson seed 50/100 — ditemukan QA ulang demo Railway,
+    // 15 Des 2026. Test lain di berkas ini tetap hijau karena yang mereka
+    // periksa bentuk kartunya, bukan apakah kartunya bisa dijawab benar.
+    const swipe = await db
+      .selectFrom('lesson_cards')
+      .select(['content'])
+      .where('kind', '=', 'swipe_binary')
+      .execute();
+    expect(swipe.length, 'seed tanpa kartu swipe — test ini tidak menguji apa pun').toBeGreaterThan(
+      0,
+    );
+    for (const k of swipe) {
+      const c = k.content as { options: { id: string }[] };
+      expect(c.options.map((o) => o.id).sort()).toEqual(['false', 'true']);
+    }
+  });
+
   it('item store bisa dibeli: harga positif, aktif, slug unik', async () => {
     if (!reachable) return;
     jalankanSeed();

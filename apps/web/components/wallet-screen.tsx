@@ -23,6 +23,7 @@ import {
   tampilTombolLagi,
   tampilTombolLengkap,
   walletGagal,
+  walletSegar,
   walletTiba,
   type WalletState,
 } from '@/lib/wallet-screen';
@@ -101,7 +102,7 @@ export function WalletScreen() {
   useEffect(muat, [muat]);
 
   /**
-   * Segarkan SALDO SAJA, tanpa fase memuat. Dipakai setelah top-up lunas:
+   * Segarkan saldo + entri terbaru (`walletSegar`), tanpa fase memuat. Dipakai setelah top-up lunas:
    * `muat()` me-reset ke 'memuat' yang TIDAK merender TopupSection — remount
    * itu menghancurkan state polling-nya (order, hitungan batas waktu) tepat
    * pada momen kartu "berhasil" seharusnya tampil. Ketemu lewat verifikasi
@@ -110,7 +111,7 @@ export function WalletScreen() {
   const muatSaldo = useCallback(() => {
     api
       .getWallet()
-      .then((d) => setState((s) => ({ ...s, saldo: d.balance })))
+      .then((d) => setState((s) => walletSegar(s, d)))
       .catch(() => undefined); // gagal senyap: saldo lama tetap; poll berikut mencoba lagi
   }, [api]);
 
