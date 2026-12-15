@@ -3,7 +3,15 @@ import { json } from 'body-parser';
 import { NestApplication, NestFactory } from '@nestjs/core';
 import { Logger } from '@nestjs/common';
 import { AppModule } from './app.module';
-import { StructuredLogger, appOrigins, headerKeamanan, pastikanDemoTidakBercampur } from './common';
+import { AllModule } from './all.module';
+import {
+  StructuredLogger,
+  appOrigins,
+  headerKeamanan,
+  modeProses,
+  pastikanDemoTidakBercampur,
+  type ModeProses,
+} from './common';
 import { ruteHealthTanpaPrefiks } from './modules/health';
 import { RedisIoAdapter } from './realtime';
 import { WorkerModule } from './workers';
@@ -14,6 +22,8 @@ import { WorkerModule } from './workers';
  *   MODE=api     REST + WebSocket gateway dalam SATU proses (docs/PRD.md §8.1)
  *   MODE=worker  pool BullMQ: outbox, scan, ai-dispatch, notify, league-rollup,
  *                reconcile-balance, reaper. Tidak mendengarkan HTTP.
+ *   MODE=all     keduanya dalam satu proses — HANYA site demo, ditolak tanpa
+ *                DEMO_MODE=true. Lihat `common/mode-proses.ts`.
  *
  * Worker dipisah dari API karena pekerjaan menit-an tidak boleh menahan koneksi
  * HTTP, dan skalanya independen dari trafik (docs/PRD.md §8.2).
@@ -21,17 +31,7 @@ import { WorkerModule } from './workers';
 /** Prefiks rute API — docs/PRD.md §10. Satu konstanta supaya parser CV dan prefiks global tidak menyimpang. */
 const PREFIKS_API = 'api/v1';
 
-type Mode = 'api' | 'worker';
-
-function resolveMode(): Mode {
-  const raw = process.env['MODE'] ?? 'api';
-  if (raw !== 'api' && raw !== 'worker') {
-    throw new Error(`MODE tidak dikenal: "${raw}". Yang sah: api | worker.`);
-  }
-  return raw;
-}
-
-async function bootstrapApi(): Promise<void> {
+async function bootstrapApi(mode: Exclude<ModeProses, 'worker'>): Promise<void> {
   const port = Number(process.env['API_PORT'] ?? 3001);
   // `rawBody: true` — WAJIB, dan kalau hilang yang rusak cuma di PRODUKSI.
   //
@@ -45,7 +45,7 @@ async function bootstrapApi(): Promise<void> {
   // Logger JSON terstruktur (R-04, §17.1) dipasang SEBELUM modul dirakit,
   // supaya galat saat boot pun ikut terstruktur — dan galat saat boot justru
   // yang paling sering dibaca dari log agregat, bukan dari terminal.
-  const app = await NestFactory.create<NestApplication>(AppModule, {
+  const app = await NestFactory.create<NestApplication>(mode === 'all' ? AllModule : AppModule, {
     rawBody: true,
     logger: new StructuredLogger(),
     // Parser default Express dibongkar DAN dipasang ulang manual di bawah —
@@ -107,7 +107,7 @@ async function bootstrapApi(): Promise<void> {
   app.useWebSocketAdapter(wsAdapter);
 
   await app.listen(port);
-  new Logger('bootstrap').log(`API mendengarkan di :${port} (MODE=api)`);
+  new Logger('bootstrap').log(`API mendengarkan di :${port} (MODE=${mode})`);
 }
 
 async function bootstrapWorker(): Promise<void> {
@@ -117,15 +117,15 @@ async function bootstrapWorker(): Promise<void> {
 }
 
 async function bootstrap(): Promise<void> {
-  const mode = resolveMode();
+  const mode = modeProses();
   // Mode demo yang bercampur kredensial vendor asli ditolak SEBELUM modul apa
-  // pun dirakit, untuk kedua mode proses — lihat `common/demo.ts`.
+  // pun dirakit, untuk SETIAP mode proses — lihat `common/demo.ts`.
   pastikanDemoTidakBercampur();
   if (mode === 'worker') {
     await bootstrapWorker();
     return;
   }
-  await bootstrapApi();
+  await bootstrapApi(mode);
 }
 
 void bootstrap();

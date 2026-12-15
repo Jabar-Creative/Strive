@@ -6,7 +6,23 @@
 > (papan) + PR/isu terbuka. Protokol kerja: `AGENTS.md` (sembilan langkah,
 > WAJIB).
 
-## Keadaan sesaat (1 Des 2026) — BACA INI DULU
+## Keadaan sesaat (15 Des 2026) — BACA INI DULU
+
+**Target hosting berganti ke Railway** (akun baru, kredit trial $5 / 30 hari),
+keputusan Dev A 15 Des. Runbook: `docs/runbooks/deploy-railway.md`, workflow
+manual `Deploy Railway demo` (`.github/workflows/deploy-railway.yml`).
+
+- Agar muat anggaran: `MODE=all` (api + worker satu proses, ditolak tanpa
+  `DEMO_MODE=true`), satu origin lewat rewrite Next (`apps/web/rute-satu-origin.mjs`,
+  build-arg `API_INTERNAL_URL`), satu Bucket Railway, `web` dan `ai` serverless.
+- Terbukti lokal: E2E alur inti + Mastery lewat web satu origin, WebSocket
+  ber-sesi lewat rewrite, body besar dijawab API. **Belum pernah** dijalankan
+  di Railway — runbook langkah 7 adalah pembuktiannya.
+- Yang menahan "live": langkah manusia di runbook 1–4 (akun, service,
+  variabel, secret GitHub `railway-demo`).
+- Jalur VM (`infra/demo`, `deploy-demo.md`) tetap utuh sebagai cadangan.
+
+## Keadaan 1 Des 2026 (riwayat)
 
 **Dev A memegang seluruh repo sejak 1 Des (#266).** Target: **site demo live**
 (semua vendor diganti penyedia demo, hosting gratis). Rencana lengkapnya

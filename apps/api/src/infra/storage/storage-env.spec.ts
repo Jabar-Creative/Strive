@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { bucketAssets, bucketDocuments, createS3FromEnv } from './storage.service';
+import { bucketAssets, bucketDocuments, createS3FromEnv, gayaPath } from './storage.service';
 
 const KUNCI = [
   'NODE_ENV',
@@ -9,6 +9,7 @@ const KUNCI = [
   'S3_SECRET_KEY',
   'S3_BUCKET_DOCUMENTS',
   'S3_BUCKET_ASSETS',
+  'S3_FORCE_PATH_STYLE',
 ] as const;
 const asli = Object.fromEntries(KUNCI.map((k) => [k, process.env[k]]));
 
@@ -114,5 +115,29 @@ describe('nama bucket — gagal tertutup di produksi (#237)', () => {
     kosongkanS3();
     expect(bucketDocuments()).toBe('strive-documents');
     expect(bucketAssets()).toBe('strive-assets');
+  });
+});
+
+describe('S3_FORCE_PATH_STYLE — gaya alamat bucket (Bucket Railway)', () => {
+  it.each([
+    [undefined, true],
+    ['', true],
+    ['true', true],
+    ['salah-ketik', true],
+    ['false', false],
+    [' FALSE ', false],
+  ])('%o → path-style %s', (nilai, harap) => {
+    if (nilai === undefined) delete process.env['S3_FORCE_PATH_STYLE'];
+    else process.env['S3_FORCE_PATH_STYLE'] = nilai;
+    expect(gayaPath()).toBe(harap);
+  });
+
+  it('nilainya benar-benar sampai ke klien S3, bukan cuma ke fungsi', () => {
+    process.env['NODE_ENV'] = 'development';
+    process.env['S3_FORCE_PATH_STYLE'] = 'false';
+    const klien = createS3FromEnv();
+    expect(klien.config.forcePathStyle).toBe(false);
+    delete process.env['S3_FORCE_PATH_STYLE'];
+    expect(createS3FromEnv().config.forcePathStyle).toBe(true);
   });
 });

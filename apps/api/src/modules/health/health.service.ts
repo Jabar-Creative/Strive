@@ -1,6 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import type { HealthResponse } from '@strive/contracts';
 
+import { envTeks } from '../../common/env';
+
 /**
  * Service satu-satunya yang lengkap di sesi fondasi ini.
  *
@@ -14,8 +16,18 @@ export class HealthService {
     return {
       status: 'ok',
       service: 'api',
-      mode: process.env['MODE'] === 'worker' ? 'worker' : 'api',
+      mode: modeDilaporkan(),
       timestamp: new Date().toISOString(),
     };
   }
+}
+
+/**
+ * Pelaporan saja — TIDAK memvalidasi. `modeProses()` sudah menolak nilai asing
+ * saat boot (`main.ts`); health check yang melempar justru mematikan probe
+ * untuk proses yang sehat. (Vitest sendiri menyetel `MODE=test`.)
+ */
+function modeDilaporkan(): HealthResponse['mode'] {
+  const m = envTeks('MODE');
+  return m === 'worker' || m === 'all' ? m : 'api';
 }

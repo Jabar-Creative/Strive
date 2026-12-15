@@ -1,6 +1,7 @@
 export * from './app-origin';
 export * from './env';
 export * from './demo';
+export * from './mode-proses';
 export * from './fitur';
 export * from './observability';
 export * from './security-headers';

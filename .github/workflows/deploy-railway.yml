@@ -1,0 +1,189 @@
+# Deploy SITE DEMO ke Railway — docs/runbooks/deploy-railway.md.
+#
+# Kredit trial $5 / 30 hari, batas 5 service. Susunannya:
+#
+#   web   Next.js, SATU-SATUNYA domain publik. `/api/*` dan `/health*`
+#         diteruskan rewrite ke `app` lewat jaringan privat (satu origin, #176).
+#   app   API + worker satu proses (`MODE=all`, hanya bersama DEMO_MODE=true).
+#   ai    FastAPI, LLM_PROVIDER=demo.
+#   Postgres · Redis (template Railway) · satu Bucket (S3).
+#
+# MANUAL saja. Pemicu otomatis sengaja tidak dipasang: setiap build memakan
+# kuota yang sama dengan pelayanan, dan staging lama menunjukkan bahwa
+# pipeline yang merah terus karena servernya mati berhenti dibaca (#165).
+#
+# Tidak ada integrasi Git Railway (CLAUDE.md "Staging", hal 1): yang naik
+# hanya yang diunggah dari sini, setelah migrasinya lulus.
+#
+# Urutan sama dengan staging lama dan tidak boleh dibalik: migrasi →
+# pemeriksaan skema hanya-baca → app → ai → web → smoke.
+#
+# Dockerfile tiap service TIDAK diambil dari `railway.json` (config-as-code
+# Railway berhenti dibaca untuk service baru — infra/railway/README.md),
+# melainkan dari variabel `RAILWAY_DOCKERFILE_PATH` di service masing-masing.
+#
+# Rahasia & variabel di environment GitHub `railway-demo`:
+#   secrets.RAILWAY_TOKEN         project token (terikat ke project + environment)
+#   secrets.RAILWAY_DATABASE_URL  DATABASE_PUBLIC_URL Postgres +
+#                                 `?sslmode=require&uselibpqcompat=true`
+#   vars.RAILWAY_WEB_HOST         domain publik web, mis. strive-demo.up.railway.app
+name: Deploy Railway demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      semai:
+        description: 'Semai data dev + konten contoh (idempoten — hanya INSERT … ON CONFLICT DO NOTHING). Wajib di deploy pertama.'
+        type: boolean
+        default: true
+
+# Satu deploy pada satu waktu, yang berjalan tidak dibatalkan. Antrean grup
+# ini berkapasitas SATU (#165) — jangan menekan Run berkali-kali.
+concurrency:
+  group: deploy-railway
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+  PNPM_VERSION: '9.15.0'
+  # Nama service, bukan id: runbook membuatnya dengan nama ini, dan log jadi
+  # menyebut nama yang sama dengan dashboard.
+  SERVICE_APP: app
+  SERVICE_AI: ai
+  SERVICE_WEB: web
+
+jobs:
+  migrasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: railway-demo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Lewat proxy TCP publik Postgres. `uselibpqcompat=true` bersama
+      # `sslmode=require` — lihat baris `sslmode` di tabel jebakan CLAUDE.md.
+      - name: Migrasi
+        env:
+          DATABASE_URL: ${{ secrets.RAILWAY_DATABASE_URL }}
+        run: pnpm db:migrate
+
+      - name: Periksa skema — hanya baca
+        env:
+          DATABASE_URL: ${{ secrets.RAILWAY_DATABASE_URL }}
+        run: node scripts/schema-check-readonly.mjs
+
+      # Perkakas resmi repo (F-13, F-11), idempoten secara KONSTRUKSI. Tanpa
+      # semai tidak ada harga, lesson, maupun item store — site terbuka tapi
+      # kosong.
+      - name: Semai data dev + konten contoh
+        if: ${{ inputs.semai }}
+        env:
+          DATABASE_URL: ${{ secrets.RAILWAY_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          pnpm seed
+          pnpm seed:content db/seeds/content/contoh-track.json
+
+      # Seeder idempoten keluar 0 walaupun tidak menyisipkan apa pun, jadi
+      # "perintahnya sukses" bukan bukti datanya ada.
+      - name: Buktikan konten ada — hanya baca
+        if: ${{ inputs.semai }}
+        env:
+          DATABASE_URL: ${{ secrets.RAILWAY_DATABASE_URL }}
+        run: node scripts/schema-check-readonly.mjs --hitung-konten
+
+  railway:
+    needs: migrasi
+    runs-on: ubuntu-latest
+    # Deploy sehat ±6–8 menit untuk ketiganya. Batas per service di bawah yang
+    # memberi pesannya; ini jaring terakhir (#165).
+    timeout-minutes: 40
+    environment: railway-demo
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pasang Railway CLI
+        run: npm install -g @railway/cli@5.77.1 && railway --version
+
+      - name: Deploy app, ai, lalu web
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          set -euo pipefail
+          # `--ci` keluar non-nol kalau build gagal dan kembali saat build
+          # selesai — bukan saat proses baru sehat. Smoke yang menunggu itu.
+          # `timeout` keluar 124 saat menggantung; itu DIBEDAKAN dari build
+          # gagal, karena yang dicari orang berikutnya berbeda (#165).
+          BATAS_DETIK=900
+          deploy() {
+            layanan="$1"
+            echo "mulai unggah Railway: ${layanan} — batas ${BATAS_DETIK} detik"
+            mulai=$SECONDS
+            kode=0
+            timeout "${BATAS_DETIK}" railway up --ci --service "$layanan" || kode=$?
+            lama=$((SECONDS - mulai))
+            if [ "$kode" = "124" ]; then
+              echo "::error::Unggah Railway MENGGANTUNG untuk ${layanan}: tidak selesai dalam ${BATAS_DETIK} detik. Periksa antrean build Railway, bukan kode. Service berikutnya tidak diunggah."
+              exit 1
+            fi
+            if [ "$kode" != "0" ]; then
+              echo "::error::Unggah Railway GAGAL untuk ${layanan} setelah ${lama} detik, keluar ${kode}. Service berikutnya tidak diunggah."
+              exit 1
+            fi
+            echo "unggah Railway selesai: ${layanan} (${lama} detik)"
+          }
+          # app dulu (skema baru sudah ada), web TERAKHIR — web tidak pernah
+          # naik mendahului API yang dipanggilnya.
+          deploy "$SERVICE_APP"
+          deploy "$SERVICE_AI"
+          deploy "$SERVICE_WEB"
+
+  smoke:
+    needs: railway
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: railway-demo
+    env:
+      WEB_HOST: ${{ vars.RAILWAY_WEB_HOST }}
+    steps:
+      # Semuanya lewat DOMAIN WEB — itu sekaligus membuktikan rewrite satu
+      # origin. `app` sengaja tidak punya domain publik.
+      - name: Kesiapan API (lewat web), MODE=all, dan halaman login
+        run: |
+          set -euo pipefail
+          [ -n "$WEB_HOST" ] || { echo "::error::vars.RAILWAY_WEB_HOST kosong"; exit 1; }
+          tunggu() {
+            url="$1"; pola="$2"
+            for i in $(seq 1 40); do
+              badan=$(curl -fsS --max-time 20 "$url" 2>/dev/null || true)
+              if printf '%s' "$badan" | grep -Eq "$pola"; then printf '%s\n' "$badan"; return 0; fi
+              echo "menunggu $url ($i/40)"
+              sleep 10
+            done
+            echo "::error::tidak sehat: $url"
+            return 1
+          }
+          # Service yang tidur (serverless) bangun oleh request pertama —
+          # karena itu menunggu, bukan sekali tembak.
+          tunggu "https://$WEB_HOST/health/ready" '"siap"'
+          tunggu "https://$WEB_HOST/health" '"mode"[[:space:]]*:[[:space:]]*"all"'
+          # Handshake socket.io lewat rewrite: garis miring di ujung WAJIB
+          # sampai ke API (apps/web/rute-satu-origin.mjs).
+          tunggu "https://$WEB_HOST/api/v1/ws/?EIO=4&transport=polling" '"sid"'
+          kode=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "https://$WEB_HOST/login")
+          [ "$kode" = "200" ] || { echo "::error::/login HTTP $kode"; exit 1; }
+          echo "Site demo hidup di https://$WEB_HOST"

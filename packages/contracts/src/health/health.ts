@@ -10,7 +10,8 @@ import { z } from 'zod';
 export const healthResponseSchema = z.object({
   status: z.literal('ok'),
   service: z.enum(['api', 'ai']),
-  mode: z.enum(['api', 'worker']),
+  // `all` = api + worker satu proses, khusus site demo (apps/api common/mode-proses.ts).
+  mode: z.enum(['api', 'worker', 'all']),
   timestamp: z.string().datetime(),
 });
 
