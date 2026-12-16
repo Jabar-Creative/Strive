@@ -107,7 +107,7 @@ Nilai `${{…}}` adalah *reference variable* Railway — tempel apa adanya.
 | `APP_URL` | `https://${{web.RAILWAY_PUBLIC_DOMAIN}}` |
 | `API_URL` | `https://${{web.RAILWAY_PUBLIC_DOMAIN}}` — URL API **publik** = domain web (satu origin) |
 | `TRUST_PROXY_HOPS` | `1` — lihat langkah 7 |
-| `AI_SERVICE_URL` | `http://${{ai.RAILWAY_PRIVATE_DOMAIN}}:8000` |
+| `AI_SERVICE_URL` | `http://ai.railway.internal:8000` — lihat catatan *private domain* di bawah |
 | `AI_SERVICE_TOKEN` | `${{ai.AI_SERVICE_TOKEN}}` |
 | `S3_ENDPOINT` · `S3_REGION` · `S3_ACCESS_KEY` · `S3_SECRET_KEY` | dari panel kredensial **Bucket** (reference ke variabelnya) |
 | `S3_BUCKET_DOCUMENTS` · `S3_BUCKET_ASSETS` | **keduanya** `${{Bucket.BUCKET}}` — nama bucket untuk API S3, bukan `RAILWAY_BUCKET_NAME` |
@@ -142,8 +142,8 @@ lebih lambat beberapa detik.
 |---|---|
 | `RAILWAY_DOCKERFILE_PATH` | `infra/Dockerfile.web` |
 | `NEXT_PUBLIC_DEMO_MODE` | `true` — **di-inline saat build** |
-| `API_INTERNAL_URL` | `http://${{app.RAILWAY_PRIVATE_DOMAIN}}:3001` — **dibekukan saat build** ke rewrite |
-| `API_URL` | `http://${{app.RAILWAY_PRIVATE_DOMAIN}}:3001` — runtime, untuk middleware konsol |
+| `API_INTERNAL_URL` | `http://app.railway.internal:3001` — **dibekukan saat build** ke rewrite |
+| `API_URL` | `http://app.railway.internal:3001` — runtime, untuk middleware konsol |
 | `PORT` | `3000` |
 | `HOSTNAME` | `0.0.0.0` |
 
@@ -152,6 +152,14 @@ origin yang sama (`apps/web/lib/api-base.ts`).
 
 Settings: **Generate Domain** → port `3000`. Healthcheck Path `/login`.
 **Serverless nyala.**
+
+> **Private domain ditulis langsung, bukan `${{x.RAILWAY_PRIVATE_DOMAIN}}`.**
+> Reference itu bernilai KOSONG sampai service tujuannya pernah deploy sekali
+> (endpoint jaringan privatnya baru dibuat saat deploy pertama). Di deploy
+> pertama, `web` akan membekukan `http://:3001` ke rewrite-nya dan `app`
+> memanggil `http://:8000`, tanpa galat apa pun saat build. Nama
+> `<service>.railway.internal` mengikuti nama service, jadi nama persis di
+> langkah 2 tetap wajib. Ditemukan saat setup pertama, 15 Des.
 
 > Dua variabel `web` dibaca **saat build**. Mengubahnya tanpa deploy ulang
 > tidak mengubah apa pun di site yang berjalan.
@@ -163,6 +171,22 @@ menyimpan antrean BullMQ; kunci yang diusir diam-diam adalah job yang
 hilang diam-diam.
 
 ## 4 · GitHub (sekali)
+
+> **Akun trial tidak bisa membuat project token** (diukur 15 Des 2026). Selama
+> masih trial, workflow di langkah 5 tidak bisa dipakai; jalankan urutan yang
+> sama dari mesinmu dengan Railway CLI yang login sebagai dirimu:
+>
+> ```bash
+> railway login && railway link            # project strive-demo, env production
+> export DATABASE_URL="$(railway variables --service Postgres --kv | sed -n 's/^DATABASE_PUBLIC_URL=//p')?sslmode=require&uselibpqcompat=true"
+> pnpm db:migrate && node scripts/schema-check-readonly.mjs
+> pnpm seed && pnpm seed:content db/seeds/content/contoh-track.json
+> node scripts/schema-check-readonly.mjs --hitung-konten
+> railway up --ci --service app && railway up --ci --service ai && railway up --ci --service web
+> ```
+>
+> Lalu smoke yang sama dengan job `smoke` di workflow. Urutannya tidak boleh
+> dibalik, alasannya sama dengan workflow.
 
 1. Railway: Project Settings → Tokens → buat **project token** untuk
    environment `production`.
