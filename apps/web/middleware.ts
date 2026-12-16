@@ -20,8 +20,45 @@ import { HALAMAN_TERLARANG, putusAksesConsole } from '@/lib/console-guard';
 
 const API_URL = process.env.API_URL || 'http://localhost:3001';
 
+/**
+ * Cookie sesi Better-Auth. Di HTTPS namanya berawalan `__Secure-` — tanpa
+ * awalan itu pemeriksaan ini akan memulangkan SEMUA pengguna di demo/produksi
+ * ke /login sementara di localhost terlihat benar.
+ */
+const COOKIE_SESI = /(?:^|;\s*)(?:__Secure-)?better-auth\.session_token=[^;\s]/;
+
+/** Prefiks rute (student). Harus sejalan dengan `config.matcher` di bawah. */
+const RUTE_STUDENT = [
+  '/hub',
+  '/learn',
+  '/squad',
+  '/clinic',
+  '/career',
+  '/mastery',
+  '/store',
+  '/wallet',
+] as const;
+
+function ruteStudent(pathname: string): boolean {
+  return RUTE_STUDENT.some((r) => pathname === r || pathname.startsWith(`${r}/`));
+}
+
 export async function middleware(req: NextRequest) {
   const cookie = req.headers.get('cookie');
+
+  // Rute (student): cukup periksa KEBERADAAN cookie sesi, tanpa GET /me.
+  // Tanpanya pengunjung yang belum masuk (atau baru keluar) mendarat di
+  // layar galat yang mencetak pesan mentah API ("kirim cookie sesi atau
+  // header Authorization Bearer") — temuan QA demo Railway, 15 Des 2026.
+  // Sesi yang ada tapi basi tetap ditangani tiap layar lewat `code`
+  // UNAUTHENTICATED; menambah satu GET /me per navigasi student hanya untuk
+  // kasus itu adalah harga latensi yang tidak sepadan.
+  if (ruteStudent(req.nextUrl.pathname)) {
+    return cookie && COOKIE_SESI.test(cookie)
+      ? NextResponse.next()
+      : NextResponse.redirect(new URL('/login', req.url));
+  }
+
   if (!cookie) {
     return NextResponse.redirect(new URL('/login', req.url));
   }
@@ -58,5 +95,16 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/mentor/:path*', '/admin/:path*'],
+  matcher: [
+    '/mentor/:path*',
+    '/admin/:path*',
+    '/hub/:path*',
+    '/learn/:path*',
+    '/squad/:path*',
+    '/clinic/:path*',
+    '/career/:path*',
+    '/mastery/:path*',
+    '/store/:path*',
+    '/wallet/:path*',
+  ],
 };
