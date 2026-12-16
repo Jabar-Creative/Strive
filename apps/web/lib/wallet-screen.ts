@@ -104,6 +104,26 @@ export function ledgerTiba(state: WalletState, res: WalletLedgerResponse): Walle
 }
 
 /**
+ * Segarkan saldo DAN entri terbaru tanpa fase memuat — dipakai setelah
+ * top-up lunas lewat polling. Versi lama hanya menyalin `balance`: saldo
+ * naik tapi baris "Top-up paket koin" baru muncul setelah muat ulang
+ * (QA demo Railway, 15 Des 2026).
+ *
+ * Entri baru dari `recent_entries` diletakkan di DEPAN (urutan server,
+ * terbaru dulu), yang sudah tampil tidak digandakan. `fase` sengaja TIDAK
+ * diubah: berpindah 'kosong' → 'siap' merender pohon lain dan me-remount
+ * TopupSection tepat saat kartu "berhasil" harus tampil — alasan yang sama
+ * kenapa penyegaran ini tidak memanggil `muat()`. Di fase 'kosong' yang
+ * berubah hanya saldonya; daftar muncul di kunjungan berikutnya.
+ */
+export function walletSegar(state: WalletState, res: WalletResponse): WalletState {
+  if (state.fase === 'memuat' || state.fase === 'gagal') return state;
+  const sudahAda = new Set(state.entri.map((e) => e.id));
+  const baru = res.recent_entries.filter((e) => !sudahAda.has(e.id));
+  return { ...state, saldo: res.balance, entri: [...baru, ...state.entri] };
+}
+
+/**
  * Permintaan ledger dimulai. Klik ganda TIDAK boleh memicu request kedua:
  * begitu `memuatLagi` true, state dikembalikan apa adanya (guard mesin —
  * tombol yang disabled di komponen hanya lapis pertama).

@@ -1,6 +1,7 @@
 import { Nav } from '@/components/nav';
 import { NotificationBell } from '@/components/notification-bell';
 import { NotificationProvider } from '@/components/notification-provider';
+import { TombolKeluar } from '@/components/tombol-keluar';
 
 const LINKS = [
   { href: '/hub', label: 'Hub' },
@@ -26,7 +27,15 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
       {/* Provider notifikasi membungkus Nav (lonceng) DAN children (banner
           streak di Hub) — satu state untuk keduanya, N-02. */}
       <NotificationProvider>
-        <Nav links={LINKS} aksi={<NotificationBell />} />
+        <Nav
+          links={LINKS}
+          aksi={
+            <span className="flex items-center gap-3">
+              <NotificationBell />
+              <TombolKeluar />
+            </span>
+          }
+        />
         {children}
       </NotificationProvider>
     </main>
