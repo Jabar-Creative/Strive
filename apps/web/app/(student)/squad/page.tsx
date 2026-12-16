@@ -1,5 +1,8 @@
+import type { Metadata } from 'next';
 import { ReviewQueueScreen } from '@/components/review-queue-screen';
 import { SquadScreen } from '@/components/squad-screen';
+
+export const metadata: Metadata = { title: 'Squad' };
 
 /**
  * /squad — layar squad & papan mingguan (Q-05), lalu antrean review (PR-03)

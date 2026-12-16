@@ -44,7 +44,7 @@ export function NotificationBell() {
     <div className="relative">
       <button
         type="button"
-        className="rounded-ctl border border-line px-2 py-1 text-sm hover:bg-line"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-ctl border border-line px-2 text-sm hover:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         aria-expanded={terbuka}
         aria-haspopup="dialog"
         aria-label={

@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { TrackList } from '@/components/track-list';
+
+export const metadata: Metadata = { title: 'Belajar' };
 
 /**
  * /learn — layar daftar track & progres (L-05). Seluruh progres dihitung

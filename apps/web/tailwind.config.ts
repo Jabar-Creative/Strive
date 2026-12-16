@@ -25,6 +25,23 @@ import animate from 'tailwindcss-animate';
  * template shadcn standar (hsl() akan invalid kalau argumennya sudah berupa
  * string hex).
  */
+/**
+ * Warna token dibungkus `color-mix()` dengan placeholder `<alpha-value>`.
+ *
+ * Kenapa: nilai custom property di repo ini HEX (`#4f3de8`), dan Tailwind 3
+ * tidak bisa menyuntikkan opasitas ke `var(--x)` polos. Akibatnya setiap
+ * modifier opasitas (`hover:bg-primary/90`, `bg-flame-500/15`,
+ * `border-destructive/40`, ...) DIAM-DIAM tidak menghasilkan CSS sama sekali
+ * — ±60 pemakaian di 18 berkas, termasuk tint StreakChip/CoinPill/Pill dan
+ * seluruh hover tombol. Ditemukan audit desain 15 Des dengan memeriksa
+ * stylesheet situs demo: kelasnya tidak ada.
+ *
+ * Tanpa modifier, Tailwind mengganti `<alpha-value>` dengan `1` atau
+ * `var(--tw-*-opacity)` (bernilai 1), jadi warnanya identik dengan sebelumnya.
+ */
+const tok = (name: string) =>
+  `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 const config: Config = {
   darkMode: ['class'],
   content: [
@@ -41,58 +58,58 @@ const config: Config = {
     },
     extend: {
       colors: {
-        border: 'var(--border)',
-        input: 'var(--input)',
-        ring: 'var(--ring)',
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
+        border: tok('--border'),
+        input: tok('--input'),
+        ring: tok('--ring'),
+        background: tok('--background'),
+        foreground: tok('--foreground'),
         primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
+          DEFAULT: tok('--primary'),
+          foreground: tok('--primary-foreground'),
         },
         secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
+          DEFAULT: tok('--secondary'),
+          foreground: tok('--secondary-foreground'),
         },
         destructive: {
-          DEFAULT: 'var(--destructive)',
-          foreground: 'var(--destructive-foreground)',
+          DEFAULT: tok('--destructive'),
+          foreground: tok('--destructive-foreground'),
         },
         // `success` BUKAN slot bawaan shadcn — tambahan F-07 (docs/PRD.md
         // §14.1, mint-500 = "Benar, selesai, tervalidasi"). Lihat komentar
         // panjang di app/globals.css soal kenapa perlu `--ink-on-accent`
         // sebagai foreground-nya, bukan `paper`.
         success: {
-          DEFAULT: 'var(--success)',
-          foreground: 'var(--success-foreground)',
+          DEFAULT: tok('--success'),
+          foreground: tok('--success-foreground'),
         },
         muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
+          DEFAULT: tok('--muted'),
+          foreground: tok('--muted-foreground'),
         },
         accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accent-foreground)',
+          DEFAULT: tok('--accent'),
+          foreground: tok('--accent-foreground'),
         },
         popover: {
-          DEFAULT: 'var(--popover)',
-          foreground: 'var(--popover-foreground)',
+          DEFAULT: tok('--popover'),
+          foreground: tok('--popover-foreground'),
         },
         card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
+          DEFAULT: tok('--card'),
+          foreground: tok('--card-foreground'),
         },
 
         // ── Token Strive — docs/PRD.md §14.1 ──────────────────────────────
-        indigo: { 600: 'var(--color-indigo-600)' },
-        flame: { 500: 'var(--color-flame-500)' },
-        coin: { 500: 'var(--color-coin-500)' },
-        mint: { 500: 'var(--color-mint-500)' },
-        rose: { 500: 'var(--color-rose-500)' },
-        ink: { 900: 'var(--color-ink-900)', 500: 'var(--color-ink-500)' },
-        paper: 'var(--color-paper)',
-        surface: 'var(--color-surface)',
-        line: 'var(--color-line)',
+        indigo: { 600: tok('--color-indigo-600') },
+        flame: { 500: tok('--color-flame-500') },
+        coin: { 500: tok('--color-coin-500') },
+        mint: { 500: tok('--color-mint-500') },
+        rose: { 500: tok('--color-rose-500') },
+        ink: { 900: tok('--color-ink-900'), 500: tok('--color-ink-500') },
+        paper: tok('--color-paper'),
+        surface: tok('--color-surface'),
+        line: tok('--color-line'),
       },
       borderRadius: {
         lg: 'var(--radius)',

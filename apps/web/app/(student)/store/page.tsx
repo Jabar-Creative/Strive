@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { StoreScreen } from '@/components/store-screen';
+
+export const metadata: Metadata = { title: 'Store' };
 
 /**
  * /store — etalase Strive Store (ST-02): 8 item seed, pembelian transaksional

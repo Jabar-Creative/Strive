@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { ClinicScreen } from '@/components/clinic-screen';
+
+export const metadata: Metadata = { title: 'Klinik plagiarisme' };
 
 /**
  * Layar Klinik plagiarisme — K-04. Seluruh isinya butuh cookie sesi ke API,
