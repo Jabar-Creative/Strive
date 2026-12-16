@@ -39,7 +39,7 @@ function SectionHeading({ id, title, note }: { id: string; title: string; note: 
 }
 
 function VariantLabel({ children }: { children: React.ReactNode }) {
-  return <p className="mb-2 font-mono text-label uppercase text-ink-500">{children}</p>;
+  return <p className="mb-2 text-label text-ink-500">{children}</p>;
 }
 
 const STREAK_STATUSES: readonly StreakStatus[] = ['active', 'at_risk', 'frozen', 'broken'];
@@ -49,7 +49,7 @@ export default function KitPage() {
   return (
     <main className="mx-auto max-w-4xl space-y-14 px-6 py-12">
       <header>
-        <p className="font-mono text-label uppercase text-ink-500">/_kit · item F-07</p>
+        <p className="text-label text-ink-500">/_kit · item F-07</p>
         <h1 className="mt-2 font-display text-display text-ink-900">UI kit</h1>
         <p className="mt-4 text-body text-ink-900">
           Halaman internal untuk membuktikan tujuh komponen UI kit dari <code>docs/PRD.md</code>{' '}
@@ -180,7 +180,7 @@ export default function KitPage() {
           <SectionHeading
             id="coin-heading"
             title="5 · CoinPill"
-            note="font-mono tabular-nums, format ribuan Indonesia. Tanda +/- tidak bergantung warna saja."
+            note="font-num tabular-nums, format ribuan Indonesia. Tanda +/- tidak bergantung warna saja."
           />
           <div className="flex flex-wrap items-center gap-3">
             <div>

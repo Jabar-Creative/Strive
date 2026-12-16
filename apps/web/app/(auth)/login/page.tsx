@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@strive/ui';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@strive/ui';
+import { Card, CardContent, CardDescription, CardHeader } from '@strive/ui';
 
 import { authClient } from '@/lib/auth-client';
 import { validateLogin, type LoginErrors } from '@/lib/auth-forms';
@@ -51,10 +51,12 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="mx-auto w-full max-w-sm px-6 py-12">
+    <section className="mx-auto w-full max-w-md px-4 py-8 sm:py-14">
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Masuk</CardTitle>
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+            Masuk
+          </h1>
           <CardDescription>Lanjutkan streak dan misi harianmu.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -65,13 +67,17 @@ export default function LoginPage() {
               </label>
               <input
                 autoComplete="email"
-                className="h-10 rounded-ctl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="h-12 rounded-2xl border border-input bg-surface px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 id="email"
                 onChange={(e) => setEmail(e.target.value)}
                 type="email"
                 value={email}
               />
-              {errors['email'] && <p className="text-sm text-destructive">{errors['email']}</p>}
+              {errors['email'] && (
+                <p className="text-sm text-destructive" role="alert">
+                  {errors['email']}
+                </p>
+              )}
             </div>
 
             <div className="grid gap-2">
@@ -80,26 +86,31 @@ export default function LoginPage() {
               </label>
               <input
                 autoComplete="current-password"
-                className="h-10 rounded-ctl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="h-12 rounded-2xl border border-input bg-surface px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 id="password"
                 onChange={(e) => setPassword(e.target.value)}
                 type="password"
                 value={password}
               />
               {errors['password'] && (
-                <p className="text-sm text-destructive">{errors['password']}</p>
+                <p className="text-sm text-destructive" role="alert">
+                  {errors['password']}
+                </p>
               )}
             </div>
 
             {gagal && (
               <p
-                className="rounded-ctl border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+                className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
                 role="alert"
               >
                 {gagal}
               </p>
             )}
 
+            <p className="sr-only" role="status">
+              {mengirim ? 'Memeriksa email dan password…' : ''}
+            </p>
             <Button disabled={mengirim} type="submit">
               {mengirim ? 'Memeriksa…' : 'Masuk'}
             </Button>
@@ -107,14 +118,17 @@ export default function LoginPage() {
             <p className="text-center text-sm text-muted-foreground">
               Belum punya akun?{' '}
               <Link
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline"
                 href="/register"
               >
                 Daftar
               </Link>
             </p>
             <p className="text-center text-sm text-muted-foreground">
-              <Link className="underline-offset-4 hover:underline" href="/reset">
+              <Link
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                href="/reset"
+              >
                 Lupa password?
               </Link>
             </p>

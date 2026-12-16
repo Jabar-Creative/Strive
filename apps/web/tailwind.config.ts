@@ -101,15 +101,18 @@ const config: Config = {
         },
 
         // ── Token Strive — docs/PRD.md §14.1 ──────────────────────────────
-        indigo: { 600: tok('--color-indigo-600') },
-        flame: { 500: tok('--color-flame-500') },
-        coin: { 500: tok('--color-coin-500') },
+        // Revamp "Saku" 16 Des: `indigo-600` diganti nama jadi `brand`
+        // (nilainya hitam sekarang, jadi nama warna lama akan berbohong).
+        brand: tok('--color-brand'),
+        lime: { 300: tok('--color-lime-300') },
+        flame: { 500: tok('--color-flame-500'), 600: tok('--color-flame-600') },
+        coin: { 500: tok('--color-coin-500'), 700: tok('--color-coin-700') },
         mint: { 500: tok('--color-mint-500') },
         rose: { 500: tok('--color-rose-500') },
         ink: { 900: tok('--color-ink-900'), 500: tok('--color-ink-500') },
         paper: tok('--color-paper'),
         surface: tok('--color-surface'),
-        line: tok('--color-line'),
+        line: { DEFAULT: tok('--color-line'), strong: tok('--color-line-strong') },
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -123,28 +126,25 @@ const config: Config = {
       // di app/layout.tsx. Fallback stack dipilih agar tetap terbaca kalau
       // Google Fonts gagal dimuat.
       fontFamily: {
-        display: ['var(--font-display)', 'Segoe UI', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['var(--font-body)', 'Segoe UI', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         body: ['var(--font-body)', 'Segoe UI', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: [
-          'var(--font-mono)',
-          'ui-monospace',
-          'SFMono-Regular',
-          'Menlo',
-          'Consolas',
-          'monospace',
-        ],
+        // Revamp "Saku": tidak ada lagi font mono sebagai "kostum teknis".
+        // Angka (saldo, skor, poin) memakai font body dengan tabular-nums —
+        // lihat `.font-num` di app/globals.css.
+        num: ['var(--font-body)', 'Segoe UI', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       // Enam peran tipografi Strive — docs/PRD.md §14.2. Ukuran, bobot, dan
       // letter-spacing SALIN PERSIS dari tabel PRD; line-height tidak
       // ditentukan PRD, jadi diisi nilai wajar (keputusan Dev B, dicatat di
       // laporan sesi F-06).
       fontSize: {
-        display: ['40px', { lineHeight: '1.1', fontWeight: '800' }],
-        title: ['24px', { lineHeight: '1.25', fontWeight: '700' }],
+        // Revamp "Saku" 16 Des: label tidak lagi huruf kapital mono 11px.
+        display: ['44px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '800' }],
+        title: ['24px', { lineHeight: '1.2', letterSpacing: '-0.01em', fontWeight: '700' }],
         body: ['15px', { lineHeight: '1.6', fontWeight: '400' }],
         caption: ['13px', { lineHeight: '1.5', fontWeight: '500' }],
-        label: ['11px', { lineHeight: '1.4', letterSpacing: '0.1em', fontWeight: '500' }],
-        data: ['14px', { lineHeight: '1.4', fontWeight: '400' }],
+        label: ['13px', { lineHeight: '1.4', fontWeight: '600' }],
+        data: ['14px', { lineHeight: '1.4', fontWeight: '500' }],
       },
       // Gerak Strive — docs/PRD.md §14.3. `--t-base`/`--t-cel` di globals.css
       // adalah shorthand gabungan; di sini dipetakan sebagai pecahan

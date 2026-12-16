@@ -25,6 +25,7 @@ import {
   type CvState,
 } from '@/lib/cv-builder';
 import { apiBase } from '@/lib/api-base';
+import { Ikon } from './ikon';
 
 /**
  * Layar ATS CV — AI-07 (Dev B), PRD §7 E8 + wireframe p06. Asinkron penuh:
@@ -156,19 +157,16 @@ export function CvBuilderScreen() {
   const temuan = state.hasil ? temuanDari(state.hasil.ats_findings) : [];
 
   return (
-    <div
-      className="mx-auto flex w-full max-w-sm flex-col gap-3 px-4 pb-8 pt-2"
-      data-testid="cv-builder"
-    >
+    <div className="flex w-full flex-col gap-4" data-testid="cv-builder">
       <header>
-        <p className="font-mono text-label uppercase text-ink-500">Karir · ATS CV</p>
+        <h2 className="text-xl font-bold">CV ramah ATS</h2>
         <p className="mt-1 text-sm text-ink-500">
-          Skor ATS deterministik dari dokumen atau profilmu — {state.biaya ?? 400} koin per
-          generate, kuota 10 run AI/hari (bergabung dengan Prompt Lab dan Mastery).
+          Skor ATS dihitung dengan aturan tetap dari dokumen atau profilmu. {state.biaya ?? 400}{' '}
+          koin per generate, kuota 10 run AI/hari (bergabung dengan Prompt Lab dan Mastery).
         </p>
       </header>
 
-      <section className="rounded-card border border-line bg-background p-4">
+      <section className="rounded-card bg-surface p-5 ring-1 ring-line">
         <fieldset>
           <legend className="text-sm font-medium">Sumber CV</legend>
           <div className="mt-2 flex flex-col gap-2">
@@ -211,13 +209,23 @@ export function CvBuilderScreen() {
         </fieldset>
 
         {state.sumber === 'upload' ? (
-          <input
-            type="file"
-            accept=".pdf,.docx,application/pdf"
-            className="mt-3 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm"
-            onChange={(e) => void pilihBerkas(e.target.files?.[0] ?? null)}
-            data-testid="cv-berkas"
-          />
+          <div className="mt-3">
+            <input
+              id="berkas-cv"
+              type="file"
+              accept=".pdf,.docx,application/pdf"
+              className="peer sr-only"
+              onChange={(e) => void pilihBerkas(e.target.files?.[0] ?? null)}
+              data-testid="cv-berkas"
+            />
+            <label
+              htmlFor="berkas-cv"
+              className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 border-dashed border-line-strong bg-paper px-4 py-3 text-[15px] font-semibold transition-colors hover:bg-line peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
+            >
+              <Ikon nama="unggah" />
+              Pilih berkas CV (PDF atau DOCX)
+            </label>
+          </div>
         ) : (
           <div className="mt-3 flex flex-col gap-3">
             <div>
@@ -227,7 +235,7 @@ export function CvBuilderScreen() {
               <input
                 id="cv-nama"
                 type="text"
-                className="mt-1 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 maxLength={200}
                 value={state.profil.nama}
                 onChange={(e) => setState((s) => isiProfil(s, 'nama', e.target.value))}
@@ -241,7 +249,7 @@ export function CvBuilderScreen() {
               <input
                 id="cv-headline"
                 type="text"
-                className="mt-1 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 maxLength={200}
                 value={state.profil.headline}
                 onChange={(e) => setState((s) => isiProfil(s, 'headline', e.target.value))}
@@ -254,7 +262,7 @@ export function CvBuilderScreen() {
               </label>
               <textarea
                 id="cv-ringkasan"
-                className="mt-1 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 rows={3}
                 maxLength={2000}
                 value={state.profil.ringkasan}
@@ -270,7 +278,7 @@ export function CvBuilderScreen() {
               <input
                 id="cv-keterampilan"
                 type="text"
-                className="mt-1 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 placeholder="SQL, Python, Menulis riset"
                 value={state.profil.keterampilan}
                 onChange={(e) => setState((s) => isiProfil(s, 'keterampilan', e.target.value))}
@@ -287,7 +295,7 @@ export function CvBuilderScreen() {
           <input
             id="cv-target-role"
             type="text"
-            className="mt-1 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="mis. Data Analyst"
             maxLength={120}
             value={state.targetRole}
@@ -313,7 +321,7 @@ export function CvBuilderScreen() {
 
         <button
           type="button"
-          className="mt-3 rounded-ctl bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50"
+          className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
           disabled={!siapGenerate || state.faseJob === 'menunggu'}
           onClick={generate}
           data-testid="tombol-generate"
@@ -326,32 +334,32 @@ export function CvBuilderScreen() {
 
       {state.faseJob === 'menunggu' ? (
         <section
-          className="rounded-card border border-line bg-background p-4"
+          className="rounded-card bg-surface p-5 ring-1 ring-line"
           role="status"
           data-testid="cv-menunggu"
         >
           <p className="font-medium">Sedang diproses</p>
           <p className="mt-1 text-sm text-ink-500">
-            {state.statusServer === 'running' ? 'Dikerjakan layanan AI' : 'Antre'} — status
-            diperiksa otomatis sampai hasil tiba.
+            {state.statusServer === 'running' ? 'Dikerjakan layanan AI' : 'Antre'}. Status diperiksa
+            otomatis sampai hasil tiba.
           </p>
         </section>
       ) : null}
 
       {state.faseJob === 'gagalJob' && state.galatJob ? (
         <section
-          className="rounded-card border border-line bg-background p-4"
+          className="rounded-card bg-surface p-5 ring-1 ring-line"
           role="alert"
           data-testid="cv-galat-job"
         >
           <p className="font-medium">Generate gagal</p>
           <p className="mt-1 text-sm text-flame-600">
             {pesanGalatCv(state.galatJob.code, state.biaya)}{' '}
-            <span className="font-mono text-label text-ink-500">{state.galatJob.code}</span>
+            <span className="font-num text-label text-ink-500">{state.galatJob.code}</span>
           </p>
           <button
             type="button"
-            className="mt-3 rounded-ctl border border-line px-4 py-2 text-sm hover:bg-line"
+            className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-ink-900 ring-1 ring-inset ring-ink-900 transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-ink-500 disabled:ring-line"
             onClick={ulangi}
             data-testid="tombol-ulangi"
           >
@@ -361,17 +369,14 @@ export function CvBuilderScreen() {
       ) : null}
 
       {state.faseJob === 'selesai' && state.hasil ? (
-        <section
-          className="rounded-card border border-line bg-background p-4"
-          data-testid="cv-hasil"
-        >
+        <section className="rounded-card bg-surface p-5 ring-1 ring-line" data-testid="cv-hasil">
           <p className="font-medium">Skor ATS</p>
           <p className="mt-1 text-3xl font-medium">
             {state.hasil.ats_score ?? '-'}
             <span className="text-base font-normal text-ink-500">/100</span>
           </p>
           <p className="mt-1 text-label text-ink-500">
-            deterministik — sama untuk dokumen yang sama
+            dengan aturan tetap, jadi sama untuk dokumen yang sama
           </p>
 
           {temuan.length > 0 ? (
@@ -385,8 +390,8 @@ export function CvBuilderScreen() {
                   <span
                     className={
                       t.severity === 'error'
-                        ? 'font-mono text-label uppercase text-flame-600'
-                        : 'font-mono text-label uppercase text-ink-500'
+                        ? 'text-label text-flame-600'
+                        : 'text-label text-ink-500'
                     }
                   >
                     {LABEL_SEVERITY[t.severity]}
@@ -412,7 +417,7 @@ export function CvBuilderScreen() {
             </a>
           ) : null}
           <p className="mt-2 text-label text-ink-500">
-            Hasil CV satu kolom, tanpa tabel dan ikon — ramah parser ATS.
+            Hasil CV satu kolom, tanpa tabel dan ikon, supaya terbaca sistem ATS.
           </p>
         </section>
       ) : null}
@@ -422,7 +427,7 @@ export function CvBuilderScreen() {
 
 function Pesan({ teks }: { teks: string }) {
   return (
-    <div className="mx-auto w-full max-w-sm px-4 py-10 text-center text-sm text-ink-500">
+    <div className="mx-auto w-full max-w-md px-4 py-10 text-center text-sm text-ink-500">
       {teks}
     </div>
   );

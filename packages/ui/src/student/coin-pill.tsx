@@ -23,7 +23,7 @@ export interface CoinPillProps {
 const THOUSANDS_FORMATTER = new Intl.NumberFormat('id-ID');
 
 /**
- * CoinPill — docs/PRD.md §14.4. `font-mono tabular-nums` WAJIB (PRD §14.2:
+ * CoinPill — docs/PRD.md §14.4. `font-num tabular-nums` WAJIB (PRD §14.2:
  * "Data/angka: JetBrains Mono, tabular-nums") supaya kolom angka di daftar
  * (mis. riwayat ledger) rata secara visual.
  *
@@ -43,7 +43,7 @@ export function CoinPill({ amount, variant = 'balance', className }: CoinPillPro
     ? amount < 0
       ? 'text-rose-500'
       : 'text-mint-500'
-    : 'text-coin-500';
+    : 'text-coin-700';
 
   const label = isDelta
     ? `${amount >= 0 ? 'Tambahan' : 'Pengurangan'} ${formatted} Strive Coins`
@@ -56,7 +56,7 @@ export function CoinPill({ amount, variant = 'balance', className }: CoinPillPro
       aria-label={label}
     >
       <Coins aria-hidden="true" className={cn('size-4', iconClassName)} />
-      <span className="font-mono text-data tabular-nums">
+      <span className="font-num text-data tabular-nums">
         {sign}
         {formatted}
       </span>

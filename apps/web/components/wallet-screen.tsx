@@ -28,6 +28,8 @@ import {
   type WalletState,
 } from '@/lib/wallet-screen';
 import { apiBase } from '@/lib/api-base';
+import { Ikon } from './ikon';
+import { KepalaHalaman, WADAH } from './kepala-halaman';
 
 // Zona waktu PENGGUNA untuk jam riwayat koin (isu #182): dari perambannya
 // sendiri — sumber yang benar untuk transaksi milik pengguna, tanpa request
@@ -77,7 +79,7 @@ function pesanGalat(code: string): string {
 const CHIP_ARAH = {
   masuk: { simbol: '＋', kelas: 'bg-mint-500/15 text-mint-500' },
   keluar: { simbol: '−', kelas: 'bg-rose-500/15 text-rose-500' },
-  tahan: { simbol: '◌', kelas: 'bg-coin-500/20 text-coin-500' },
+  tahan: { simbol: '◌', kelas: 'bg-coin-500/20 text-coin-700' },
 } as const;
 
 export function WalletScreen() {
@@ -147,7 +149,7 @@ export function WalletScreen() {
         aksi={
           sesiHabis ? (
             <Link
-              className="min-h-12 rounded-ctl border border-line px-4 py-3 text-center text-body hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-surface px-6 font-semibold ring-1 ring-inset ring-ink-900 hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               href="/login"
             >
               Masuk lagi
@@ -162,7 +164,11 @@ export function WalletScreen() {
 
   if (state.fase === 'kosong') {
     return (
-      <div className="mx-auto flex w-full max-w-sm flex-col gap-4 px-4 pb-8 pt-4">
+      <div className={WADAH}>
+        <KepalaHalaman
+          judul="Dompet"
+          sub="Saldo koin, isi ulang, dan riwayat setiap koin yang masuk dan keluar."
+        />
         <SaldoKartu saldo={state.saldo} />
         <TopupSection onKoinMasuk={muatSaldo} />
         <PesanKosong
@@ -181,76 +187,92 @@ export function WalletScreen() {
   const lagi = state.memuatLagi;
 
   return (
-    <div
-      className="mx-auto flex w-full max-w-sm flex-col gap-4 px-4 pb-8 pt-4"
-      data-reduced-motion={reduksi ? 'ya' : 'tidak'}
-    >
-      <header>
-        <p className="font-mono text-label uppercase text-ink-500">Dompet</p>
-      </header>
+    <div className={WADAH} data-reduced-motion={reduksi ? 'ya' : 'tidak'}>
+      <KepalaHalaman
+        judul="Dompet"
+        sub="Saldo koin, isi ulang, dan riwayat setiap koin yang masuk dan keluar."
+        aksi={
+          <Link
+            href="/store"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold ring-1 ring-inset ring-ink-900 hover:bg-paper"
+          >
+            <Ikon nama="store" className="size-4" />
+            Tukar di Store
+          </Link>
+        }
+      />
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <SaldoKartu saldo={state.saldo} />
 
-      <SaldoKartu saldo={state.saldo} />
-
-      {/* Top-up P-04: saat order lunas lewat polling, saldo di atas ikut
+          {/* Top-up P-04: saat order lunas lewat polling, saldo di atas ikut
           menyegarkan (onKoinMasuk → muat) — koin sendiri HANYA dari webhook
           (PA-5); layar ini membaca, tidak pernah menambah. */}
-      <TopupSection onKoinMasuk={muatSaldo} />
-
-      <ul className="overflow-hidden rounded-card border border-line bg-background">
-        {state.entri.map((e) => (
-          <BarisEntri
-            entri={e}
-            key={e.id}
-            gerak={gerak}
-            onToggle={() => setTerbuka((prev) => (prev === e.id ? null : e.id))}
-            reduksi={reduksi}
-            terbuka={terbuka === e.id}
-          />
-        ))}
-      </ul>
-
-      {state.galat ? (
-        <div className="rounded-card border border-rose-500/30 bg-rose-500/10 p-3" role="alert">
-          <p className="text-sm">Riwayat berikutnya gagal dimuat. {pesanGalat(state.galat.code)}</p>
-          <p className="mt-1 font-mono text-xs text-ink-500">code: {state.galat.code}</p>
-          <button
-            className="mt-2 text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            onClick={muat}
-            type="button"
-          >
-            Muat ulang dari awal
-          </button>
+          <TopupSection onKoinMasuk={muatSaldo} />
         </div>
-      ) : null}
 
-      {tampilTombolLengkap(state) ? (
-        <button
-          className="min-h-12 w-full rounded-ctl border border-line bg-background px-4 text-body transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
-          data-testid="dompet-muat-lengkap"
-          disabled={lagi}
-          onClick={muatLedger}
-          type="button"
-        >
-          {lagi ? 'Memuat…' : 'Muat riwayat lengkap'}
-        </button>
-      ) : null}
+        <section className="flex min-w-0 flex-col gap-3" aria-labelledby="judul-riwayat">
+          <h2 id="judul-riwayat" className="text-lg font-bold">
+            Riwayat
+          </h2>
+          <ul className="overflow-hidden rounded-card bg-surface ring-1 ring-line">
+            {state.entri.map((e) => (
+              <BarisEntri
+                entri={e}
+                key={e.id}
+                gerak={gerak}
+                onToggle={() => setTerbuka((prev) => (prev === e.id ? null : e.id))}
+                reduksi={reduksi}
+                terbuka={terbuka === e.id}
+              />
+            ))}
+          </ul>
 
-      {tampilTombolLagi(state) ? (
-        <button
-          className="min-h-12 w-full rounded-ctl border border-line bg-background px-4 text-body transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
-          data-testid="dompet-muat-lagi"
-          disabled={lagi}
-          onClick={muatLedger}
-          type="button"
-        >
-          {lagi ? 'Memuat…' : 'Muat lagi'}
-        </button>
-      ) : null}
+          {state.galat ? (
+            <div className="rounded-card border border-rose-500/30 bg-rose-500/10 p-3" role="alert">
+              <p className="text-sm">
+                Riwayat berikutnya gagal dimuat. {pesanGalat(state.galat.code)}
+              </p>
+              <p className="mt-1 font-num text-xs text-ink-500">code: {state.galat.code}</p>
+              <button
+                className="mt-2 text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                onClick={muat}
+                type="button"
+              >
+                Muat ulang dari awal
+              </button>
+            </div>
+          ) : null}
 
-      <p className="text-center text-xs text-ink-500">
-        Setiap baris bisa diketuk untuk penjelasan jenis entrinya. Lambang tahan berarti koin
-        dikunci sementara, bukan hilang.
-      </p>
+          {tampilTombolLengkap(state) ? (
+            <button
+              className="min-h-12 w-full rounded-full bg-surface px-6 font-semibold ring-1 ring-inset ring-ink-900 transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-ink-500 disabled:ring-line"
+              data-testid="dompet-muat-lengkap"
+              disabled={lagi}
+              onClick={muatLedger}
+              type="button"
+            >
+              {lagi ? 'Memuat…' : 'Muat riwayat lengkap'}
+            </button>
+          ) : null}
+
+          {tampilTombolLagi(state) ? (
+            <button
+              className="min-h-12 w-full rounded-full bg-surface px-6 font-semibold ring-1 ring-inset ring-ink-900 transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-ink-500 disabled:ring-line"
+              data-testid="dompet-muat-lagi"
+              disabled={lagi}
+              onClick={muatLedger}
+              type="button"
+            >
+              {lagi ? 'Memuat…' : 'Muat lagi'}
+            </button>
+          ) : null}
+
+          <p className="text-xs text-ink-500">
+            Ketuk satu baris untuk penjelasannya. Koin yang ditahan dikunci sementara, bukan hilang.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }
@@ -258,12 +280,22 @@ export function WalletScreen() {
 /** Kartu saldo: komposisi token sendiri yang menaungi CoinPill (variant balance). */
 function SaldoKartu({ saldo }: { saldo: number }) {
   return (
-    <section className="rounded-card border border-line bg-background p-4">
-      <p className="font-mono text-label uppercase text-ink-500">Saldo kamu</p>
-      <div className="mt-2" data-testid="dompet-saldo">
-        <CoinPill amount={saldo} className="px-4 py-1.5" />
-      </div>
-      <p className="mt-2 text-xs text-ink-500">Terpakai untuk scan, store, dan fitur AI.</p>
+    <section className="rounded-card bg-brand p-6 text-paper" aria-labelledby="judul-saldo">
+      <h2 id="judul-saldo" className="text-sm font-semibold text-paper/75">
+        Saldo kamu
+      </h2>
+      <p className="mt-2 flex items-center gap-3" data-testid="dompet-saldo">
+        <span className="grid size-11 place-items-center rounded-full bg-coin-500 text-brand">
+          <Ikon nama="koin" className="size-6" />
+        </span>
+        <span className="font-num text-5xl font-extrabold tracking-tight">
+          {new Intl.NumberFormat('id-ID').format(saldo)}
+        </span>
+        <span className="text-lg font-semibold text-paper/75">koin</span>
+      </p>
+      <p className="mt-3 text-sm text-paper/75">
+        Dipakai untuk cek kemiripan, CV, Mastery, dan Store.
+      </p>
     </section>
   );
 }
@@ -353,10 +385,10 @@ function PesanKosong({
   aksi?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-2 px-4 py-16 text-center">
-      <p className="font-medium">{judul}</p>
+    <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2 px-4 py-16 text-center">
+      <h1 className="text-xl font-bold">{judul}</h1>
       <p className="text-sm text-ink-500">{teks}</p>
-      {kode ? <p className="font-mono text-xs text-ink-500">code: {kode}</p> : null}
+      {kode ? <p className="font-num text-xs text-ink-500">code: {kode}</p> : null}
       {aksi ? <div className="mt-2">{aksi}</div> : null}
     </div>
   );
@@ -365,7 +397,7 @@ function PesanKosong({
 function TombolUtama({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
     <button
-      className="min-h-12 rounded-ctl bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
       onClick={onClick}
       type="button"
     >

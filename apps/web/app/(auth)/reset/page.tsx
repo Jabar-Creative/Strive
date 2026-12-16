@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 import { Button } from '@strive/ui';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@strive/ui';
+import { Card, CardContent, CardDescription, CardHeader } from '@strive/ui';
 
 import { authClient } from '@/lib/auth-client';
 
@@ -52,10 +52,12 @@ export default function ResetPage() {
   }
 
   return (
-    <section className="mx-auto w-full max-w-sm px-6 py-12">
+    <section className="mx-auto w-full max-w-md px-4 py-8 sm:py-14">
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Lupa password</CardTitle>
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+            Lupa password
+          </h1>
           <CardDescription>Kami kirim tautan pengaturan ulang ke emailmu.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -66,7 +68,7 @@ export default function ResetPage() {
               </label>
               <input
                 autoComplete="email"
-                className="h-10 rounded-ctl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="h-12 rounded-2xl border border-input bg-surface px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 id="email"
                 onChange={(e) => setEmail(e.target.value)}
                 type="email"
@@ -76,7 +78,7 @@ export default function ResetPage() {
 
             {error && (
               <p
-                className="rounded-ctl border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+                className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
                 role="alert"
               >
                 {error}

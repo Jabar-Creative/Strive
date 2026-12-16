@@ -14,10 +14,10 @@ export function DemoBanner() {
     <div
       role="note"
       data-testid="demo-banner"
-      className="sticky top-0 z-50 bg-amber-100 px-4 py-1.5 text-center text-xs text-amber-900 dark:bg-amber-900 dark:text-amber-100"
+      className="bg-brand px-4 py-1.5 text-center text-xs text-paper"
     >
-      <strong>Mode demo.</strong> Pembayaran, cek plagiarisme, dan fitur AI berjalan tanpa vendor
-      sungguhan — tidak ada uang yang berpindah dan hasilnya contoh.
+      <strong className="text-lime-300">Mode demo.</strong> Tanpa uang sungguhan. Hasil cek
+      kemiripan dan AI adalah contoh.
     </div>
   );
 }

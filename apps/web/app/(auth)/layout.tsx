@@ -1,20 +1,22 @@
-import { Nav } from '@/components/nav';
-
-const LINKS = [
-  { href: '/login', label: 'Masuk' },
-  { href: '/register', label: 'Daftar' },
-] as const;
+import Link from 'next/link';
 
 /**
- * Layout (auth). Tanpa shell aplikasi — layar publik.
- * Reset dan Verifikasi sengaja tidak di navigasi: keduanya dicapai lewat
- * tautan di form atau email, bukan tujuan yang dipilih pengunjung.
+ * Layout (auth). Layar publik tanpa kerangka aplikasi — revamp "Saku":
+ * logo kembali ke halaman depan, bukan dua tab Masuk/Daftar. Perpindahan
+ * Masuk ↔ Daftar ada di dalam form masing-masing.
  */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main>
-      <Nav links={LINKS} />
-      {children}
-    </main>
+    <div className="min-h-screen bg-background">
+      <header className="mx-auto flex h-16 max-w-6xl items-center px-4 lg:px-8">
+        <Link
+          href="/"
+          className="flex min-h-11 items-center text-2xl font-extrabold tracking-tight text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          Strive
+        </Link>
+      </header>
+      <main id="konten">{children}</main>
+    </div>
   );
 }

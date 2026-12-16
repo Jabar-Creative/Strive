@@ -157,39 +157,37 @@ export function ReviewQueueScreen() {
       .finally(() => setMengirim(false));
   };
 
-  if (fase === 'memuat')
-    return (
-      <div className="mx-auto w-full max-w-sm px-4 pb-8 pt-2 text-sm text-ink-500">
-        Memuat antrean review…
-      </div>
-    );
+  if (fase === 'memuat') return <div className="text-sm text-ink-500">Memuat antrean review…</div>;
 
   return (
     <section
-      className="mx-auto flex w-full max-w-sm flex-col gap-3 px-4 pb-8 pt-2"
+      className="flex min-w-0 flex-col gap-3"
       data-testid="antrean-review"
+      aria-labelledby="judul-antrean"
     >
       <header>
-        <p className="font-mono text-label uppercase text-ink-500">Squad · Antrean review</p>
+        <h2 id="judul-antrean" className="text-lg font-bold">
+          Antrean review
+        </h2>
         <p className="mt-1 text-sm text-ink-500">
-          Nilai micro-task sesama pengguna — identitas penulis disembunyikan.
+          Nilai tugas sesama pengguna. Nama penulis disembunyikan.
         </p>
       </header>
 
       {fase === 'gagal' ? (
-        <div className="rounded-card border border-line bg-background p-4 text-sm">
+        <div className="rounded-card bg-surface ring-1 ring-line p-4 text-sm">
           <p>Antrean gagal dimuat.</p>
           <button
             type="button"
-            className="mt-2 rounded-ctl bg-primary px-4 py-2 text-sm text-primary-foreground"
+            className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
             onClick={() => muat()}
           >
             Coba lagi
           </button>
         </div>
       ) : antrean.length === 0 && !hasil ? (
-        <div className="rounded-card border border-line bg-background p-4 text-sm text-ink-500">
-          Antrean kosong — tidak ada micro-task yang menunggu penilaianmu.
+        <div className="rounded-card bg-surface ring-1 ring-line p-4 text-sm text-ink-500">
+          Antrean kosong. Belum ada tugas yang menunggu penilaianmu.
         </div>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -197,7 +195,7 @@ export function ReviewQueueScreen() {
             const id8 = item.attempt_id.slice(0, 8);
             const terbukaItem = terbuka === item.attempt_id;
             return (
-              <li key={item.attempt_id} className="rounded-card border border-line bg-background">
+              <li key={item.attempt_id} className="rounded-card bg-surface ring-1 ring-line">
                 <button
                   type="button"
                   aria-expanded={terbukaItem}
@@ -217,13 +215,11 @@ export function ReviewQueueScreen() {
                     className="border-t border-line px-4 py-3"
                     data-testid={`form-review-${id8}`}
                   >
-                    <p className="text-label font-medium uppercase text-ink-500">
-                      Jawaban penulis (anonim)
-                    </p>
+                    <p className="text-label text-ink-500">Jawaban penulis (anonim)</p>
                     <ul className="mt-1.5 flex flex-col gap-1.5">
                       {bacaKartu(item.card_results).map((k, i) => (
                         <li key={i} className="text-sm">
-                          <span className="mr-1.5 font-mono text-label text-ink-500">#{i + 1}</span>
+                          <span className="mr-1.5 font-num text-label text-ink-500">#{i + 1}</span>
                           <span className={k.correct ? '' : 'text-flame-600'}>
                             {/* true/false jawaban PENULIS, bukan correctness —
                                 dipakaikan label Ya/Tidak supaya tidak kembar
@@ -241,7 +237,7 @@ export function ReviewQueueScreen() {
                       ))}
                     </ul>
 
-                    <p className="mt-4 text-label font-medium uppercase text-ink-500">
+                    <p className="mt-4 text-label text-ink-500">
                       Rubrik · 0–{RUBRIC_MAKS} per kriteria
                     </p>
                     <div className="mt-1.5 flex flex-col gap-2">
@@ -253,7 +249,7 @@ export function ReviewQueueScreen() {
                           </label>
                           <select
                             id={`skor-${k}-${id8}`}
-                            className="rounded-ctl border border-line bg-background px-2 py-1.5 text-sm"
+                            className="rounded-2xl border border-input bg-surface px-3 py-2.5 text-sm"
                             value={draf.skor[k] ?? ''}
                             onChange={(e) => ubahSkor(k, e.target.value)}
                             data-testid={`skor-${k}`}
@@ -277,7 +273,7 @@ export function ReviewQueueScreen() {
                     </label>
                     <textarea
                       id={`komentar-${id8}`}
-                      className="mt-1 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       rows={2}
                       maxLength={500}
                       value={draf.komentar}
@@ -301,7 +297,7 @@ export function ReviewQueueScreen() {
 
                     <button
                       type="button"
-                      className="mt-3 rounded-ctl bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50"
+                      className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
                       disabled={!rubrikLengkap(draf.skor) || mengirim}
                       onClick={() => kirim(item)}
                       data-testid={`tombol-kirim-${id8}`}
@@ -321,7 +317,7 @@ export function ReviewQueueScreen() {
 
       {hasil ? (
         <div
-          className="rounded-card border border-line bg-background p-4 text-sm"
+          className="rounded-card bg-surface ring-1 ring-line p-4 text-sm"
           data-testid="hasil-review"
         >
           <p className="font-medium">Penilaian terkirim</p>

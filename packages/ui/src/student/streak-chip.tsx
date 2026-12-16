@@ -85,7 +85,7 @@ export function StreakChip({ status, days, className }: StreakChipProps) {
       <span>
         {spec.label}
         {typeof days === 'number' ? (
-          <span className="ml-1 font-mono tabular-nums">{days} hari</span>
+          <span className="ml-1 font-num tabular-nums">{days} hari</span>
         ) : null}
       </span>
     </Pill>

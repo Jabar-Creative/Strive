@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { useNotifications } from '@/components/notification-provider';
 import { labelJenis, waktuRelatif } from '@/lib/notification-bell';
+import { Ikon } from './ikon';
 
 /**
  * Lonceng notifikasi — N-02 (PRD §7 E16 NO-2 kanal in-app). Hanya RENDER:
@@ -26,11 +27,12 @@ export function NotificationBell() {
     return (
       <button
         type="button"
-        className="text-sm text-ink-500 hover:text-foreground"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-ink-500 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         aria-label="Notifikasi gagal dimuat, coba lagi"
         onClick={() => muat()}
       >
-        🔔?
+        <Ikon nama="lonceng" />
+        <span aria-hidden="true">?</span>
       </button>
     );
   }
@@ -44,7 +46,7 @@ export function NotificationBell() {
     <div className="relative">
       <button
         type="button"
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-ctl border border-line px-2 text-sm hover:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-900 hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         aria-expanded={terbuka}
         aria-haspopup="dialog"
         aria-label={
@@ -53,10 +55,10 @@ export function NotificationBell() {
         onClick={() => setTerbuka((v) => !v)}
         data-testid="tombol-lonceng"
       >
-        🔔
+        <Ikon nama="lonceng" />
         {state.belumDibaca > 0 ? (
           <span
-            className="ml-1 rounded-full bg-primary px-1.5 font-mono text-label tabular-nums text-primary-foreground"
+            className="absolute -right-1 -top-1 min-w-5 rounded-full bg-brand px-1.5 text-center font-num text-xs font-semibold leading-5 text-lime-300"
             data-testid="lencana-belum-dibaca"
           >
             {state.belumDibaca > 99 ? '99+' : state.belumDibaca}
@@ -68,7 +70,7 @@ export function NotificationBell() {
         <div
           role="dialog"
           aria-label="Daftar notifikasi"
-          className="absolute right-0 z-10 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-card border border-line bg-background p-2 shadow-lg"
+          className="absolute right-0 z-10 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-card bg-surface ring-1 ring-line p-2 shadow-lg"
           data-testid="panel-notifikasi"
         >
           {state.notifikasi.length === 0 ? (

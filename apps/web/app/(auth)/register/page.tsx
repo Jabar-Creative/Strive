@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@strive/ui';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@strive/ui';
+import { Card, CardContent, CardDescription, CardHeader } from '@strive/ui';
 
 import { authClient } from '@/lib/auth-client';
 import { validateRegister, type RegisterErrors } from '@/lib/auth-forms';
@@ -67,10 +67,12 @@ export default function RegisterPage() {
     'h-10 rounded-ctl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
   return (
-    <section className="mx-auto w-full max-w-sm px-6 py-12">
+    <section className="mx-auto w-full max-w-md px-4 py-8 sm:py-14">
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Daftar</CardTitle>
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+            Daftar
+          </h1>
           <CardDescription>Gratis. Streak dimulai hari ini.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -87,7 +89,9 @@ export default function RegisterPage() {
                 value={form.display_name}
               />
               {errors['display_name'] && (
-                <p className="text-sm text-destructive">{errors['display_name']}</p>
+                <p className="text-sm text-destructive" role="alert">
+                  {errors['display_name']}
+                </p>
               )}
             </div>
 
@@ -103,7 +107,11 @@ export default function RegisterPage() {
                 type="email"
                 value={form.email}
               />
-              {errors['email'] && <p className="text-sm text-destructive">{errors['email']}</p>}
+              {errors['email'] && (
+                <p className="text-sm text-destructive" role="alert">
+                  {errors['email']}
+                </p>
+              )}
             </div>
 
             <div className="grid gap-2">
@@ -119,7 +127,9 @@ export default function RegisterPage() {
                 value={form.password}
               />
               {errors['password'] && (
-                <p className="text-sm text-destructive">{errors['password']}</p>
+                <p className="text-sm text-destructive" role="alert">
+                  {errors['password']}
+                </p>
               )}
               <p className="text-xs text-muted-foreground">Minimal 10 karakter.</p>
             </div>
@@ -137,19 +147,24 @@ export default function RegisterPage() {
                 value={form.password_confirm}
               />
               {errors['password_confirm'] && (
-                <p className="text-sm text-destructive">{errors['password_confirm']}</p>
+                <p className="text-sm text-destructive" role="alert">
+                  {errors['password_confirm']}
+                </p>
               )}
             </div>
 
             {gagal && (
               <p
-                className="rounded-ctl border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+                className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
                 role="alert"
               >
                 {gagal}
               </p>
             )}
 
+            <p className="sr-only" role="status">
+              {mengirim ? 'Membuat akun…' : ''}
+            </p>
             <Button disabled={mengirim} type="submit">
               {mengirim ? 'Membuat akun…' : 'Daftar'}
             </Button>
@@ -157,7 +172,7 @@ export default function RegisterPage() {
             <p className="text-center text-sm text-muted-foreground">
               Sudah punya akun?{' '}
               <Link
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline"
                 href="/login"
               >
                 Masuk

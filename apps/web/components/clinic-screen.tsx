@@ -7,6 +7,8 @@ import { apiBase } from '@/lib/api-base';
 import { ApiError, type ScanItem, createApiClient } from '@/lib/api-client';
 import { MODE_DEMO } from '@/lib/demo';
 import { estimasiKata } from '@/lib/estimasi-kata';
+import { Ikon } from './ikon';
+import { KepalaHalaman, WADAH_SEMPIT } from './kepala-halaman';
 import {
   kategoriSkor,
   koinDikembalikan,
@@ -136,14 +138,14 @@ export function ClinicScreen() {
   const biaya = harga ? ringkasanBiaya(harga.penuh, saldo) : null;
 
   return (
-    <section className="mx-auto max-w-2xl space-y-4 p-4" data-testid="klinik">
-      <header>
-        <h1 className="font-display text-2xl font-bold">Klinik plagiarisme</h1>
-        <p className="text-sm text-ink-500">Periksa kemiripan bab skripsimu sebelum dikumpulkan.</p>
-      </header>
+    <section className={WADAH_SEMPIT} data-testid="klinik">
+      <KepalaHalaman
+        judul="Klinik kemiripan"
+        sub="Periksa kemiripan bab skripsimu dengan sumber lain sebelum dikumpulkan."
+      />
 
       {galatMuat ? (
-        <div className="rounded-card border border-line p-4" role="alert">
+        <div className="rounded-card bg-surface p-5 ring-1 ring-line" role="alert">
           <p className="text-sm">{galatMuat}</p>
           <button
             type="button"
@@ -155,7 +157,10 @@ export function ClinicScreen() {
         </div>
       ) : null}
 
-      <div className="rounded-card border border-line p-4 text-sm" data-testid="klinik-info">
+      <div
+        className="rounded-card bg-surface p-5 ring-1 ring-line text-sm"
+        data-testid="klinik-info"
+      >
         <p>
           <strong>{harga ? harga.penuh.toLocaleString('id-ID') : '…'} koin</strong> per dokumen ·
           PDF atau DOCX · maksimal 15.000 kata dan 25 MB.
@@ -165,25 +170,34 @@ export function ClinicScreen() {
           koin.
         </p>
         {MODE_DEMO ? (
-          <p className="mt-1 text-amber-700 dark:text-amber-300">
-            Mode demo: skor kemiripan adalah CONTOH, bukan hasil pemeriksaan sungguhan.
+          <p className="mt-2 rounded-xl bg-coin-500/20 px-3 py-2 font-medium text-ink-900">
+            Mode demo: skor kemiripan adalah contoh, bukan hasil pemeriksaan sungguhan.
           </p>
         ) : null}
       </div>
 
-      <div className="rounded-card border border-dashed border-line p-4">
-        <label className="block text-sm font-medium" htmlFor="berkas-klinik">
-          Pilih dokumen
-        </label>
+      <div className="rounded-card bg-surface p-5 ring-1 ring-line">
         <input
           id="berkas-klinik"
           ref={masukanRef}
           type="file"
           accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-          className="mt-2 block w-full text-sm"
+          className="peer sr-only"
           data-testid="klinik-berkas"
           onChange={(e) => void pilihBerkas(e.target.files?.[0])}
         />
+        <label
+          htmlFor="berkas-klinik"
+          className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-paper px-6 py-8 text-center transition-colors hover:bg-line peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
+        >
+          <span className="grid size-12 place-items-center rounded-full bg-brand text-lime-300">
+            <Ikon nama="unggah" />
+          </span>
+          <span className="font-semibold">
+            {pilihan ? `Ganti dokumen (${pilihan.berkas.name})` : 'Pilih dokumen'}
+          </span>
+          <span className="text-sm text-ink-500">PDF atau DOCX, maksimal 25 MB</span>
+        </label>
 
         {pilihan ? (
           <div className="mt-3 space-y-1 text-sm" data-testid="klinik-ringkasan">
@@ -199,16 +213,16 @@ export function ClinicScreen() {
                 <span className="text-ink-500">Biaya:</span> {biaya.biaya.toLocaleString('id-ID')}{' '}
                 koin · saldo {biaya.saldo?.toLocaleString('id-ID') ?? '…'}{' '}
                 {biaya.cukup === false ? (
-                  <span className="text-red-600">
+                  <span className="text-rose-500">
                     (kurang {biaya.kurang.toLocaleString('id-ID')})
                   </span>
                 ) : biaya.cukup ? (
-                  <span className="text-emerald-700">(cukup)</span>
+                  <span className="text-mint-500">(cukup)</span>
                 ) : null}
               </p>
             ) : null}
             {pilihan.tolak ? (
-              <p className="text-red-600" role="alert" data-testid="klinik-tolak">
+              <p className="text-rose-500" role="alert" data-testid="klinik-tolak">
                 {pilihan.tolak}
               </p>
             ) : null}
@@ -219,7 +233,7 @@ export function ClinicScreen() {
           type="button"
           disabled={!pilihan || !!pilihan.tolak || mengirim || biaya?.cukup === false}
           onClick={() => void kirim()}
-          className="mt-3 rounded-ctl bg-foreground px-4 py-2 text-sm font-medium text-background disabled:opacity-50"
+          className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
           data-testid="klinik-kirim"
         >
           {mengirim ? 'Mengirim…' : 'Kirim scan'}
@@ -234,7 +248,7 @@ export function ClinicScreen() {
           </p>
         ) : null}
         {galatKirim && galatKirim.code !== 'INSUFFICIENT_COINS' ? (
-          <p className="mt-2 text-sm text-red-600" role="alert" data-testid="klinik-galat">
+          <p className="mt-2 text-sm text-rose-500" role="alert" data-testid="klinik-galat">
             {galatKirim.pesan}
           </p>
         ) : null}
@@ -265,7 +279,7 @@ function BarisScan({ scan }: { scan: ScanItem }) {
   const warna =
     skor === null
       ? ''
-      : { rendah: 'text-emerald-700', sedang: 'text-amber-700', tinggi: 'text-red-600' }[
+      : { rendah: 'text-mint-500', sedang: 'text-amber-700', tinggi: 'text-rose-500' }[
           kategoriSkor(skor)
         ];
   return (
@@ -295,7 +309,7 @@ function BarisScan({ scan }: { scan: ScanItem }) {
           {labelStatus(scan.status)}
         </span>
         {skor !== null && scan.status === 'done' ? (
-          <span className={`font-mono text-xl tabular-nums ${warna}`} data-testid="klinik-skor">
+          <span className={`font-num text-xl tabular-nums ${warna}`} data-testid="klinik-skor">
             {skor.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%
           </span>
         ) : null}

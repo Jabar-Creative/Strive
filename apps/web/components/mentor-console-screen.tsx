@@ -98,18 +98,18 @@ export function MentorConsoleScreen() {
 
   if (fase === 'memuat')
     return (
-      <div className="mx-auto w-full max-w-sm px-4 pb-8 pt-2 text-sm text-ink-500">
+      <div className="mx-auto w-full max-w-3xl px-4 pb-8 pt-6 text-sm text-ink-500">
         Memuat antrean validasi…
       </div>
     );
 
   return (
     <section
-      className="mx-auto flex w-full max-w-sm flex-col gap-3 px-4 pb-8 pt-2"
+      className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 pb-8 pt-6"
       data-testid="antrean-mentor"
     >
       <header>
-        <p className="font-mono text-label uppercase text-ink-500">Mentor · Antrean validasi</p>
+        <h1 className="text-2xl font-extrabold tracking-tight">Antrean validasi</h1>
         <p className="mt-1 text-sm text-ink-500">
           Penilaian anggota squad binaanmu yang menunggu keputusan. Disetujui = reviewer mendapat 15
           koin (maks 5 berpoin/hari).
@@ -117,19 +117,19 @@ export function MentorConsoleScreen() {
       </header>
 
       {fase === 'gagal' ? (
-        <div className="rounded-card border border-line bg-background p-4 text-sm">
+        <div className="rounded-card bg-surface ring-1 ring-line p-4 text-sm">
           <p>Antrean gagal dimuat.</p>
           <button
             type="button"
-            className="mt-2 rounded-ctl bg-primary px-4 py-2 text-sm text-primary-foreground"
+            className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
             onClick={() => muat()}
           >
             Coba lagi
           </button>
         </div>
       ) : antrean.length === 0 && !hasil ? (
-        <div className="rounded-card border border-line bg-background p-4 text-sm text-ink-500">
-          Antrean kosong — tidak ada penilaian anggota binaan yang menunggu.
+        <div className="rounded-card bg-surface ring-1 ring-line p-4 text-sm text-ink-500">
+          Antrean kosong. Tidak ada penilaian anggota binaan yang menunggu.
         </div>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -138,7 +138,7 @@ export function MentorConsoleScreen() {
             const terbukaItem = terbuka === item.id;
             const catatanSah = catatan.trim() !== '';
             return (
-              <li key={item.id} className="rounded-card border border-line bg-background">
+              <li key={item.id} className="rounded-card bg-surface ring-1 ring-line">
                 <button
                   type="button"
                   aria-expanded={terbukaItem}
@@ -162,14 +162,12 @@ export function MentorConsoleScreen() {
                     className="border-t border-line px-4 py-3"
                     data-testid={`mentor-form-${id8}`}
                   >
-                    <p className="text-label font-medium uppercase text-ink-500">
-                      Rubrik yang dikirim reviewer
-                    </p>
+                    <p className="text-label text-ink-500">Rubrik yang dikirim reviewer</p>
                     <ul className="mt-1.5 flex flex-col gap-1">
                       {RUBRIC_KRITERIA.map((k) => (
                         <li key={k} className="flex items-center justify-between gap-3 text-sm">
                           <span>{KUNCI_RUBRIK[k].label}</span>
-                          <span className="font-mono text-label" data-testid={`rubrik-${k}`}>
+                          <span className="font-num text-label" data-testid={`rubrik-${k}`}>
                             {typeof item.rubric_scores[k] === 'number'
                               ? item.rubric_scores[k]
                               : '—'}
@@ -181,9 +179,7 @@ export function MentorConsoleScreen() {
 
                     {item.comment ? (
                       <p className="mt-3 rounded-ctl bg-line px-3 py-2 text-sm">
-                        <span className="text-label uppercase text-ink-500">
-                          Komentar reviewer:{' '}
-                        </span>
+                        <span className="text-label text-ink-500">Komentar reviewer: </span>
                         {item.comment}
                       </p>
                     ) : null}
@@ -196,7 +192,7 @@ export function MentorConsoleScreen() {
                     </label>
                     <textarea
                       id={`catatan-${id8}`}
-                      className="mt-1 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       rows={2}
                       maxLength={CATATAN_MAKS_MENTOR}
                       value={catatan}
@@ -217,7 +213,7 @@ export function MentorConsoleScreen() {
                     <div className="mt-3 flex gap-2">
                       <button
                         type="button"
-                        className="rounded-ctl bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50"
+                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
                         disabled={mengirim !== null}
                         onClick={() => kirim(item, 'approve')}
                         data-testid={`tombol-approve-${id8}`}
@@ -226,7 +222,7 @@ export function MentorConsoleScreen() {
                       </button>
                       <button
                         type="button"
-                        className="rounded-ctl border border-line px-4 py-2 text-sm disabled:opacity-50"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-ink-900 ring-1 ring-inset ring-ink-900 transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-ink-500 disabled:ring-line"
                         disabled={mengirim !== null || !catatanSah}
                         onClick={() => kirim(item, 'reject')}
                         data-testid={`tombol-reject-${id8}`}
@@ -235,7 +231,7 @@ export function MentorConsoleScreen() {
                       </button>
                     </div>
                     <p className="mt-1.5 text-label text-ink-500">
-                      Keputusan pertama final — tidak bisa diubah setelah dikirim.
+                      Keputusan pertama final dan tidak bisa diubah setelah dikirim.
                     </p>
                   </div>
                 ) : null}
@@ -247,7 +243,7 @@ export function MentorConsoleScreen() {
 
       {hasil ? (
         <div
-          className="rounded-card border border-line bg-background p-4 text-sm"
+          className="rounded-card bg-surface ring-1 ring-line p-4 text-sm"
           data-testid="hasil-validasi"
         >
           <p className="font-medium">Keputusan tercatat</p>

@@ -50,7 +50,7 @@ export default function IndexPage() {
 
       {ROUTES.map((g) => (
         <div key={g.group} className="mt-8">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <h2 className="font-num text-xs uppercase tracking-widest text-muted-foreground">
             {g.group}
           </h2>
           <ul className="mt-2 space-y-1">

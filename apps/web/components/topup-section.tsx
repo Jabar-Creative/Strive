@@ -127,10 +127,7 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
 
   if (state.fase === 'memuat') {
     return (
-      <section
-        className="rounded-card border border-line bg-background p-4"
-        data-testid="topup-memuat"
-      >
+      <section className="rounded-card bg-surface p-5 ring-1 ring-line" data-testid="topup-memuat">
         <p className="text-sm text-ink-500">Memuat paket top-up…</p>
       </section>
     );
@@ -138,14 +135,11 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
 
   if (state.fase === 'gagal') {
     return (
-      <section
-        className="rounded-card border border-line bg-background p-4"
-        data-testid="topup-gagal"
-      >
+      <section className="rounded-card bg-surface p-5 ring-1 ring-line" data-testid="topup-gagal">
         <p className="font-medium">Paket top-up belum bisa dimuat</p>
         <p className="mt-1 text-sm text-ink-500" data-testid="topup-galat">
           {state.galat?.code === 'PRICING_NOT_CONFIGURED'
-            ? 'Harga paket belum diterbitkan — coba lagi nanti.'
+            ? 'Harga paket belum diterbitkan. Coba lagi nanti.'
             : 'Jaringan bermasalah. Muat ulang halaman untuk mencoba lagi.'}
         </p>
       </section>
@@ -157,7 +151,7 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
     const dtk = state.sisaDetik % 60;
     return (
       <section
-        className="rounded-card border border-line bg-background p-4"
+        className="rounded-card bg-surface p-5 ring-1 ring-line"
         data-testid="topup-menunggu"
       >
         <p className="font-medium">Menunggu pembayaran</p>
@@ -167,7 +161,7 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
             ? 'selesaikan di tab bayar demo yang terbuka (tanpa uang sungguhan).'
             : 'selesaikan QRIS di tab Midtrans yang terbuka.'}
         </p>
-        <p className="mt-2 font-mono text-sm tabular-nums" data-testid="topup-hitungan">
+        <p className="mt-2 font-num text-sm tabular-nums" data-testid="topup-hitungan">
           Batas waktu {mnt}:{String(dtk).padStart(2, '0')}
         </p>
         {urlBayarAman(state.redirectUrl, originDemo) ? (
@@ -189,13 +183,13 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
   if (state.fase === 'tenggang') {
     return (
       <section
-        className="rounded-card border border-line bg-background p-4"
+        className="rounded-card bg-surface p-5 ring-1 ring-line"
         data-testid="topup-tenggang"
       >
         <p className="font-medium">Waktu pembayaran habis</p>
         <p className="mt-1 text-sm text-ink-500">
-          Order ini berhenti diiputi. Kalau kamu belum membayarnya, ia kedaluwarsa sendiri dalam 24
-          jam — kalau sudah, koin masuk otomatis lewat notifikasi pembayaran dan saldo dompet
+          Order ini berhenti dipantau. Kalau kamu belum membayarnya, order kedaluwarsa sendiri dalam
+          24 jam. Kalau sudah, koin masuk otomatis lewat notifikasi pembayaran dan saldo dompet
           menyusul.
         </p>
       </section>
@@ -205,12 +199,13 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
   if (state.fase === 'selesai-gagal') {
     return (
       <section
-        className="rounded-card border border-line bg-background p-4"
+        className="rounded-card bg-surface p-5 ring-1 ring-line"
         data-testid="topup-gagal-order"
       >
         <p className="font-medium">Pembayaran tidak selesai</p>
         <p className="mt-1 text-sm text-ink-500">
-          Status order: {state.statusAkhir}. Tidak ada koin yang terpotong — kamu bisa mencoba lagi.
+          Status order: {state.statusAkhir}. Tidak ada koin yang terpotong, jadi kamu bisa mencoba
+          lagi.
         </p>
       </section>
     );
@@ -219,10 +214,10 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
   if (state.fase === 'berhasil') {
     return (
       <section
-        className="rounded-card border border-line bg-background p-4"
+        className="rounded-card bg-surface p-5 ring-1 ring-line"
         data-testid="topup-berhasil"
       >
-        <p className="font-medium">Top-up berhasil 🎉</p>
+        <p className="font-medium">Top-up berhasil</p>
         <p className="mt-1 text-sm text-ink-500">
           {(state.koinMasuk ?? 0).toLocaleString('id-ID')} koin masuk ke dompetmu.
         </p>
@@ -232,17 +227,18 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
 
   // fase 'siap' — pilih paket
   return (
-    <section className="rounded-card border border-line bg-background p-4" data-testid="topup-siap">
-      <p className="font-medium">Isi koin</p>
+    <section className="rounded-card bg-surface p-5 ring-1 ring-line" data-testid="topup-siap">
+      <h2 className="text-lg font-bold">Isi koin</h2>
       <div className="mt-3 grid gap-2">
         {state.paket.map((p) => (
           <label
             key={p.id}
-            className="flex cursor-pointer items-center justify-between gap-3 rounded-ctl border border-line px-3 py-2 text-sm has-[:checked]:bg-line"
+            className="flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 text-[15px] ring-1 ring-inset ring-line-strong transition-colors hover:bg-paper has-[:checked]:bg-lime-300 has-[:checked]:ring-2 has-[:checked]:ring-ink-900 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary"
           >
             <span className="flex items-center gap-2">
               <input
                 type="radio"
+                className="size-4 accent-brand"
                 name="paket-topup"
                 value={p.id}
                 checked={state.terpilih === p.id}
@@ -253,18 +249,18 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
                 koin
               </span>
             </span>
-            <span className="tabular-nums">{rupiah(p.price_idr)}</span>
+            <span className="font-num font-bold">{rupiah(p.price_idr)}</span>
           </label>
         ))}
       </div>
       {state.galat ? (
         <p className="mt-2 text-sm text-flame-600" role="alert" data-testid="topup-galat-checkout">
-          Pembayaran belum bisa dimulai ({state.galat.code}) — coba lagi nanti.
+          Pembayaran belum bisa dimulai ({state.galat.code}). Coba lagi nanti.
         </p>
       ) : null}
       <button
         type="button"
-        className="mt-3 rounded-ctl bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50"
+        className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
         disabled={!state.terpilih}
         onClick={bayar}
         data-testid="tombol-bayar"
@@ -273,8 +269,8 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
       </button>
       <p className="mt-2 text-xs text-ink-500">
         {MODE_DEMO
-          ? 'Mode demo: halaman bayar tiruan terbuka di tab baru — tanpa uang sungguhan.'
-          : 'Pembayaran QRIS lewat Midtrans — halaman bayar terbuka di tab baru.'}
+          ? 'Halaman bayar demo terbuka di tab baru. Tidak ada uang sungguhan.'
+          : 'Pembayaran lewat Midtrans. Halaman bayar terbuka di tab baru.'}
       </p>
     </section>
   );

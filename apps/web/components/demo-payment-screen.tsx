@@ -91,7 +91,7 @@ function Isi() {
       {fase === 'memuat' ? <p className="mt-4 text-sm text-ink-500">Memuat order…</p> : null}
 
       {order ? (
-        <div className="mt-4 rounded-card border border-line p-4">
+        <div className="mt-4 rounded-card bg-surface p-5 ring-1 ring-line">
           <p className="text-sm text-ink-500">Top-up</p>
           <p className="font-medium" data-testid="bayar-demo-ringkasan">
             {order.coins.toLocaleString('id-ID')} koin · {rupiah(order.amount_idr)}
@@ -108,7 +108,7 @@ function Isi() {
             type="button"
             disabled={fase === 'memproses'}
             onClick={() => void pilih('settlement')}
-            className="rounded-ctl bg-foreground px-4 py-2 text-sm font-medium text-background disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
             data-testid="bayar-demo-sukses"
           >
             Bayar (demo)
@@ -117,7 +117,7 @@ function Isi() {
             type="button"
             disabled={fase === 'memproses'}
             onClick={() => void pilih('deny')}
-            className="rounded-ctl border border-line px-4 py-2 text-sm disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-ink-900 ring-1 ring-inset ring-ink-900 transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-ink-500 disabled:ring-line"
             data-testid="bayar-demo-gagal"
           >
             Gagalkan
@@ -128,13 +128,13 @@ function Isi() {
       {fase === 'selesai' && order ? (
         <p className="mt-4 text-sm" data-testid="bayar-demo-hasil">
           {order.status === 'paid'
-            ? 'Pembayaran demo berhasil — koin sudah masuk.'
+            ? 'Pembayaran demo berhasil. Koin sudah masuk.'
             : `Status order: ${order.status}. Tidak ada koin yang berpindah.`}
         </p>
       ) : null}
 
       {fase === 'gagal' && pesan ? (
-        <p className="mt-4 text-sm text-red-600" role="alert">
+        <p className="mt-4 text-sm text-rose-500" role="alert">
           {pesan}
         </p>
       ) : null}

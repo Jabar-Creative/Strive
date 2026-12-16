@@ -109,7 +109,7 @@ export function SquadScreen() {
     return (
       <Pesan
         judul="Belum punya squad"
-        teks="Squad dibentuk otomatis setiap minggu dari pengguna aktif — selesaikan micro-task hari ini supaya kamu masuk gelombang berikutnya."
+        teks="Squad dibentuk otomatis setiap minggu dari pengguna yang aktif. Selesaikan satu lesson hari ini supaya kamu ikut gelombang berikutnya."
       />
     );
 
@@ -126,16 +126,14 @@ export function SquadScreen() {
       );
 
   return (
-    <div
-      className="mx-auto flex w-full max-w-sm flex-col gap-3 px-4 pb-8 pt-2"
-      data-testid="kartu-squad"
-    >
-      <section className="rounded-card border border-line bg-background p-4">
+    <div className="flex min-w-0 flex-col gap-5" data-testid="kartu-squad">
+      <section className="rounded-card bg-surface p-5 ring-1 ring-line">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="font-medium">{squad.name}</p>
+            <h2 className="text-xl font-bold">{squad.name}</h2>
             <p className="mt-1 text-sm text-ink-500">
-              {squad.tier.toUpperCase()} · musim {squad.season.code} · berakhir {akhirMusim ?? '—'}
+              Liga {squad.tier.charAt(0).toUpperCase() + squad.tier.slice(1)} · musim{' '}
+              {squad.season.code} · berakhir {akhirMusim ?? '—'}
             </p>
           </div>
           <span
@@ -148,7 +146,7 @@ export function SquadScreen() {
             <span
               className={
                 mode === 'langsung'
-                  ? 'h-2 w-2 rounded-full bg-emerald-500'
+                  ? 'h-2 w-2 rounded-full bg-mint-500'
                   : 'h-2 w-2 rounded-full bg-ink-500'
               }
               aria-hidden
@@ -156,31 +154,41 @@ export function SquadScreen() {
             {mode === 'langsung' ? 'Langsung' : 'per 30 dtk'}
           </span>
         </div>
-        <p className="mt-3 text-sm">
-          Peringkatmu <span className="font-medium">#{squad.me.rank}</span> ·{' '}
-          <span className="font-medium tabular-nums">{squad.me.weekly_points}</span> poin minggu ini
-        </p>
+        <div className="mt-5 flex items-end gap-6">
+          <p>
+            <span className="block text-sm text-ink-500">Peringkatmu</span>
+            <span className="font-num text-4xl font-extrabold tracking-tight">
+              #{squad.me.rank}
+            </span>
+          </p>
+          <p>
+            <span className="block text-sm text-ink-500">Poin minggu ini</span>
+            <span className="font-num text-4xl font-extrabold tracking-tight">
+              {squad.me.weekly_points}
+            </span>
+          </p>
+        </div>
       </section>
 
-      <section className="rounded-card border border-line bg-background p-4" data-testid="papan">
-        <p className="font-medium">Papan mingguan</p>
+      <section className="rounded-card bg-surface p-5 ring-1 ring-line" data-testid="papan">
+        <h2 className="text-lg font-bold">Papan mingguan</h2>
         <ol className="mt-3 flex flex-col gap-1">
           {papan.map((anggota) => (
             <li
               key={anggota.user_id}
-              className="flex min-h-12 items-center gap-3 rounded-ctl px-3"
+              className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 ${
+                anggota.rank === squad.me.rank && anggota.weekly_points === squad.me.weekly_points
+                  ? 'bg-lime-300 font-semibold'
+                  : ''
+              }`}
               data-testid="baris-papan"
             >
-              <span className="w-6 text-center font-mono text-label tabular-nums text-ink-500">
-                {anggota.rank}
-              </span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-medium">
+              <span className="w-6 text-center font-num text-sm font-semibold">{anggota.rank}</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper text-sm font-semibold ring-1 ring-line">
                 {anggota.display_name.slice(0, 1).toUpperCase()}
               </span>
               <span className="flex-1 truncate text-sm">{anggota.display_name}</span>
-              <span className="font-mono text-label tabular-nums text-ink-500">
-                {anggota.weekly_points}
-              </span>
+              <span className="font-num text-sm font-semibold">{anggota.weekly_points}</span>
             </li>
           ))}
         </ol>
@@ -194,7 +202,7 @@ function galatJaringan() {
 }
 
 const KELAS_TOMBOL =
-  'min-h-12 rounded-ctl bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500';
 
 function Pesan({
   judul,
@@ -208,10 +216,10 @@ function Pesan({
   aksi?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-2 px-4 py-16 text-center">
-      <p className="font-medium">{judul}</p>
+    <div className="flex w-full flex-col items-center gap-2 rounded-card bg-surface px-6 py-12 text-center ring-1 ring-line">
+      <h2 className="text-xl font-bold">{judul}</h2>
       <p className="text-sm text-ink-500">{teks}</p>
-      {kode ? <p className="font-mono text-xs text-ink-500">code: {kode}</p> : null}
+      {kode ? <p className="font-num text-xs text-ink-500">code: {kode}</p> : null}
       {aksi ? <div className="mt-2">{aksi}</div> : null}
     </div>
   );
