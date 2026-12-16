@@ -1,0 +1,492 @@
+{
+  "track": {
+    "slug": "karir-cv-dan-magang",
+    "title": "Karir: CV & Magang",
+    "description": "CV yang lolos ATS, cerita pengalaman yang meyakinkan, dan kebiasaan kecil yang membuat rekruter ingat kamu.",
+    "category": "Karir",
+    "isPublished": true,
+    "sortOrder": 3
+  },
+  "modules": [
+    {
+      "title": "CV Ramah ATS",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "title": "Struktur CV yang terbaca ATS",
+          "estSeconds": 150,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Format CV mana yang paling aman untuk ATS?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Satu kolom, judul bagian standar, font umum",
+                  "correct": true,
+                  "why": "Parser ATS paling andal membaca tata letak sederhana."
+                },
+                {
+                  "id": "b",
+                  "text": "Dua kolom dengan ikon dan grafik skill",
+                  "correct": false,
+                  "why": "Kolom dan grafik sering terbaca acak oleh ATS."
+                },
+                {
+                  "id": "c",
+                  "text": "CV dalam bentuk gambar JPG",
+                  "correct": false,
+                  "why": "Teks dalam gambar tidak terbaca ATS."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Foto wajib ada di CV untuk lowongan di perusahaan multinasional.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Banyak perusahaan multinasional justru meminta tanpa foto untuk mengurangi bias."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Ikuti permintaan lowongan; tanpa permintaan, foto tidak wajib."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Judul bagian mana yang paling mudah dikenali ATS?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pengalaman Kerja",
+                  "correct": true,
+                  "why": "Judul standar dipetakan ATS ke bagian yang benar."
+                },
+                {
+                  "id": "b",
+                  "text": "Perjalanan Hidupku",
+                  "correct": false,
+                  "why": "Judul kreatif membingungkan parser."
+                },
+                {
+                  "id": "c",
+                  "text": "Hal yang Pernah Kulakukan",
+                  "correct": false,
+                  "why": "Tidak cocok dengan kategori standar."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Menulis poin pencapaian",
+          "estSeconds": 160,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Poin pengalaman mana yang paling kuat?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Menaikkan pengikut Instagram himpunan 40% dalam 3 bulan lewat konten mingguan",
+                  "correct": true,
+                  "why": "Ada kata kerja, angka, waktu, dan cara."
+                },
+                {
+                  "id": "b",
+                  "text": "Bertanggung jawab atas media sosial",
+                  "correct": false,
+                  "why": "Menjelaskan tugas, bukan hasil."
+                },
+                {
+                  "id": "c",
+                  "text": "Membantu berbagai kegiatan",
+                  "correct": false,
+                  "why": "Terlalu umum."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Kalau tidak punya pengalaman kerja, bagian pengalaman lebih baik dikosongkan.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Organisasi, proyek kuliah, dan kepanitiaan adalah pengalaman yang sah."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Isi dengan proyek, organisasi, atau relawan yang relevan."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Rumus sederhana menulis poin pencapaian?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Kata kerja + apa yang dilakukan + hasil terukur",
+                  "correct": true,
+                  "why": "Formula ini membuat dampakmu terlihat."
+                },
+                {
+                  "id": "b",
+                  "text": "Nama jabatan + nama perusahaan",
+                  "correct": false,
+                  "why": "Itu judul, bukan pencapaian."
+                },
+                {
+                  "id": "c",
+                  "text": "Kata sifat positif sebanyak mungkin",
+                  "correct": false,
+                  "why": "Kata sifat tanpa bukti tidak meyakinkan."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Kata kunci dari lowongan",
+          "estSeconds": 170,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Cara paling tepat memakai kata kunci lowongan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cantumkan keterampilan yang benar-benar kamu punya dengan istilah yang sama seperti di lowongan",
+                  "correct": true,
+                  "why": "ATS mencocokkan istilah, rekruter memeriksa kebenarannya."
+                },
+                {
+                  "id": "b",
+                  "text": "Salin seluruh deskripsi lowongan dengan teks putih",
+                  "correct": false,
+                  "why": "Trik ini dikenali dan membuat CV ditolak."
+                },
+                {
+                  "id": "c",
+                  "text": "Abaikan, ATS membaca makna",
+                  "correct": false,
+                  "why": "Banyak ATS masih mencocokkan kata."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Satu CV yang sama sebaiknya dikirim ke semua lowongan.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Lowongan berbeda memakai kata kunci berbeda."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Sesuaikan ringkasan dan keterampilan untuk tiap lowongan."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Bagian CV mana yang paling cepat disesuaikan per lowongan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Ringkasan profil dan daftar keterampilan",
+                  "correct": true,
+                  "why": "Dua bagian ini paling banyak memuat kata kunci."
+                },
+                {
+                  "id": "b",
+                  "text": "Riwayat pendidikan",
+                  "correct": false,
+                  "why": "Faktanya tidak berubah per lowongan."
+                },
+                {
+                  "id": "c",
+                  "text": "Data kontak",
+                  "correct": false,
+                  "why": "Tidak ada hubungannya dengan kecocokan."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wawancara & LinkedIn",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "title": "Menjawab dengan metode STAR",
+          "estSeconds": 150,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kepanjangan STAR?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Situation, Task, Action, Result",
+                  "correct": true,
+                  "why": "Urutan ini membuat cerita pengalaman runtut."
+                },
+                {
+                  "id": "b",
+                  "text": "Skill, Talent, Attitude, Responsibility",
+                  "correct": false,
+                  "why": "Bukan metode STAR."
+                },
+                {
+                  "id": "c",
+                  "text": "Start, Try, Achieve, Repeat",
+                  "correct": false,
+                  "why": "Bukan metode STAR."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Bagian Action dalam STAR sebaiknya menceritakan apa yang dilakukan tim.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Pewawancara ingin tahu peranmu sendiri."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Pakai \"saya\", jelaskan tindakanmu sendiri di dalam tim."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Bagian STAR yang paling sering terlupa?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Result, hasil yang terukur",
+                  "correct": true,
+                  "why": "Tanpa hasil, cerita terasa menggantung."
+                },
+                {
+                  "id": "b",
+                  "text": "Situation",
+                  "correct": false,
+                  "why": "Biasanya justru terlalu panjang."
+                },
+                {
+                  "id": "c",
+                  "text": "Task",
+                  "correct": false,
+                  "why": "Jarang terlupa."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Profil LinkedIn yang ditemukan rekruter",
+          "estSeconds": 160,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Headline LinkedIn mana yang lebih efektif?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mahasiswa Statistika UGM | Analisis Data dengan Python & SQL | Mencari magang data analyst",
+                  "correct": true,
+                  "why": "Memuat kata kunci yang dicari rekruter."
+                },
+                {
+                  "id": "b",
+                  "text": "Mahasiswa",
+                  "correct": false,
+                  "why": "Tidak membedakanmu dari jutaan profil lain."
+                },
+                {
+                  "id": "c",
+                  "text": "Pejuang mimpi",
+                  "correct": false,
+                  "why": "Tidak memuat kata kunci apa pun."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Mengaktifkan status Open to Work bisa membantu rekruter menemukanmu.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Rekruter bisa menyaring kandidat yang terbuka."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Fitur ini memang dirancang untuk itu."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Bagian profil yang paling sering dilewatkan mahasiswa?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Featured, untuk menaruh portofolio",
+                  "correct": true,
+                  "why": "Bukti karya langsung terlihat di atas profil."
+                },
+                {
+                  "id": "b",
+                  "text": "Foto profil",
+                  "correct": false,
+                  "why": "Biasanya sudah diisi."
+                },
+                {
+                  "id": "c",
+                  "text": "Nama",
+                  "correct": false,
+                  "why": "Selalu diisi."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Follow-up setelah wawancara",
+          "estSeconds": 170,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kapan waktu terbaik mengirim email terima kasih setelah wawancara?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Dalam 24 jam",
+                  "correct": true,
+                  "why": "Masih segar di ingatan pewawancara."
+                },
+                {
+                  "id": "b",
+                  "text": "Setelah dua minggu",
+                  "correct": false,
+                  "why": "Sudah terlambat untuk berkesan."
+                },
+                {
+                  "id": "c",
+                  "text": "Sebelum wawancara",
+                  "correct": false,
+                  "why": "Belum ada yang perlu diterimakasihi."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Menanyakan perkembangan seleksi setelah tenggat yang dijanjikan lewat itu tidak sopan.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Menanyakan dengan sopan setelah tenggat lewat itu wajar."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Satu email singkat yang sopan menunjukkan minatmu."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Isi email follow-up yang baik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Terima kasih, satu hal spesifik dari wawancara, dan antusiasme",
+                  "correct": true,
+                  "why": "Spesifik membuatnya tidak terasa template."
+                },
+                {
+                  "id": "b",
+                  "text": "Menanyakan gaji",
+                  "correct": false,
+                  "why": "Bukan tempatnya di email terima kasih."
+                },
+                {
+                  "id": "c",
+                  "text": "Mengulang seluruh CV",
+                  "correct": false,
+                  "why": "Mereka sudah membacanya."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

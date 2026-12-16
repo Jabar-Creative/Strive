@@ -1,0 +1,492 @@
+{
+  "track": {
+    "slug": "produktif-dengan-ai",
+    "title": "Produktif dengan AI",
+    "description": "Menulis prompt yang jelas, memeriksa jawaban AI, dan memakai AI tanpa melanggar etika akademik.",
+    "category": "AI",
+    "isPublished": true,
+    "sortOrder": 4
+  },
+  "modules": [
+    {
+      "title": "Prompting Dasar",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "title": "Anatomi prompt yang jelas",
+          "estSeconds": 150,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Lima bagian prompt di Prompt Lab Strive?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Peran, konteks, tugas, format, batasan",
+                  "correct": true,
+                  "why": "Kelima bagian ini membuat keluaran lebih bisa diprediksi."
+                },
+                {
+                  "id": "b",
+                  "text": "Salam, pertanyaan, terima kasih",
+                  "correct": false,
+                  "why": "Sopan, tapi tidak memberi arah."
+                },
+                {
+                  "id": "c",
+                  "text": "Judul, isi, penutup",
+                  "correct": false,
+                  "why": "Itu struktur esai, bukan prompt."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Prompt yang lebih panjang selalu menghasilkan jawaban yang lebih baik.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Panjang tanpa struktur justru membingungkan model."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Yang penting kejelasan tiap bagian, bukan jumlah kata."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Contoh bagian \"peran\" yang baik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Kamu dosen pembimbing metodologi yang teliti",
+                  "correct": true,
+                  "why": "Peran spesifik mengarahkan sudut pandang jawaban."
+                },
+                {
+                  "id": "b",
+                  "text": "Kamu AI",
+                  "correct": false,
+                  "why": "Tidak menambah arah apa pun."
+                },
+                {
+                  "id": "c",
+                  "text": "Tolong ya",
+                  "correct": false,
+                  "why": "Itu bukan peran."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Memberi konteks yang cukup",
+          "estSeconds": 160,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Konteks mana yang paling membantu saat meminta saran judul skripsi?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Jurusan, minat topik, data yang bisa diakses, dan tenggat",
+                  "correct": true,
+                  "why": "Saran jadi realistis untuk situasimu."
+                },
+                {
+                  "id": "b",
+                  "text": "Nama kampus saja",
+                  "correct": false,
+                  "why": "Belum cukup untuk saran yang relevan."
+                },
+                {
+                  "id": "c",
+                  "text": "Tidak perlu konteks",
+                  "correct": false,
+                  "why": "Hasilnya generik."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Data pribadi orang lain boleh ditempel ke chatbot publik selama untuk tugas kuliah.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Data pribadi orang lain butuh izin dan bisa tersimpan oleh penyedia."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Anonimkan data sebelum memakainya di layanan AI."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Apa yang sebaiknya dilakukan kalau jawaban AI melenceng?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tambahkan konteks atau contoh yang kurang, lalu ulangi",
+                  "correct": true,
+                  "why": "Iterasi dengan informasi tambahan paling efektif."
+                },
+                {
+                  "id": "b",
+                  "text": "Ulangi prompt yang sama persis",
+                  "correct": false,
+                  "why": "Hasilnya cenderung serupa."
+                },
+                {
+                  "id": "c",
+                  "text": "Berhenti memakai AI",
+                  "correct": false,
+                  "why": "Masalahnya biasanya di prompt, bukan alatnya."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Mengatur format keluaran",
+          "estSeconds": 170,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Cara meminta keluaran yang mudah ditempel ke spreadsheet?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Minta tabel dengan kolom yang disebut jelas",
+                  "correct": true,
+                  "why": "Format eksplisit mengurangi rapikan manual."
+                },
+                {
+                  "id": "b",
+                  "text": "Minta \"yang rapi ya\"",
+                  "correct": false,
+                  "why": "Terlalu ambigu."
+                },
+                {
+                  "id": "c",
+                  "text": "Minta dalam bentuk puisi",
+                  "correct": false,
+                  "why": "Tidak cocok untuk data."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Memberi satu contoh keluaran yang diinginkan biasanya meningkatkan konsistensi.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Contoh (few-shot) memberi pola yang jelas."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Contoh justru salah satu teknik paling efektif."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Batasan yang baik untuk ringkasan jurnal?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Maksimal 150 kata, sertakan metode dan temuan utama",
+                  "correct": true,
+                  "why": "Batasan terukur dan isi wajib yang jelas."
+                },
+                {
+                  "id": "b",
+                  "text": "Jangan terlalu panjang",
+                  "correct": false,
+                  "why": "Tidak terukur."
+                },
+                {
+                  "id": "c",
+                  "text": "Pakai bahasa yang bagus",
+                  "correct": false,
+                  "why": "Tidak bisa diperiksa."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Etika & Verifikasi",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "title": "Mengenali halusinasi AI",
+          "estSeconds": 150,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Tanda paling umum AI berhalusinasi saat diminta referensi?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Judul dan DOI yang terlihat meyakinkan tapi tidak ditemukan",
+                  "correct": true,
+                  "why": "Model bisa mengarang referensi yang terdengar asli."
+                },
+                {
+                  "id": "b",
+                  "text": "Jawaban terlalu singkat",
+                  "correct": false,
+                  "why": "Singkat bukan tanda halusinasi."
+                },
+                {
+                  "id": "c",
+                  "text": "Memakai bahasa Indonesia",
+                  "correct": false,
+                  "why": "Bahasa tidak terkait."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Referensi dari chatbot boleh langsung dimasukkan ke daftar pustaka.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Referensi harus dicek keberadaannya dulu."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Selalu cari di Google Scholar atau DOI resminya sebelum dipakai."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Cara cepat memverifikasi satu referensi?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cari DOI atau judulnya di Google Scholar/Crossref",
+                  "correct": true,
+                  "why": "Sumber resmi memastikan artikelnya ada."
+                },
+                {
+                  "id": "b",
+                  "text": "Tanya chatbot apakah itu benar",
+                  "correct": false,
+                  "why": "Model bisa mengonfirmasi karangannya sendiri."
+                },
+                {
+                  "id": "c",
+                  "text": "Percaya saja kalau formatnya rapi",
+                  "correct": false,
+                  "why": "Format rapi mudah dikarang."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Etika AI dalam tugas akademik",
+          "estSeconds": 160,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Pemakaian AI mana yang umumnya diterima kampus?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Brainstorming ide dan memeriksa tata bahasa, lalu diungkapkan",
+                  "correct": true,
+                  "why": "Bantuan yang diungkapkan dan tidak menggantikan pemikiranmu."
+                },
+                {
+                  "id": "b",
+                  "text": "Menulis seluruh bab lalu diakui sebagai tulisan sendiri",
+                  "correct": false,
+                  "why": "Itu pelanggaran integritas akademik."
+                },
+                {
+                  "id": "c",
+                  "text": "Menjawab ujian online",
+                  "correct": false,
+                  "why": "Itu kecurangan."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Setiap kampus punya aturan pemakaian AI yang sama.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Aturan berbeda antarkampus bahkan antardosen."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Selalu cek silabus atau tanyakan ke dosen."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Bagaimana mengungkapkan pemakaian AI di skripsi?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tulis alat, versi, dan untuk apa dipakai di bagian metode atau catatan",
+                  "correct": true,
+                  "why": "Transparansi melindungimu dari tuduhan."
+                },
+                {
+                  "id": "b",
+                  "text": "Tidak perlu disebut",
+                  "correct": false,
+                  "why": "Berisiko jika ketahuan."
+                },
+                {
+                  "id": "c",
+                  "text": "Sebut di ucapan terima kasih saja",
+                  "correct": false,
+                  "why": "Kurang spesifik."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Verifikasi fakta dan angka",
+          "estSeconds": 170,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Sumber terbaik untuk memeriksa statistik penduduk Indonesia?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Situs resmi BPS",
+                  "correct": true,
+                  "why": "Sumber primer data kependudukan."
+                },
+                {
+                  "id": "b",
+                  "text": "Utas media sosial",
+                  "correct": false,
+                  "why": "Bukan sumber primer."
+                },
+                {
+                  "id": "c",
+                  "text": "Jawaban chatbot",
+                  "correct": false,
+                  "why": "Angka bisa keliru atau usang."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Angka yang disertai tahun dan sumber lebih bisa dipercaya daripada yang tidak.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tahun dan sumber membuat angka bisa ditelusuri."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Keterlacakan adalah dasar verifikasi."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Apa yang dilakukan kalau dua sumber memberi angka berbeda?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bandingkan metode, tahun, dan definisi yang dipakai",
+                  "correct": true,
+                  "why": "Perbedaan sering datang dari definisi atau tahun."
+                },
+                {
+                  "id": "b",
+                  "text": "Ambil yang paling besar",
+                  "correct": false,
+                  "why": "Tidak ada dasarnya."
+                },
+                {
+                  "id": "c",
+                  "text": "Rata-ratakan keduanya",
+                  "correct": false,
+                  "why": "Mencampur definisi berbeda menyesatkan."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import type { SendAuthEmail, StriveAuth } from './auth.types';
-import { cookieLintasSitus, createAuth } from './auth.config';
+import { DEMO_MIN_PASSWORD_LENGTH, cookieLintasSitus, createAuth } from './auth.config';
 import { appOrigins } from '../../common/app-origin';
 import { modeDemo } from '../../common/demo';
 import { envTeks } from '../../common/env';
@@ -48,5 +48,6 @@ export function createAuthFromEnv(sendEmail?: SendAuthEmail): StriveAuth {
     // Kosong / selain `true` = SameSite=Lax bawaan. Jangan dibalik di lokal.
     crossSiteCookie: cookieLintasSitus(process.env['AUTH_COOKIE_CROSS_SITE']),
     autoVerifyEmail: modeDemo(),
+    ...(modeDemo() ? { minPasswordLength: DEMO_MIN_PASSWORD_LENGTH } : {}),
   });
 }

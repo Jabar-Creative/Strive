@@ -74,6 +74,12 @@ function kirimAman(send: SendAuthEmail, jenis: string) {
   };
 }
 
+/** AU-2: panjang minimal kata sandi di luar mode demo. */
+export const MIN_PASSWORD_LENGTH = 10;
+
+/** Panjang minimal saat `DEMO_MODE=true` — cukup untuk sandi demo bersama `demo123`. */
+export const DEMO_MIN_PASSWORD_LENGTH = 6;
+
 /**
  * Instance Better-Auth untuk Strive.
  *
@@ -123,7 +129,8 @@ export function createAuth(opts: AuthOptions): StriveAuth {
       enabled: true,
       // AU-2: panjang minimal 10. Tidak ada aturan komposisi — panjang lebih
       // efektif, dan aturan komposisi membuat orang memakai `Password1!`.
-      minPasswordLength: 10,
+      // Mode demo boleh menurunkannya (`AuthOptions.minPasswordLength`).
+      minPasswordLength: opts.minPasswordLength ?? MIN_PASSWORD_LENGTH,
 
       // AU-3: Argon2id, bukan scrypt bawaan Better-Auth.
       //
