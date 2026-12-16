@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { MasteryScreen } from '@/components/mastery-screen';
+
+export const metadata: Metadata = { title: 'Mastery Track' };
 
 /**
  * Layar Mastery Track — MT-04. Seluruh isinya butuh cookie sesi ke API, jadi

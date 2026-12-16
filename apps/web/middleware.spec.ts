@@ -78,3 +78,48 @@ describe('middleware console (A-04)', () => {
     expect(config.matcher).toContain('/admin/:path*');
   });
 });
+
+describe('middleware student (QA demo 15 Des)', () => {
+  it('tanpa cookie sama sekali → /login', async () => {
+    const fetchMock = mockMe(200, { role: 'student' });
+    const res = await middleware(permintaan('/hub'));
+    expect(new URL(res.headers.get('location')!).pathname).toBe('/login');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('cookie lain tapi bukan cookie sesi → /login', async () => {
+    mockMe(200, { role: 'student' });
+    const res = await middleware(permintaan('/wallet/topup/demo', 'tema=gelap; _ga=1'));
+    expect(new URL(res.headers.get('location')!).pathname).toBe('/login');
+  });
+
+  it('cookie sesi kosong (sisa sign-out) → /login', async () => {
+    mockMe(200, { role: 'student' });
+    const res = await middleware(permintaan('/hub', 'better-auth.session_token='));
+    expect(new URL(res.headers.get('location')!).pathname).toBe('/login');
+  });
+
+  it.each([
+    'better-auth.session_token=abc.def',
+    '__Secure-better-auth.session_token=abc.def',
+    'tema=gelap; __Secure-better-auth.session_token=abc.def',
+  ])('cookie sesi %s → lewat, TANPA GET /me', async (cookie) => {
+    const fetchMock = mockMe(401);
+    const res = await middleware(permintaan('/learn/lesson/x', cookie));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('location')).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('student TIDAK lolos ke console hanya karena rute student kini ikut dijaga', async () => {
+    mockMe(200, { role: 'student' });
+    const res = await middleware(permintaan('/admin', 'better-auth.session_token=x'));
+    expect(res.status).toBe(403);
+  });
+
+  it('menjaga kedelapan rute student', () => {
+    for (const r of ['hub', 'learn', 'squad', 'clinic', 'career', 'mastery', 'store', 'wallet']) {
+      expect(config.matcher).toContain(`/${r}/:path*`);
+    }
+  });
+});

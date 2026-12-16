@@ -134,13 +134,8 @@ const MODUL = [
             kind: 'swipe_binary',
             prompt: 'Mengutip sumber membuat tulisan terlihat kurang orisinal.',
             options: [
-              ['setuju', 'Setuju', false, 'Justru sebaliknya — kutipan menunjukkan kamu membaca'],
-              [
-                'tidak',
-                'Tidak setuju',
-                true,
-                'Kutipan menunjukkan kedalaman bacaan, bukan kelemahan',
-              ],
+              ['true', 'Benar', false, 'Justru sebaliknya — kutipan menunjukkan kamu membaca'],
+              ['false', 'Salah', true, 'Kutipan menunjukkan kedalaman bacaan, bukan kelemahan'],
             ],
           },
         ],
@@ -175,15 +170,10 @@ const MODUL = [
             prompt:
               'Daftar pustaka boleh memuat sumber yang tidak pernah dikutip di badan tulisan.',
             options: [
+              ['true', 'Benar', false, 'Daftar pustaka mencatat yang DIKUTIP, bukan yang dibaca'],
               [
-                'setuju',
-                'Setuju',
-                false,
-                'Daftar pustaka mencatat yang DIKUTIP, bukan yang dibaca',
-              ],
-              [
-                'tidak',
-                'Tidak setuju',
+                'false',
+                'Salah',
                 true,
                 'Sumber yang tidak dikutip masuk bibliografi, bukan daftar pustaka',
               ],
@@ -225,8 +215,8 @@ const MODUL = [
             kind: 'swipe_binary',
             prompt: 'Kemiripan 0% selalu berarti tulisan aman.',
             options: [
-              ['setuju', 'Setuju', false, 'Bisa berarti sumbernya tidak ada di indeks vendor'],
-              ['tidak', 'Tidak setuju', true, '0% juga muncul saat dokumennya gagal diekstrak'],
+              ['true', 'Benar', false, 'Bisa berarti sumbernya tidak ada di indeks vendor'],
+              ['false', 'Salah', true, '0% juga muncul saat dokumennya gagal diekstrak'],
             ],
           },
         ],
@@ -261,10 +251,10 @@ const MODUL = [
             kind: 'swipe_binary',
             prompt: 'Menaruh kata kunci tersembunyi berwarna putih meningkatkan skor ATS.',
             options: [
-              ['setuju', 'Setuju', false, 'Terdeteksi, dan biasanya langsung didiskualifikasi'],
+              ['true', 'Benar', false, 'Terdeteksi, dan biasanya langsung didiskualifikasi'],
               [
-                'tidak',
-                'Tidak setuju',
+                'false',
+                'Salah',
                 true,
                 'Teks tersembunyi terbaca parser dan terbaca sebagai kecurangan',
               ],
@@ -306,10 +296,10 @@ const MODUL = [
             kind: 'swipe_binary',
             prompt: 'Pengalaman organisasi tidak layak masuk CV kalau bukan pekerjaan berbayar.',
             options: [
-              ['setuju', 'Setuju', false, 'Yang dinilai bukti kemampuan, bukan statusnya berbayar'],
+              ['true', 'Benar', false, 'Yang dinilai bukti kemampuan, bukan statusnya berbayar'],
               [
-                'tidak',
-                'Tidak setuju',
+                'false',
+                'Salah',
                 true,
                 'Pengalaman organisasi dengan hasil terukur setara pengalaman kerja',
               ],
@@ -341,13 +331,8 @@ const MODUL = [
             kind: 'swipe_binary',
             prompt: 'Prompt yang lebih panjang selalu menghasilkan jawaban lebih baik.',
             options: [
-              ['setuju', 'Setuju', false, 'Panjang tanpa struktur justru mengaburkan tugasnya'],
-              [
-                'tidak',
-                'Tidak setuju',
-                true,
-                'Yang menentukan struktur dan kejelasan, bukan jumlah kata',
-              ],
+              ['true', 'Benar', false, 'Panjang tanpa struktur justru mengaburkan tugasnya'],
+              ['false', 'Salah', true, 'Yang menentukan struktur dan kejelasan, bukan jumlah kata'],
             ],
           },
         ],

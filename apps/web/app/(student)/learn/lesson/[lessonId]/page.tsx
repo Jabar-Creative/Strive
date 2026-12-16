@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { LessonPlayer } from '@/components/lesson-player';
+
+export const metadata: Metadata = { title: 'Lesson' };
 
 /**
  * Layar pemain lesson — L-04. URL /learn/lesson/:id tidak dipatok PRD

@@ -18,6 +18,7 @@ import {
   tampilTombolLagi,
   tampilTombolLengkap,
   walletGagal,
+  walletSegar,
   walletTiba,
 } from './wallet-screen';
 
@@ -212,5 +213,30 @@ describe('tampilTombolLengkap terikat KONTRAK (isu #182)', () => {
       recent_entries: recent(WALLET_LEDGER_LIMIT_DEFAULT - 1),
     });
     expect(tampilTombolLengkap(kurangSatu)).toBe(false);
+  });
+});
+
+describe('walletSegar — setelah top-up lunas (QA demo 15 Des)', () => {
+  it('saldo DAN entri baru tampil di depan tanpa muat ulang', () => {
+    const awal = walletTiba({ balance: 14, recent_entries: [entri('r1')] });
+    const s = walletSegar(awal, {
+      balance: 1014,
+      recent_entries: [entri('r2', { entry_type: 'purchase', amount: 1000 }), entri('r1')],
+    });
+    expect(s.saldo).toBe(1014);
+    expect(s.entri.map((e) => e.id)).toEqual(['r2', 'r1']);
+    expect(s.fase).toBe('siap');
+  });
+
+  it("fase 'kosong' TIDAK berpindah — menahan remount TopupSection", () => {
+    const awal = walletTiba({ balance: 0, recent_entries: [] });
+    const s = walletSegar(awal, { balance: 1000, recent_entries: [entri('r1')] });
+    expect(s.fase).toBe('kosong');
+    expect(s.saldo).toBe(1000);
+  });
+
+  it('respons terlambat saat layar sedang memuat ulang diabaikan', () => {
+    const s = walletSegar(mulaiWallet(), { balance: 5, recent_entries: [entri('r9')] });
+    expect(s).toEqual(mulaiWallet());
   });
 });

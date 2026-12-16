@@ -85,12 +85,25 @@ export function mulaiJalan(state: LabState): LabState {
 export function jalanTiba(
   state: LabState,
   res: { id: string; output: string; balance: number },
+  kini: Date = new Date(),
 ): LabState {
+  // Riwayat dulu tidak ikut bertambah meski komentar di atas menjanjikannya:
+  // run yang baru selesai baru muncul setelah muat ulang (QA demo, 15 Des).
+  // Kunci idempotensi yang sama memulangkan run tersimpan dengan id SAMA,
+  // jadi baris lama dibuang dulu — satu run, satu baris.
+  const baru: PromptLabHistoryItem = {
+    id: res.id,
+    structure: { ...state.form },
+    output: res.output,
+    self_rating: null,
+    created_at: kini.toISOString(),
+  };
   return {
     ...state,
     sedangJalan: false,
     hasil: { id: res.id, output: res.output },
     saldo: res.balance,
+    riwayat: [baru, ...state.riwayat.filter((r) => r.id !== res.id)],
   };
 }
 

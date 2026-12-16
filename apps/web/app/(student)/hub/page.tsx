@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import { HubScreen } from '@/components/hub-screen';
+
+export const metadata: Metadata = { title: 'Hub' };
 
 /**
  * /hub — layar beranda mahasiswa (S-03): streak 4 status dengan sisa jam
