@@ -1,0 +1,792 @@
+{
+  "track": {
+    "slug": "keuangan-mahasiswa",
+    "title": "Keuangan Mahasiswa",
+    "description": "Atur uang saku, hindari jebakan paylater dan penipuan online, mulai cari penghasilan pertama, dan berburu beasiswa.",
+    "category": "Keuangan",
+    "isPublished": true,
+    "sortOrder": 6
+  },
+  "modules": [
+    {
+      "title": "Mengatur Uang Saku",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "title": "Aturan 50/30/20",
+          "estSeconds": 180,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Dalam aturan 50/30/20, angka 20 untuk?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Hiburan",
+                  "correct": false,
+                  "why": "Hiburan masuk 30% (keinginan)."
+                },
+                {
+                  "id": "b",
+                  "text": "Makan dan kos",
+                  "correct": false,
+                  "why": "Kebutuhan pokok masuk 50%."
+                },
+                {
+                  "id": "c",
+                  "text": "Tabungan dan dana darurat",
+                  "correct": true,
+                  "why": "20% disisihkan untuk masa depan."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Hitung: uang saku Rp2.000.000 per bulan. Berapa porsi tabungan menurut 50/30/20?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rp200.000",
+                  "correct": false,
+                  "why": "Itu 10%."
+                },
+                {
+                  "id": "b",
+                  "text": "Rp400.000",
+                  "correct": true,
+                  "why": "20% × Rp2.000.000 = Rp400.000."
+                },
+                {
+                  "id": "c",
+                  "text": "Rp600.000",
+                  "correct": false,
+                  "why": "Itu porsi 30%."
+                },
+                {
+                  "id": "d",
+                  "text": "Rp1.000.000",
+                  "correct": false,
+                  "why": "Itu porsi 50%."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Langganan streaming termasuk kategori \"kebutuhan\".",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Hiburan termasuk keinginan, walaupun terasa wajib."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Hiburan termasuk keinginan, walaupun terasa wajib."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: biaya kos sudah 60% dari uang sakumu. Penyesuaian paling masuk akal?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pinjam online untuk menutup kekurangan",
+                  "correct": false,
+                  "why": "Utang konsumtif memperburuk masalah."
+                },
+                {
+                  "id": "b",
+                  "text": "Kurangi porsi keinginan supaya tabungan tetap ada",
+                  "correct": true,
+                  "why": "Rasio 50/30/20 hanya panduan, sesuaikan dengan kondisimu."
+                },
+                {
+                  "id": "c",
+                  "text": "Berhenti menabung sama sekali",
+                  "correct": false,
+                  "why": "Tabungan kecil tetap lebih baik daripada nol."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Melacak pengeluaran",
+          "estSeconds": 180,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Cara paling sederhana mulai melacak pengeluaran?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mengira-ngira di akhir bulan",
+                  "correct": false,
+                  "why": "Ingatan kita meremehkan pengeluaran kecil."
+                },
+                {
+                  "id": "b",
+                  "text": "Hanya mencatat pengeluaran besar",
+                  "correct": false,
+                  "why": "Pengeluaran kecil yang rutin sering jadi kebocoran terbesar."
+                },
+                {
+                  "id": "c",
+                  "text": "Catat setiap transaksi di aplikasi atau catatan HP selama 30 hari",
+                  "correct": true,
+                  "why": "Data sebulan sudah cukup memperlihatkan pola."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Jajan kopi Rp25.000 per hari tidak akan berdampak besar.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Rp25.000 × 30 hari = Rp750.000 per bulan, sering lebih besar dari porsi tabungan."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Rp25.000 × 30 hari = Rp750.000 per bulan, sering lebih besar dari porsi tabungan."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Hitung: kamu memesan ojek online Rp15.000 dua kali sehari selama 22 hari kuliah. Totalnya?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rp660.000",
+                  "correct": true,
+                  "why": "15.000 × 2 × 22 = 660.000."
+                },
+                {
+                  "id": "b",
+                  "text": "Rp330.000",
+                  "correct": false,
+                  "why": "Itu kalau sekali sehari."
+                },
+                {
+                  "id": "c",
+                  "text": "Rp900.000",
+                  "correct": false,
+                  "why": "Itu kalau 30 hari."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Pengeluaran \"latte factor\" adalah pengeluaran kecil rutin yang tanpa sadar menumpuk.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Istilah ini dipakai untuk kebocoran kecil yang berulang."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Istilah ini dipakai untuk kebocoran kecil yang berulang."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Dana darurat",
+          "estSeconds": 165,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Fungsi utama dana darurat?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Modal liburan akhir semester",
+                  "correct": false,
+                  "why": "Liburan bisa direncanakan, jadi bukan darurat."
+                },
+                {
+                  "id": "b",
+                  "text": "Menutup kejadian tak terduga tanpa berutang",
+                  "correct": true,
+                  "why": "Contohnya laptop rusak, sakit, atau uang kiriman terlambat."
+                },
+                {
+                  "id": "c",
+                  "text": "Membeli gadget baru saat diskon",
+                  "correct": false,
+                  "why": "Itu keinginan, bukan darurat."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Di mana sebaiknya dana darurat disimpan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Dompet yang dibawa sehari-hari",
+                  "correct": false,
+                  "why": "Terlalu mudah terpakai."
+                },
+                {
+                  "id": "b",
+                  "text": "Aset yang harganya naik-turun tajam",
+                  "correct": false,
+                  "why": "Nilainya bisa turun justru saat kamu membutuhkannya."
+                },
+                {
+                  "id": "c",
+                  "text": "Rekening terpisah yang mudah dicairkan",
+                  "correct": true,
+                  "why": "Terpisah supaya tidak terpakai, mudah dicairkan supaya siap saat dibutuhkan."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Dana darurat sebaiknya dikumpulkan sekaligus, bukan dicicil.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Mencicil kecil tapi rutin jauh lebih realistis untuk mahasiswa."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Mencicil kecil tapi rutin jauh lebih realistis untuk mahasiswa."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Paylater & cicilan",
+          "estSeconds": 180,
+          "basePoints": 20,
+          "baseCoins": 30,
+          "sortOrder": 4,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Risiko terbesar paylater untuk mahasiswa?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Utang konsumtif menumpuk dan keterlambatan tercatat di riwayat kredit",
+                  "correct": true,
+                  "why": "Riwayat kredit buruk bisa menyulitkan pengajuan kredit di masa depan."
+                },
+                {
+                  "id": "b",
+                  "text": "Aplikasinya lambat",
+                  "correct": false,
+                  "why": "Bukan risiko utama."
+                },
+                {
+                  "id": "c",
+                  "text": "Tidak ada risiko kalau nominalnya kecil",
+                  "correct": false,
+                  "why": "Nominal kecil yang banyak tetap menumpuk."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Cicilan 0% selalu berarti gratis tanpa biaya apa pun.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Sering ada biaya admin, biaya layanan, atau denda keterlambatan. Baca rinciannya."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Sering ada biaya admin, biaya layanan, atau denda keterlambatan. Baca rinciannya."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: HP baru Rp4,8 juta dicicil 12 bulan dengan biaya admin Rp30.000 per bulan. Total yang dibayar?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rp4.830.000",
+                  "correct": false,
+                  "why": "Admin dihitung tiap bulan, bukan sekali."
+                },
+                {
+                  "id": "b",
+                  "text": "Rp5.160.000",
+                  "correct": true,
+                  "why": "4.800.000 + (30.000 × 12) = 5.160.000."
+                },
+                {
+                  "id": "c",
+                  "text": "Rp4.800.000",
+                  "correct": false,
+                  "why": "Biaya adminnya terlewat."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Aturan aman: jangan memakai paylater untuk barang yang tidak sanggup kamu beli tunai.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Kalau tidak sanggup tunai, cicilan hanya menunda masalah."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Kalau tidak sanggup tunai, cicilan hanya menunda masalah."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Penghasilan & Keamanan",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "title": "Freelance pertama",
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Portofolio pertama paling mudah dibangun dari?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Menunggu klien pertama",
+                  "correct": false,
+                  "why": "Klien butuh melihat contoh dulu."
+                },
+                {
+                  "id": "b",
+                  "text": "Menyalin karya orang lain",
+                  "correct": false,
+                  "why": "Tidak etis dan berisiko."
+                },
+                {
+                  "id": "c",
+                  "text": "Proyek kuliah, organisasi, atau proyek pribadi yang hasilnya bisa ditunjukkan",
+                  "correct": true,
+                  "why": "Bukti karya lebih meyakinkan daripada klaim."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: klien meminta revisi tanpa batas untuk harga desain Rp150.000. Langkah terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tetapkan jumlah revisi di awal secara tertulis",
+                  "correct": true,
+                  "why": "Kesepakatan tertulis melindungi kedua pihak."
+                },
+                {
+                  "id": "b",
+                  "text": "Turuti saja semua revisi",
+                  "correct": false,
+                  "why": "Waktumu habis dan tarifmu jadi tidak masuk akal."
+                },
+                {
+                  "id": "c",
+                  "text": "Hilang tanpa kabar",
+                  "correct": false,
+                  "why": "Merusak reputasi."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Meminta uang muka (DP) sebelum mulai mengerjakan proyek itu wajar.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. DP umum dipakai untuk mengurangi risiko klien tidak membayar."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. DP umum dipakai untuk mengurangi risiko klien tidak membayar."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Cara menentukan tarif awal yang masuk akal?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pasang tarif agensi besar",
+                  "correct": false,
+                  "why": "Belum sebanding dengan portofolio pemula."
+                },
+                {
+                  "id": "b",
+                  "text": "Riset tarif pasar untuk level pemula, lalu hitung waktu yang kamu butuhkan",
+                  "correct": true,
+                  "why": "Tarif berbasis waktu dan pasar lebih mudah dipertanggungjawabkan."
+                },
+                {
+                  "id": "c",
+                  "text": "Pasang serendah mungkin",
+                  "correct": false,
+                  "why": "Tarif terlalu rendah sulit dinaikkan dan menarik klien yang salah."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Penipuan online",
+          "estSeconds": 180,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Tanda paling kuat sebuah pesan adalah penipuan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pesannya memakai bahasa sopan",
+                  "correct": false,
+                  "why": "Penipu juga bisa sopan."
+                },
+                {
+                  "id": "b",
+                  "text": "Dikirim di jam kerja",
+                  "correct": false,
+                  "why": "Waktu kirim bukan indikator."
+                },
+                {
+                  "id": "c",
+                  "text": "Meminta kode OTP dengan alasan mendesak",
+                  "correct": true,
+                  "why": "Pihak resmi tidak pernah meminta OTP."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Situasi: File .apk yang dikirim lewat chat sebagai \"undangan\" atau \"resi paket\" aman dibuka.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Modus ini sering dipakai untuk memasang aplikasi pencuri data. Jangan instal file dari chat."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Modus ini sering dipakai untuk memasang aplikasi pencuri data. Jangan instal file dari chat."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: tawaran kerja paruh waktu \"like dan subscribe, dibayar per tugas\", lalu diminta deposit. Ini?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Modus penipuan task scam",
+                  "correct": true,
+                  "why": "Pekerjaan sah tidak meminta kamu menyetor uang."
+                },
+                {
+                  "id": "b",
+                  "text": "Kesempatan bagus",
+                  "correct": false,
+                  "why": "Permintaan deposit adalah tanda bahaya utama."
+                },
+                {
+                  "id": "c",
+                  "text": "Investasi resmi",
+                  "correct": false,
+                  "why": "Bukan investasi, dan tidak resmi."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Langkah pertama kalau akun bank atau e-wallet terasa dibobol?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Unggah ke media sosial dulu",
+                  "correct": false,
+                  "why": "Blokir dulu, cerita belakangan."
+                },
+                {
+                  "id": "b",
+                  "text": "Hubungi call center resmi untuk memblokir, lalu ganti PIN dan kata sandi",
+                  "correct": true,
+                  "why": "Kecepatan memblokir membatasi kerugian."
+                },
+                {
+                  "id": "c",
+                  "text": "Tunggu sampai besok",
+                  "correct": false,
+                  "why": "Kerugian bisa bertambah."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Berburu beasiswa",
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Dokumen yang hampir selalu diminta beasiswa?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Foto liburan",
+                  "correct": false,
+                  "why": "Tidak relevan."
+                },
+                {
+                  "id": "b",
+                  "text": "Riwayat belanja online",
+                  "correct": false,
+                  "why": "Tidak relevan."
+                },
+                {
+                  "id": "c",
+                  "text": "Transkrip nilai dan esai motivasi",
+                  "correct": true,
+                  "why": "Keduanya menunjukkan prestasi dan alasanmu."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Esai beasiswa yang sama bisa dikirim ke semua beasiswa tanpa diubah.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Tiap beasiswa punya misi berbeda. Sesuaikan esai dengan nilai yang mereka cari."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Tiap beasiswa punya misi berbeda. Sesuaikan esai dengan nilai yang mereka cari."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: pendaftaran beasiswa ditutup 3 minggu lagi dan butuh surat rekomendasi dosen. Kapan memintanya?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sekarang, dengan memberi dosen CV dan tenggat yang jelas",
+                  "correct": true,
+                  "why": "Dosen butuh waktu, dan bahan yang lengkap memudahkan mereka."
+                },
+                {
+                  "id": "b",
+                  "text": "Dua hari sebelum tenggat",
+                  "correct": false,
+                  "why": "Terlalu mendadak untuk dosen."
+                },
+                {
+                  "id": "c",
+                  "text": "Tidak perlu, tulis sendiri lalu minta tanda tangan",
+                  "correct": false,
+                  "why": "Itu tidak etis kecuali dosen yang memintanya."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Mana yang menguatkan esai motivasi?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Kalimat motivasi dari tokoh terkenal",
+                  "correct": false,
+                  "why": "Kutipan tidak menceritakan dirimu."
+                },
+                {
+                  "id": "b",
+                  "text": "Cerita spesifik tentang masalah yang ingin kamu selesaikan dan rencana konkretnya",
+                  "correct": true,
+                  "why": "Spesifik dan berorientasi dampak lebih mudah diingat juri."
+                },
+                {
+                  "id": "c",
+                  "text": "Daftar semua prestasi sejak SD",
+                  "correct": false,
+                  "why": "Itu tempatnya di CV."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Menabung untuk tujuan",
+          "estSeconds": 165,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 4,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Tujuan menabung mana yang paling SMART?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Ingin punya banyak uang",
+                  "correct": false,
+                  "why": "Tidak terukur."
+                },
+                {
+                  "id": "b",
+                  "text": "Menabung kalau ada sisa",
+                  "correct": false,
+                  "why": "Biasanya sisanya tidak ada."
+                },
+                {
+                  "id": "c",
+                  "text": "Menabung Rp3 juta untuk laptop dalam 10 bulan, Rp300.000 per bulan",
+                  "correct": true,
+                  "why": "Spesifik, terukur, dan punya tenggat."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Hitung: target Rp2.400.000 dalam 8 bulan. Berapa per bulan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rp300.000",
+                  "correct": true,
+                  "why": "2.400.000 ÷ 8 = 300.000."
+                },
+                {
+                  "id": "b",
+                  "text": "Rp240.000",
+                  "correct": false,
+                  "why": "Itu kalau 10 bulan."
+                },
+                {
+                  "id": "c",
+                  "text": "Rp400.000",
+                  "correct": false,
+                  "why": "Itu kalau 6 bulan."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Menyisihkan tabungan di awal bulan lebih efektif daripada menabung sisa di akhir bulan.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. \"Bayar dirimu dulu\" membuat tabungan tidak bergantung pada sisa."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. \"Bayar dirimu dulu\" membuat tabungan tidak bergantung pada sisa."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

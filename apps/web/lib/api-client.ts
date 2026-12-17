@@ -24,6 +24,7 @@ import { WALLET_LEDGER_LIMIT_MAX } from '@strive/contracts';
 // Bentuk antrean + hasil submit review hidup di lib/review-queue (PR-03)
 // — satu definisi untuk method klien dan layar, cermin bentuk server.
 // Antrean mentor (PR-04) sama pola: hidup di lib/mentor-console.
+import type { AdminOverview } from './admin-console';
 import type { AntreanMentorItem, HasilValidasi } from './mentor-console';
 import type { AntreanItem, HasilSubmit } from './review-queue';
 import type {
@@ -545,6 +546,11 @@ export function createApiClient(config: ApiClientConfig) {
      */
     getMentorQueue(opts?: Pick<RequestOptions, 'signal'>) {
       return request<AntreanMentorItem[]>('/mentor/queue', { signal: opts?.signal });
+    },
+
+    /** GET /admin/overview — ringkasan read-only konsol superadmin (superadmin saja). */
+    getAdminOverview(opts?: Pick<RequestOptions, 'signal'>) {
+      return request<AdminOverview>('/admin/overview', { signal: opts?.signal });
     },
 
     /**

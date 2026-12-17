@@ -2,7 +2,11 @@ import { Kysely, sql } from 'kysely';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { createDatabase, type DB } from '../src/infra/kysely';
-import { createAuth } from '../src/modules/auth/auth.config';
+import {
+  DEMO_MIN_PASSWORD_LENGTH,
+  MIN_PASSWORD_LENGTH,
+  createAuth,
+} from '../src/modules/auth/auth.config';
 import type { StriveAuth } from '../src/modules/auth/auth.types';
 
 /**
@@ -103,5 +107,34 @@ describe('autoVerifyEmail (mode demo)', () => {
       demo.api.requestPasswordReset({ body: { email: 'reset@uji.test', redirectTo: '/reset' } }),
     ).rejects.toThrow();
     expect(await hitungToken()).toBe(sebelum);
+  });
+});
+
+describe('minPasswordLength (mode demo, sandi bersama `demo123`)', () => {
+  it('instance demo menerima dan memverifikasi sandi 7 karakter', async () => {
+    if (!reachable) return;
+    const pendek = createAuth({
+      connectionString: url,
+      secret: RAHASIA,
+      autoVerifyEmail: true,
+      minPasswordLength: DEMO_MIN_PASSWORD_LENGTH,
+    });
+    await pendek.api.signUpEmail({
+      body: { email: 'pendek@uji.test', password: 'demo123', name: 'P' },
+    });
+    const r = await pendek.api.signInEmail({
+      body: { email: 'pendek@uji.test', password: 'demo123' },
+    });
+    expect(r.token).toBeTruthy();
+  });
+
+  it('TANPA opsi itu AU-2 tetap: sandi di bawah 10 karakter ditolak', async () => {
+    if (!reachable) return;
+    expect(MIN_PASSWORD_LENGTH).toBe(10);
+    await expect(
+      biasa.api.signUpEmail({
+        body: { email: 'pendek2@uji.test', password: 'demo123', name: 'P' },
+      }),
+    ).rejects.toThrow();
   });
 });

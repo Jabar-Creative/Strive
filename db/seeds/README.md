@@ -174,3 +174,40 @@ track_id = $1` (CASCADE otomatis membawa lessons + lesson_cards ikut
 ±90 kartu konten **bukan pekerjaan developer** dan tidak ada di 72,5 dev-hari.
 Ini penyumbat yang paling sering menjatuhkan rencana seperti ini —
 `docs/DELIVERY-PLAN.md` §6 dan §10.
+
+## Site demo — `pnpm seed:demo` dan `pnpm demo:tur`
+
+Hanya untuk `DEMO_MODE=true` (keduanya menolak berjalan tanpa itu). Urutan:
+
+1. `pnpm db:migrate && pnpm seed` — seperti biasa.
+2. `pnpm seed:demo` — mengimpor `content/contoh-track.json` + `content/demo/*.json`
+   (track yang lesson-nya sudah pernah dikerjakan dilewati; yang belum
+   dikerjakan siapa pun diganti isinya), lalu membangun `apps/api` dan menjalankan
+   `apps/api/src/demo-seed/cli.ts`: 44 akun `@strive.demo` bersandi `demo123`
+   (admin, 2 mentor, akun utama `demo@strive.demo`, 40 student), riwayat 30 hari
+   (attempt, streak, quest), musim berjalan + 4 squad, peer review, notifikasi, dan
+   berkas zip store di bucket aset. `SEED_DEMO_SKIP_ASSETS=true` melewati unggahan.
+3. `pnpm demo:tur <url>` — top-up demo, pembelian store, scan, Prompt Lab, CV, dan
+   Mastery lewat **API sungguhan**, sebagai pengguna demo yang login.
+4. `pnpm demo:hibah <email> <jumlah> [label]` — opsional, koin untuk akun
+   `@strive.demo` sebagai entri `adjust` lewat `CoinLedgerService`. Idempoten per
+   label: hibah kedua untuk akun yang sama butuh label lain.
+
+Menambah track baru ke database yang riwayatnya sudah disemai di hari lain:
+`pnpm seed:demo --hanya-konten` (seeder riwayat tidak dijalankan ulang). Track yang
+lesson-nya sudah dikerjakan tidak diganti, tapi kartu, lesson, atau modul BARU di
+berkasnya ditambahkan lewat `seed:content <file> --tambah-kartu` — mode aditif yang
+mencocokkan modul/lesson per judul dan kartu per prompt, lalu hanya menyisipkan yang
+belum ada. Ia tidak pernah menghapus atau mengubah baris lama, jadi aman untuk lesson
+berriwayat dan aman dijalankan dua kali. Mengubah kartu yang SUDAH ada tetap butuh
+migrasi konten tersendiri (lihat "Batas yang perlu diketahui").
+
+Kenapa riwayatnya ditulis langsung ke database: API selalu memakai "hari ini",
+jadi 30 hari ke belakang mustahil dibuat lewat pintu depan. Koin tetap lewat
+`CoinLedgerService` (aturan keras 1–3), sehingga entri ledger bercap waktu saat
+seeder dijalankan, bukan tanggal attempt-nya. Akun bersandi bersama hanya boleh
+ada di site demo — `minPasswordLength` diturunkan ke 6 HANYA saat `DEMO_MODE=true`.
+
+Idempoten untuk hari yang sama (id deterministik + kunci idempotensi ledger).
+Dijalankan di hari lain, riwayatnya bergeser mengikuti "hari ini" dan menambah
+hari baru — jalankan sekali per database.

@@ -584,11 +584,98 @@ async function insertContent(client, content) {
 }
 
 // ════════════════════════════════════════════════════════════════════════
+//  Mode aditif (`--tambah-kartu`)
+//
+//  Untuk track yang lesson-nya SUDAH dikerjakan orang: hapus-lalu-sisip di
+//  atas ditolak FK lesson_attempts (lihat README "Batas yang perlu
+//  diketahui"). Mode ini tidak pernah menghapus atau mengubah baris lama —
+//  modul dicocokkan per (track, judul), lesson per (modul, judul), kartu per
+//  (lesson, prompt). Yang belum ada disisipkan, yang sudah ada dibiarkan.
+//  Menjalankannya dua kali tidak menggandakan apa pun.
+// ════════════════════════════════════════════════════════════════════════
+
+async function insertContentAditif(client, content) {
+  const { track, modules } = content;
+
+  await client.query('BEGIN');
+  try {
+    const t = await client.query('SELECT id FROM tracks WHERE slug = $1', [track.slug]);
+    if (t.rows.length === 0) {
+      throw new Error(`track "${track.slug}" belum ada — impor biasa dulu, tanpa --tambah-kartu`);
+    }
+    const trackId = t.rows[0].id;
+
+    let moduleCount = 0;
+    let lessonCount = 0;
+    let cardCount = 0;
+
+    for (const mod of modules) {
+      let moduleId = (
+        await client.query('SELECT id FROM modules WHERE track_id = $1 AND title = $2', [
+          trackId,
+          mod.title,
+        ])
+      ).rows[0]?.id;
+      if (!moduleId) {
+        moduleId = (
+          await client.query(
+            `INSERT INTO modules (track_id, title, sort_order) VALUES ($1, $2, $3) RETURNING id`,
+            [trackId, mod.title, mod.sortOrder],
+          )
+        ).rows[0].id;
+        moduleCount += 1;
+      }
+
+      for (const les of mod.lessons) {
+        let lessonId = (
+          await client.query('SELECT id FROM lessons WHERE module_id = $1 AND title = $2', [
+            moduleId,
+            les.title,
+          ])
+        ).rows[0]?.id;
+        if (!lessonId) {
+          lessonId = (
+            await client.query(
+              `INSERT INTO lessons (module_id, title, est_seconds, base_points, base_coins, sort_order)
+               VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+              [moduleId, les.title, les.estSeconds, les.basePoints, les.baseCoins, les.sortOrder],
+            )
+          ).rows[0].id;
+          lessonCount += 1;
+        }
+
+        const ada = new Set(
+          (
+            await client.query('SELECT prompt FROM lesson_cards WHERE lesson_id = $1', [lessonId])
+          ).rows.map((r) => r.prompt),
+        );
+        for (const card of les.cards) {
+          if (ada.has(card.prompt)) continue;
+          await client.query(
+            `INSERT INTO lesson_cards (lesson_id, kind, prompt, content, sort_order)
+             VALUES ($1, $2, $3, $4::jsonb, $5)`,
+            [lessonId, card.kind, card.prompt, JSON.stringify(card.content), card.sortOrder],
+          );
+          cardCount += 1;
+        }
+      }
+    }
+
+    await client.query('COMMIT');
+    return { trackId, trackSlug: track.slug, moduleCount, lessonCount, cardCount };
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════
 //  Entry point
 // ════════════════════════════════════════════════════════════════════════
 
 async function main() {
-  const [, , fileArg] = process.argv;
+  const tambahKartu = process.argv.includes('--tambah-kartu');
+  const [fileArg] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   if (!fileArg) {
     process.stderr.write(
       '[seed:content] penggunaan: pnpm seed:content <file.json|file.csv>\n' +
@@ -635,10 +722,12 @@ async function main() {
   const client = new pg.Client({ connectionString: url });
   try {
     await client.connect();
-    const summary = await insertContent(client, content);
+    const summary = tambahKartu
+      ? await insertContentAditif(client, content)
+      : await insertContent(client, content);
     process.stdout.write(
       `[seed:content] ${sourceLabel} -> track "${summary.trackSlug}" (${summary.trackId})\n` +
-        `               ${summary.moduleCount} modul, ${summary.lessonCount} lesson, ${summary.cardCount} kartu diimpor.\n`,
+        `               ${summary.moduleCount} modul, ${summary.lessonCount} lesson, ${summary.cardCount} kartu ${tambahKartu ? 'baru ditambahkan (aditif)' : 'diimpor'}.\n`,
     );
   } catch (error) {
     process.stderr.write(`[seed:content] gagal impor: ${error.message}\n`);

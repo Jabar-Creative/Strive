@@ -49,6 +49,15 @@ export interface AuthOptions {
    * akun siapa pun, jadi tanpa pengirim email ia tetap `RESET_PASSWORD_DISABLED`.
    */
   autoVerifyEmail?: boolean;
+  /**
+   * Mode demo: panjang minimal kata sandi. Tanpa nilai ini berlaku AU-2 (10).
+   *
+   * Akun demo bersama (`pnpm seed:demo`) memakai sandi pendek yang mudah
+   * diingat penguji, dan sandi itu harus bisa dipakai login serta didaftarkan
+   * ulang lewat form yang sama. Hanya `DEMO_MODE=true` yang mengisinya —
+   * produksi tetap 10.
+   */
+  minPasswordLength?: number;
 }
 
 /** Bentuk minimal pengiriman email yang dibutuhkan auth. */
