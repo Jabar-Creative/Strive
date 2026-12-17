@@ -49,17 +49,29 @@ const berkas = [
 ];
 // `seed:content` mengganti isi track lewat hapus-lalu-sisip, dan itu DITOLAK
 // begitu lesson-nya pernah dikerjakan (db/seeds/README.md, "Batas yang perlu
-// diketahui"). Jadi track yang sudah ada dilewati, bukan diimpor ulang —
-// itulah yang membuat perintah ini aman dijalankan dua kali.
+// diketahui"). Jadi track yang lesson-nya SUDAH dikerjakan dilewati, bukan
+// diimpor ulang — itulah yang membuat perintah ini aman dijalankan dua kali.
+// Track yang ada tapi belum pernah dikerjakan siapa pun boleh diganti isinya:
+// hapus-lalu-sisip tidak menabrak FK apa pun, dan konten yang diperkaya di
+// repo (mis. track ke-4) memang perlu sampai ke database demo.
 const klien = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await klien.connect();
-const ada = new Set((await klien.query('SELECT slug FROM tracks')).rows.map((r) => r.slug));
+const ada = new Set(
+  (
+    await klien.query(
+      `SELECT DISTINCT t.slug FROM tracks t
+         JOIN modules m ON m.track_id = t.id
+         JOIN lessons l ON l.module_id = m.id
+        WHERE EXISTS (SELECT 1 FROM lesson_attempts a WHERE a.lesson_id = l.id)`,
+    )
+  ).rows.map((r) => r.slug),
+);
 await klien.end();
 
 for (const f of berkas) {
   const slug = JSON.parse(readFileSync(f, 'utf8')).track?.slug;
   if (ada.has(slug)) {
-    console.log(`[seed:demo] konten ${slug} sudah ada, dilewati`);
+    console.log(`[seed:demo] konten ${slug} sudah dikerjakan pengguna, dilewati`);
     continue;
   }
   jalankan(`konten ${path.relative(root, f)}`, [

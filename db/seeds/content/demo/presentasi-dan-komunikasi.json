@@ -1,0 +1,780 @@
+{
+  "track": {
+    "slug": "presentasi-dan-komunikasi",
+    "title": "Presentasi & Komunikasi",
+    "description": "Presentasi yang jelas, slide yang terbaca, email ke dosen yang dibalas, dan cara memberi masukan tanpa drama.",
+    "category": "Soft skill",
+    "isPublished": true,
+    "sortOrder": 7
+  },
+  "modules": [
+    {
+      "title": "Presentasi yang Jelas",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "title": "Struktur presentasi",
+          "estSeconds": 180,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Pembuka presentasi yang paling menarik perhatian?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Membacakan daftar isi",
+                  "correct": false,
+                  "why": "Kurang menarik untuk pembuka."
+                },
+                {
+                  "id": "b",
+                  "text": "Pertanyaan, data mengejutkan, atau cerita singkat yang terkait topik",
+                  "correct": true,
+                  "why": "Hook membuat audiens ingin mendengar lanjutannya."
+                },
+                {
+                  "id": "c",
+                  "text": "\"Assalamualaikum, perkenalkan nama saya...\" selama dua menit",
+                  "correct": false,
+                  "why": "Perkenalan panjang membuang momen awal."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Struktur sederhana untuk presentasi 5 menit?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Semua data dulu, kesimpulan tidak perlu",
+                  "correct": false,
+                  "why": "Audiens butuh kesimpulan yang jelas."
+                },
+                {
+                  "id": "b",
+                  "text": "Ucapan terima kasih di awal dan akhir saja",
+                  "correct": false,
+                  "why": "Itu bukan struktur isi."
+                },
+                {
+                  "id": "c",
+                  "text": "Masalah → solusi/temuan → bukti → ajakan atau kesimpulan",
+                  "correct": true,
+                  "why": "Alur ini mudah diikuti dalam waktu singkat."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Presentasi yang baik menyebut pesan utamanya di awal dan mengulangnya di akhir.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Pengulangan membantu audiens mengingat satu hal terpenting."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Pengulangan membantu audiens mengingat satu hal terpenting."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Hitung: presentasi 10 menit dengan 1 slide per menit. Untuk 15 slide, kira-kira berapa detik per slide?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "40 detik",
+                  "correct": true,
+                  "why": "600 detik ÷ 15 slide = 40 detik."
+                },
+                {
+                  "id": "b",
+                  "text": "60 detik",
+                  "correct": false,
+                  "why": "Itu untuk 10 slide."
+                },
+                {
+                  "id": "c",
+                  "text": "90 detik",
+                  "correct": false,
+                  "why": "Terlalu lama dan melewati batas waktu."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Slide yang terbaca",
+          "estSeconds": 180,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Slide mana yang paling efektif?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Lima grafik kecil sekaligus",
+                  "correct": false,
+                  "why": "Terlalu padat untuk dicerna."
+                },
+                {
+                  "id": "b",
+                  "text": "Satu pesan per slide dengan visual pendukung",
+                  "correct": true,
+                  "why": "Audiens bisa mendengar kamu sambil memahami slide."
+                },
+                {
+                  "id": "c",
+                  "text": "Paragraf penuh yang kamu bacakan",
+                  "correct": false,
+                  "why": "Audiens membaca lebih cepat daripada kamu bicara, lalu berhenti mendengar."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Makin banyak animasi transisi, makin profesional presentasinya.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Animasi berlebihan mengalihkan perhatian dari isi."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Animasi berlebihan mengalihkan perhatian dari isi."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Ukuran huruf minimum yang aman untuk isi slide di ruang kelas?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "10 pt",
+                  "correct": false,
+                  "why": "Terlalu kecil di proyektor."
+                },
+                {
+                  "id": "b",
+                  "text": "Tidak penting",
+                  "correct": false,
+                  "why": "Teks yang tidak terbaca sama dengan tidak ada."
+                },
+                {
+                  "id": "c",
+                  "text": "Sekitar 24 pt atau lebih",
+                  "correct": true,
+                  "why": "Masih terbaca dari barisan belakang."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Judul slide sebaiknya berupa kesimpulan, misalnya \"Penjualan naik 30% setelah promo\", bukan sekadar \"Data Penjualan\".",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Judul berbentuk kesimpulan langsung memberi tahu apa artinya."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Judul berbentuk kesimpulan langsung memberi tahu apa artinya."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Mengatasi gugup",
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Cara paling efektif mengurangi gugup sebelum presentasi?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Latihan dengan suara keras beberapa kali, idealnya di depan teman",
+                  "correct": true,
+                  "why": "Latihan nyata mengurangi ketidakpastian, sumber utama rasa gugup."
+                },
+                {
+                  "id": "b",
+                  "text": "Menghafal naskah kata per kata",
+                  "correct": false,
+                  "why": "Satu kata terlupa bisa membuat seluruh alur macet."
+                },
+                {
+                  "id": "c",
+                  "text": "Tidak latihan supaya terdengar natural",
+                  "correct": false,
+                  "why": "Biasanya malah membuat tersendat."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Menarik napas perlahan dan panjang bisa membantu menenangkan tubuh sebelum tampil.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Napas yang lambat membantu menurunkan respons stres."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Napas yang lambat membantu menurunkan respons stres."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: di tengah presentasi kamu lupa poin berikutnya. Langkah terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Lompat ke kesimpulan",
+                  "correct": false,
+                  "why": "Audiens kehilangan isi utamanya."
+                },
+                {
+                  "id": "b",
+                  "text": "Jeda sebentar, lihat slide atau catatan, lalu lanjutkan",
+                  "correct": true,
+                  "why": "Jeda singkat terasa jauh lebih lama bagimu daripada bagi audiens."
+                },
+                {
+                  "id": "c",
+                  "text": "Minta maaf berkali-kali",
+                  "correct": false,
+                  "why": "Menarik perhatian ke kesalahan."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Audiens selalu menyadari kalau kamu gugup.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Ini disebut illusion of transparency: rasa gugup jauh lebih terlihat bagimu daripada bagi orang lain."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Ini disebut illusion of transparency: rasa gugup jauh lebih terlihat bagimu daripada bagi orang lain."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Sesi tanya jawab",
+          "estSeconds": 165,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 4,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: kamu tidak tahu jawaban sebuah pertanyaan dosen penguji. Respons terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mengarang jawaban dengan percaya diri",
+                  "correct": false,
+                  "why": "Penguji biasanya tahu, dan kredibilitasmu turun."
+                },
+                {
+                  "id": "b",
+                  "text": "Diam saja",
+                  "correct": false,
+                  "why": "Lebih baik menunjukkan cara berpikirmu."
+                },
+                {
+                  "id": "c",
+                  "text": "Akui dengan jujur, sampaikan yang kamu tahu, dan tawarkan untuk mencari tahu",
+                  "correct": true,
+                  "why": "Jujur dan bertanggung jawab lebih dihargai daripada menebak."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kebiasaan yang membantu sebelum menjawab pertanyaan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mengulang atau merangkum pertanyaannya",
+                  "correct": true,
+                  "why": "Memastikan kamu paham dan memberi waktu berpikir."
+                },
+                {
+                  "id": "b",
+                  "text": "Langsung memotong saat penanya belum selesai",
+                  "correct": false,
+                  "why": "Berisiko menjawab pertanyaan yang salah."
+                },
+                {
+                  "id": "c",
+                  "text": "Menjawab sepanjang mungkin",
+                  "correct": false,
+                  "why": "Jawaban ringkas lebih kuat."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Menyiapkan daftar kemungkinan pertanyaan sebelum sidang adalah persiapan yang berguna.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Kamu bisa berlatih menjawab pertanyaan yang paling mungkin keluar."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Kamu bisa berlatih menjawab pertanyaan yang paling mungkin keluar."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Komunikasi Kerja & Kampus",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "title": "Email ke dosen",
+          "estSeconds": 180,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Subjek email mana yang paling baik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "(tanpa subjek)",
+                  "correct": false,
+                  "why": "Mudah terlewat atau masuk spam."
+                },
+                {
+                  "id": "b",
+                  "text": "Permohonan Bimbingan Bab 3 – Nadia Putri – 2101234",
+                  "correct": true,
+                  "why": "Jelas maksudnya, nama, dan NIM, sehingga mudah dicari."
+                },
+                {
+                  "id": "c",
+                  "text": "Halo Pak",
+                  "correct": false,
+                  "why": "Tidak menjelaskan apa pun."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Urutan isi email ke dosen yang tepat?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Langsung lampiran tanpa teks",
+                  "correct": false,
+                  "why": "Dosen tidak tahu apa yang diminta."
+                },
+                {
+                  "id": "b",
+                  "text": "Cerita panjang tentang kesibukanmu",
+                  "correct": false,
+                  "why": "Bertele-tele."
+                },
+                {
+                  "id": "c",
+                  "text": "Salam, perkenalan singkat, maksud, permintaan jelas, penutup dan terima kasih",
+                  "correct": true,
+                  "why": "Lengkap tapi tetap ringkas."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Mengirim email ke dosen pukul 2 pagi lalu menagih balasan pukul 7 pagi itu wajar.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Beri waktu wajar, misalnya 2–3 hari kerja, sebelum mengirim pengingat sopan."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Beri waktu wajar, misalnya 2–3 hari kerja, sebelum mengirim pengingat sopan."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: email bimbinganmu belum dibalas setelah 4 hari kerja. Langkah terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Kirim pengingat singkat yang sopan di utas yang sama",
+                  "correct": true,
+                  "why": "Membalas di utas yang sama menjaga konteks."
+                },
+                {
+                  "id": "b",
+                  "text": "Kirim email baru tiap jam",
+                  "correct": false,
+                  "why": "Mengganggu dan kontraproduktif."
+                },
+                {
+                  "id": "c",
+                  "text": "Menyerah",
+                  "correct": false,
+                  "why": "Satu pengingat sopan itu wajar."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Chat profesional",
+          "estSeconds": 165,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Pesan WhatsApp pertama ke dosen sebaiknya?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Voice note 3 menit",
+                  "correct": false,
+                  "why": "Merepotkan untuk didengar."
+                },
+                {
+                  "id": "b",
+                  "text": "Salam, perkenalan (nama, NIM, kelas), lalu maksud dalam satu pesan utuh",
+                  "correct": true,
+                  "why": "Satu pesan yang lengkap lebih sopan daripada banyak pesan pendek."
+                },
+                {
+                  "id": "c",
+                  "text": "\"P\"",
+                  "correct": false,
+                  "why": "Tidak sopan dan tidak jelas."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Mengirim pesan di grup kelas dengan huruf kapital semua terkesan berteriak.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Huruf kapital semua lazim dibaca sebagai nada marah atau berteriak."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Huruf kapital semua lazim dibaca sebagai nada marah atau berteriak."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: kamu perlu konfirmasi jadwal dari ketua panitia yang sibuk. Pesan terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "\"Kak, kapan bisa?\"",
+                  "correct": false,
+                  "why": "Terlalu terbuka dan sering dibalas lama."
+                },
+                {
+                  "id": "b",
+                  "text": "Menelepon berkali-kali",
+                  "correct": false,
+                  "why": "Mengganggu untuk urusan yang bisa lewat pesan."
+                },
+                {
+                  "id": "c",
+                  "text": "Pertanyaan tertutup dengan pilihan: \"Rapat Kamis 16.00 atau Jumat 10.00, Kak?\"",
+                  "correct": true,
+                  "why": "Pilihan konkret mempercepat jawaban."
+                }
+              ],
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "title": "Memberi & menerima feedback",
+          "estSeconds": 180,
+          "basePoints": 20,
+          "baseCoins": 30,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Format feedback yang paling mudah diterima?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Situasi, perilaku spesifik, dampaknya, lalu saran",
+                  "correct": true,
+                  "why": "Fokus pada perilaku yang bisa diubah, bukan pada pribadi."
+                },
+                {
+                  "id": "b",
+                  "text": "\"Kamu memang selalu telat\"",
+                  "correct": false,
+                  "why": "Menyerang pribadi dan menggeneralisasi."
+                },
+                {
+                  "id": "c",
+                  "text": "Menyindir di grup",
+                  "correct": false,
+                  "why": "Mempermalukan dan merusak kepercayaan."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Metode \"sandwich\" (pujian–kritik–pujian) selalu cara terbaik memberi kritik.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Pujian yang dipaksakan bisa membuat kritiknya tenggelam. Kejelasan dan niat baik lebih penting daripada formula."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Pujian yang dipaksakan bisa membuat kritiknya tenggelam. Kejelasan dan niat baik lebih penting daripada formula."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: dosen mencoret banyak bagian bab 2-mu. Respons pertama yang paling sehat?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mengabaikan dan mengirim versi yang sama",
+                  "correct": false,
+                  "why": "Revisi akan terus berulang."
+                },
+                {
+                  "id": "b",
+                  "text": "Ucapkan terima kasih, tanyakan bagian yang belum jelas, lalu buat daftar revisi",
+                  "correct": true,
+                  "why": "Fokus pada perbaikan, bukan pembelaan diri."
+                },
+                {
+                  "id": "c",
+                  "text": "Membantah semua coretan",
+                  "correct": false,
+                  "why": "Defensif dan membuang kesempatan belajar."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Feedback paling berguna kalau disampaikan sedekat mungkin dengan kejadiannya.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Detailnya masih segar bagi kedua pihak."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Detailnya masih segar bagi kedua pihak."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Rapat organisasi yang efektif",
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 4,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Hal yang wajib ada sebelum rapat dimulai?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Snack",
+                  "correct": false,
+                  "why": "Menyenangkan, tapi bukan inti."
+                },
+                {
+                  "id": "b",
+                  "text": "Daftar hadir saja",
+                  "correct": false,
+                  "why": "Tidak cukup untuk rapat yang efektif."
+                },
+                {
+                  "id": "c",
+                  "text": "Agenda dan tujuan rapat yang dikirim sebelumnya",
+                  "correct": true,
+                  "why": "Peserta datang siap, dan rapat tidak melebar."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: rapat selesai tapi tidak jelas siapa mengerjakan apa. Yang kurang?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Notulen dengan tindak lanjut, penanggung jawab, dan tenggat",
+                  "correct": true,
+                  "why": "Tanpa itu, keputusan menguap setelah rapat."
+                },
+                {
+                  "id": "b",
+                  "text": "Rapat yang lebih lama",
+                  "correct": false,
+                  "why": "Lebih lama tidak membuat lebih jelas."
+                },
+                {
+                  "id": "c",
+                  "text": "Lebih banyak peserta",
+                  "correct": false,
+                  "why": "Justru membuat lebih sulit."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Kalau sebuah urusan bisa selesai lewat satu pesan, rapat tidak diperlukan.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Hargai waktu anggota; rapat untuk diskusi dan keputusan, bukan pengumuman."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Hargai waktu anggota; rapat untuk diskusi dan keputusan, bukan pengumuman."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Hitung: rapat 2 jam dihadiri 12 orang. Berapa total jam-orang yang terpakai?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "2 jam-orang",
+                  "correct": false,
+                  "why": "Waktu tiap peserta ikut terhitung."
+                },
+                {
+                  "id": "b",
+                  "text": "24 jam-orang",
+                  "correct": true,
+                  "why": "2 jam × 12 orang = 24 jam-orang, setara tiga hari kerja satu orang."
+                },
+                {
+                  "id": "c",
+                  "text": "14 jam-orang",
+                  "correct": false,
+                  "why": "Itu 2 + 12, bukan perkalian."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

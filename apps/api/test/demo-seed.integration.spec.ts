@@ -3,8 +3,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { uuidDari } from '../src/demo-seed/acak';
 import { buatZip } from '../src/demo-seed/aset-store';
+import { hibahKoin } from '../src/demo-seed/hibah';
 import { DemoSeeder, type HasilSeedDemo } from '../src/demo-seed/demo-seeder';
 import {
+  AKUN_UTAMA,
   PERSONA,
   SANDI_DEMO,
   SQUAD_DEMO,
@@ -204,6 +206,26 @@ describe('seed:demo', () => {
     expect(kedua.review).toBe(0);
     expect(await jumlahLedger()).toBe(sebelum);
   }, 180_000);
+
+  it('hibah koin lewat ledger, idempoten per label, dan menolak akun non-demo', async () => {
+    if (!reachable) return;
+    const coins = new CoinLedgerService();
+    const email = emailDari(AKUN_UTAMA);
+    const a = await hibahKoin(db, coins, email, 100_000, 'uji');
+    expect(a.sesudah - a.sebelum).toBe(100_000);
+    const b = await hibahKoin(db, coins, email, 100_000, 'uji');
+    expect(b.sesudah).toBe(a.sesudah);
+    const r = await db
+      .selectFrom('users as u')
+      .select([
+        'u.coin_balance',
+        sql<string>`(SELECT sum(amount) FROM coin_ledger WHERE user_id = u.id)`.as('total'),
+      ])
+      .where('u.email', '=', email)
+      .executeTakeFirstOrThrow();
+    expect(Number(r.coin_balance)).toBe(Number(r.total));
+    await expect(hibahKoin(db, coins, 'orang@contoh.com', 10, 'uji')).rejects.toThrow();
+  });
 });
 
 describe('buatZip', () => {

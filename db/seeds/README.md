@@ -181,13 +181,20 @@ Hanya untuk `DEMO_MODE=true` (keduanya menolak berjalan tanpa itu). Urutan:
 
 1. `pnpm db:migrate && pnpm seed` — seperti biasa.
 2. `pnpm seed:demo` — mengimpor `content/contoh-track.json` + `content/demo/*.json`
-   (track yang sudah ada dilewati), lalu membangun `apps/api` dan menjalankan
+   (track yang lesson-nya sudah pernah dikerjakan dilewati; yang belum
+   dikerjakan siapa pun diganti isinya), lalu membangun `apps/api` dan menjalankan
    `apps/api/src/demo-seed/cli.ts`: 44 akun `@strive.demo` bersandi `demo123`
    (admin, 2 mentor, akun utama `demo@strive.demo`, 40 student), riwayat 30 hari
    (attempt, streak, quest), musim berjalan + 4 squad, peer review, notifikasi, dan
    berkas zip store di bucket aset. `SEED_DEMO_SKIP_ASSETS=true` melewati unggahan.
 3. `pnpm demo:tur <url>` — top-up demo, pembelian store, scan, Prompt Lab, CV, dan
    Mastery lewat **API sungguhan**, sebagai pengguna demo yang login.
+4. `pnpm demo:hibah <email> <jumlah> [label]` — opsional, koin untuk akun
+   `@strive.demo` sebagai entri `adjust` lewat `CoinLedgerService`. Idempoten per
+   label: hibah kedua untuk akun yang sama butuh label lain.
+
+Menambah track baru ke database yang riwayatnya sudah disemai di hari lain:
+`pnpm seed:demo --hanya-konten` (seeder riwayat tidak dijalankan ulang).
 
 Kenapa riwayatnya ditulis langsung ke database: API selalu memakai "hari ini",
 jadi 30 hari ke belakang mustahil dibuat lewat pintu depan. Koin tetap lewat

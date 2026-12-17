@@ -2,19 +2,19 @@
   "track": {
     "slug": "belajar-efektif",
     "title": "Belajar Efektif & Manajemen Waktu",
-    "description": "Teknik belajar berbasis riset dan cara mengatur waktu kuliah, organisasi, dan skripsi tanpa begadang.",
+    "description": "Teknik belajar berbasis riset, cara mengatur waktu kuliah, organisasi, dan skripsi, plus strategi menghadapi ujian tanpa begadang.",
     "category": "Produktivitas",
     "isPublished": true,
     "sortOrder": 5
   },
   "modules": [
     {
-      "title": "Teknik Belajar",
+      "title": "Teknik Belajar Berbasis Riset",
       "sortOrder": 1,
       "lessons": [
         {
           "title": "Active recall",
-          "estSeconds": 150,
+          "estSeconds": 180,
           "basePoints": 10,
           "baseCoins": 20,
           "sortOrder": 1,
@@ -27,459 +27,1227 @@
                   "id": "a",
                   "text": "Menutup buku lalu menuliskan poin yang diingat",
                   "correct": true,
-                  "why": "Mengambil informasi dari ingatan memperkuat memori."
+                  "why": "Mengambil informasi dari ingatan memperkuat jejak memori."
                 },
                 {
                   "id": "b",
                   "text": "Membaca ulang catatan tiga kali",
                   "correct": false,
-                  "why": "Membaca ulang terasa produktif tapi lemah untuk mengingat."
+                  "why": "Membaca ulang terasa lancar, tapi itu pengenalan, bukan mengingat."
                 },
                 {
                   "id": "c",
                   "text": "Menandai teks dengan stabilo",
                   "correct": false,
-                  "why": "Menandai tidak memaksa otak mengingat."
+                  "why": "Menandai tidak memaksa otak mengambil informasi."
+                },
+                {
+                  "id": "d",
+                  "text": "Menyalin slide dosen kata per kata",
+                  "correct": false,
+                  "why": "Menyalin melatih tangan, bukan ingatan."
                 }
               ],
               "sortOrder": 1
             },
             {
               "kind": "swipe_binary",
-              "prompt": "Pernyataan: Merasa lancar saat membaca ulang berarti materinya sudah dikuasai.",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Merasa lancar saat membaca ulang berarti materinya sudah dikuasai.",
               "options": [
                 {
                   "id": "true",
                   "text": "Benar",
                   "correct": false,
-                  "why": "Kelancaran membaca sering menipu; itu pengenalan, bukan ingatan."
+                  "why": "Kurang tepat. Rasa lancar sering menipu. Uji dirimu tanpa melihat catatan untuk tahu yang sebenarnya."
                 },
                 {
                   "id": "false",
                   "text": "Salah",
                   "correct": true,
-                  "why": "Uji dirimu tanpa melihat catatan untuk tahu yang sebenarnya."
+                  "why": "Tepat. Rasa lancar sering menipu. Uji dirimu tanpa melihat catatan untuk tahu yang sebenarnya."
                 }
               ],
               "sortOrder": 2
             },
             {
               "kind": "multiple_choice",
-              "prompt": "Cara paling sederhana memulai active recall?",
+              "prompt": "Situasi: besok kuis Statistika dan kamu punya 30 menit. Mana yang paling efektif?",
               "options": [
                 {
                   "id": "a",
-                  "text": "Buat 5 pertanyaan dari materi lalu jawab tanpa catatan",
-                  "correct": true,
-                  "why": "Murah, cepat, dan langsung menunjukkan celah."
+                  "text": "Tonton ulang rekaman kuliah di kecepatan 2x",
+                  "correct": false,
+                  "why": "Menonton tetap pasif, apalagi dipercepat."
                 },
                 {
                   "id": "b",
-                  "text": "Rangkum ulang seluruh bab",
-                  "correct": false,
-                  "why": "Merangkum sambil melihat buku bukan recall."
+                  "text": "Kerjakan 5 soal latihan tanpa melihat rumus, lalu cek jawabannya",
+                  "correct": true,
+                  "why": "Latihan mengingat plus umpan balik adalah kombinasi paling kuat."
                 },
                 {
                   "id": "c",
-                  "text": "Menonton video yang sama lagi",
+                  "text": "Baca rangkuman bab dari awal sampai akhir",
                   "correct": false,
-                  "why": "Pasif, bukan mengingat."
+                  "why": "Membaca pasif kurang efektif dibanding menguji diri."
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Salah menjawab saat latihan mengingat justru bisa membantu belajar, asalkan kamu melihat jawaban benarnya setelah itu.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Kesalahan yang segera dikoreksi membuat jawaban benar lebih melekat."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Kesalahan yang segera dikoreksi membuat jawaban benar lebih melekat."
+                }
+              ],
+              "sortOrder": 4
             }
           ]
         },
         {
           "title": "Spaced repetition",
-          "estSeconds": 160,
-          "basePoints": 10,
-          "baseCoins": 20,
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
           "sortOrder": 2,
           "cards": [
             {
               "kind": "multiple_choice",
-              "prompt": "Jadwal mengulang yang paling efektif?",
+              "prompt": "Jadwal mengulang mana yang paling sesuai prinsip spaced repetition?",
               "options": [
                 {
                   "id": "a",
-                  "text": "Jarak makin lebar: 1 hari, 3 hari, 1 minggu",
-                  "correct": true,
-                  "why": "Mengulang tepat sebelum lupa memperkuat ingatan jangka panjang."
+                  "text": "Lima kali berturut-turut di malam yang sama",
+                  "correct": false,
+                  "why": "Itu cramming: cepat masuk, cepat hilang."
                 },
                 {
                   "id": "b",
-                  "text": "Semua di malam sebelum ujian",
+                  "text": "Sekali saja, tapi sangat lama",
                   "correct": false,
-                  "why": "Sistem kebut semalam cepat hilang."
+                  "why": "Satu sesi panjang kalah dari beberapa sesi berjarak."
                 },
                 {
                   "id": "c",
-                  "text": "Setiap jam di hari yang sama",
-                  "correct": false,
-                  "why": "Jaraknya terlalu rapat."
+                  "text": "Hari ke-1, ke-3, ke-7, lalu ke-14",
+                  "correct": true,
+                  "why": "Jarak yang makin panjang memaksa otak mengingat tepat sebelum lupa."
                 }
               ],
               "sortOrder": 1
             },
             {
               "kind": "swipe_binary",
-              "prompt": "Pernyataan: Aplikasi kartu seperti Anki memakai prinsip spaced repetition.",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Belajar semalam suntuk sebelum ujian (SKS) sama efektifnya dengan belajar dicicil, asal total jamnya sama.",
               "options": [
                 {
                   "id": "true",
                   "text": "Benar",
-                  "correct": true,
-                  "why": "Anki menjadwalkan kartu berdasarkan seberapa mudah kamu mengingatnya."
+                  "correct": false,
+                  "why": "Kurang tepat. Dengan jam yang sama, belajar berjarak menghasilkan ingatan yang jauh lebih awet."
                 },
                 {
                   "id": "false",
                   "text": "Salah",
-                  "correct": false,
-                  "why": "Itu memang prinsip utamanya."
+                  "correct": true,
+                  "why": "Tepat. Dengan jam yang sama, belajar berjarak menghasilkan ingatan yang jauh lebih awet."
                 }
               ],
               "sortOrder": 2
             },
             {
               "kind": "multiple_choice",
-              "prompt": "Kenapa streak harian membantu belajar?",
+              "prompt": "Lengkapi: kurva lupa (forgetting curve) menunjukkan bahwa tanpa pengulangan, kita kehilangan sebagian besar informasi baru dalam ____.",
               "options": [
                 {
                   "id": "a",
-                  "text": "Membuat pengulangan terjadi sedikit demi sedikit setiap hari",
+                  "text": "beberapa hari pertama",
                   "correct": true,
-                  "why": "Kebiasaan kecil yang konsisten mengalahkan sesi panjang sesekali."
+                  "why": "Penurunan paling tajam terjadi di awal, karena itu pengulangan pertama sebaiknya cepat."
                 },
                 {
                   "id": "b",
-                  "text": "Karena koinnya banyak",
+                  "text": "beberapa tahun",
                   "correct": false,
-                  "why": "Koin hanya pemicu, bukan alasan belajar efektif."
+                  "why": "Penurunannya jauh lebih cepat dari itu."
                 },
                 {
                   "id": "c",
-                  "text": "Karena belajar lama sekaligus selalu buruk",
+                  "text": "beberapa detik",
                   "correct": false,
-                  "why": "Masalahnya bukan lama, tapi tanpa jeda dan pengulangan."
+                  "why": "Ingatan jangka pendek memang singkat, tapi kurva lupa bicara soal hari."
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Alat paling praktis untuk menjalankan spaced repetition secara otomatis?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Grup chat kelas",
+                  "correct": false,
+                  "why": "Bukan alat pengulangan."
+                },
+                {
+                  "id": "b",
+                  "text": "Aplikasi flashcard seperti Anki yang menjadwalkan ulang kartu",
+                  "correct": true,
+                  "why": "Algoritmanya menghitung kapan tiap kartu perlu diulang."
+                },
+                {
+                  "id": "c",
+                  "text": "Kalender dinding",
+                  "correct": false,
+                  "why": "Bisa, tapi kamu harus menghitung semua jadwal sendiri."
+                }
+              ],
+              "sortOrder": 4
             }
           ]
         },
         {
           "title": "Teknik Feynman",
-          "estSeconds": 170,
-          "basePoints": 10,
-          "baseCoins": 20,
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
           "sortOrder": 3,
           "cards": [
             {
               "kind": "multiple_choice",
-              "prompt": "Inti teknik Feynman?",
+              "prompt": "Urutan teknik Feynman yang benar?",
               "options": [
                 {
                   "id": "a",
-                  "text": "Jelaskan konsep dengan bahasa sederhana seolah ke anak SMP",
-                  "correct": true,
-                  "why": "Bagian yang sulit dijelaskan menunjukkan yang belum dipahami."
+                  "text": "Hafalkan definisi → tulis ulang → ujian",
+                  "correct": false,
+                  "why": "Itu menghafal, bukan memahami."
                 },
                 {
                   "id": "b",
-                  "text": "Hafalkan definisi kata per kata",
+                  "text": "Baca tiga buku → buat mind map → presentasi",
                   "correct": false,
-                  "why": "Hafalan tidak menguji pemahaman."
+                  "why": "Terlalu banyak input tanpa menguji pemahaman."
                 },
                 {
                   "id": "c",
-                  "text": "Baca dari banyak buku",
-                  "correct": false,
-                  "why": "Membantu, tapi bukan inti tekniknya."
+                  "text": "Pilih konsep → jelaskan dengan bahasa sederhana → temukan bagian yang macet → sederhanakan lagi",
+                  "correct": true,
+                  "why": "Bagian yang macet menunjukkan apa yang belum kamu pahami."
                 }
               ],
               "sortOrder": 1
             },
             {
               "kind": "swipe_binary",
-              "prompt": "Pernyataan: Memakai istilah teknis yang rumit menandakan pemahaman yang dalam.",
+              "prompt": "Pernyataan: Kalau kamu bisa menjelaskan sebuah konsep ke adik SMP tanpa istilah teknis, kemungkinan besar kamu sudah memahaminya.",
               "options": [
                 {
                   "id": "true",
                   "text": "Benar",
-                  "correct": false,
-                  "why": "Istilah rumit sering menutupi pemahaman yang dangkal."
+                  "correct": true,
+                  "why": "Tepat. Menyederhanakan tanpa jargon memaksa kamu memahami inti konsepnya."
                 },
                 {
                   "id": "false",
                   "text": "Salah",
-                  "correct": true,
-                  "why": "Pemahaman terlihat dari kemampuan menyederhanakan."
+                  "correct": false,
+                  "why": "Kurang tepat. Menyederhanakan tanpa jargon memaksa kamu memahami inti konsepnya."
                 }
               ],
               "sortOrder": 2
             },
             {
               "kind": "multiple_choice",
-              "prompt": "Setelah menemukan bagian yang sulit dijelaskan, langkah berikutnya?",
+              "prompt": "Situasi: saat menjelaskan \"regresi linear\", kamu terus memakai kata \"pokoknya\". Artinya?",
               "options": [
                 {
                   "id": "a",
-                  "text": "Kembali ke sumber, pelajari bagian itu, lalu jelaskan ulang",
+                  "text": "Ada celah pemahaman di bagian itu, kembali ke sumber",
                   "correct": true,
-                  "why": "Siklus ini yang menutup celah pemahaman."
+                  "why": "Kata pengisi sering menandai bagian yang belum benar-benar dipahami."
                 },
                 {
                   "id": "b",
-                  "text": "Lewati saja",
+                  "text": "Kamu sudah paham, hanya kurang percaya diri",
                   "correct": false,
-                  "why": "Celahnya tetap ada saat ujian."
+                  "why": "Rasa yakin tidak sama dengan paham."
                 },
                 {
                   "id": "c",
-                  "text": "Hafalkan kalimat dari buku",
+                  "text": "Konsepnya memang tidak bisa dijelaskan",
                   "correct": false,
-                  "why": "Itu kembali ke hafalan."
+                  "why": "Hampir semua konsep bisa disederhanakan."
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kapan teknik Feynman paling berguna?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Untuk mengetik lebih cepat",
+                  "correct": false,
+                  "why": "Tidak berhubungan."
+                },
+                {
+                  "id": "b",
+                  "text": "Untuk konsep yang perlu dipahami, misalnya teori atau rumus",
+                  "correct": true,
+                  "why": "Teknik ini menguji pemahaman, bukan hafalan."
+                },
+                {
+                  "id": "c",
+                  "text": "Untuk menghafal nomor pasal",
+                  "correct": false,
+                  "why": "Untuk hafalan murni, flashcard lebih cocok."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Interleaving: mencampur latihan",
+          "estSeconds": 180,
+          "basePoints": 20,
+          "baseCoins": 30,
+          "sortOrder": 4,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Mana contoh interleaving?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "20 soal turunan, lalu 20 soal integral",
+                  "correct": false,
+                  "why": "Itu blocking: terasa lancar tapi kurang melatih pemilihan strategi."
+                },
+                {
+                  "id": "b",
+                  "text": "Membaca bab turunan tiga kali",
+                  "correct": false,
+                  "why": "Itu membaca ulang, bukan latihan."
+                },
+                {
+                  "id": "c",
+                  "text": "Mengerjakan soal turunan, integral, dan limit secara acak dalam satu sesi",
+                  "correct": true,
+                  "why": "Mencampur jenis soal melatih otak memilih strategi yang tepat."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Latihan yang terasa lebih sulit selalu berarti cara belajarnya salah.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Kesulitan yang diinginkan (desirable difficulty) seperti interleaving justru meningkatkan hasil jangka panjang."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Kesulitan yang diinginkan (desirable difficulty) seperti interleaving justru meningkatkan hasil jangka panjang."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Interleaving paling cocok setelah kamu cukup mengenal tiap jenis soal secara terpisah.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Kenali dulu dasarnya, lalu campur supaya kamu terlatih membedakan."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Kenali dulu dasarnya, lalu campur supaya kamu terlatih membedakan."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: ujian Akuntansi akan mencampur soal jurnal, penyesuaian, dan laporan arus kas. Latihan terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Set soal campuran yang meniru ujian",
+                  "correct": true,
+                  "why": "Format latihan yang mirip ujian melatih pemilihan strategi."
+                },
+                {
+                  "id": "b",
+                  "text": "Hanya soal jurnal karena paling sering keluar",
+                  "correct": false,
+                  "why": "Ujiannya campuran, jadi latihannya juga perlu campuran."
+                },
+                {
+                  "id": "c",
+                  "text": "Membaca ulang modul dari awal",
+                  "correct": false,
+                  "why": "Pasif dan tidak meniru kondisi ujian."
+                }
+              ],
+              "sortOrder": 4
             }
           ]
         }
       ]
     },
     {
-      "title": "Manajemen Waktu",
+      "title": "Fokus & Manajemen Waktu",
       "sortOrder": 2,
       "lessons": [
         {
           "title": "Teknik Pomodoro",
-          "estSeconds": 150,
+          "estSeconds": 180,
           "basePoints": 10,
           "baseCoins": 20,
           "sortOrder": 1,
           "cards": [
             {
               "kind": "multiple_choice",
-              "prompt": "Pola Pomodoro klasik?",
+              "prompt": "Format Pomodoro klasik?",
               "options": [
                 {
                   "id": "a",
-                  "text": "25 menit fokus, 5 menit istirahat",
-                  "correct": true,
-                  "why": "Interval pendek menjaga fokus dan mencegah lelah."
+                  "text": "10 menit fokus, 30 menit istirahat",
+                  "correct": false,
+                  "why": "Rasio istirahatnya terlalu besar."
                 },
                 {
                   "id": "b",
-                  "text": "2 jam fokus tanpa jeda",
-                  "correct": false,
-                  "why": "Fokus menurun jauh sebelum dua jam."
+                  "text": "25 menit fokus, 5 menit istirahat, istirahat panjang setelah 4 putaran",
+                  "correct": true,
+                  "why": "Itu format yang dipopulerkan Francesco Cirillo."
                 },
                 {
                   "id": "c",
-                  "text": "5 menit fokus, 25 menit istirahat",
+                  "text": "2 jam fokus tanpa jeda",
                   "correct": false,
-                  "why": "Terbalik."
+                  "why": "Bukan Pomodoro, dan fokus biasanya menurun."
                 }
               ],
               "sortOrder": 1
             },
             {
               "kind": "swipe_binary",
-              "prompt": "Pernyataan: Saat Pomodoro berjalan, notifikasi HP sebaiknya dimatikan.",
+              "prompt": "Pernyataan: Membuka media sosial saat jeda 5 menit Pomodoro adalah ide bagus.",
               "options": [
                 {
                   "id": "true",
                   "text": "Benar",
-                  "correct": true,
-                  "why": "Gangguan kecil memecah fokus dan butuh waktu untuk kembali."
+                  "correct": false,
+                  "why": "Kurang tepat. Scrolling mudah melewati 5 menit dan membuat sulit kembali fokus. Lebih baik jalan, minum, atau peregangan."
                 },
                 {
                   "id": "false",
                   "text": "Salah",
-                  "correct": false,
-                  "why": "Satu notifikasi bisa merusak satu sesi fokus."
+                  "correct": true,
+                  "why": "Tepat. Scrolling mudah melewati 5 menit dan membuat sulit kembali fokus. Lebih baik jalan, minum, atau peregangan."
                 }
               ],
               "sortOrder": 2
             },
             {
               "kind": "multiple_choice",
-              "prompt": "Setelah 4 Pomodoro, sebaiknya?",
+              "prompt": "Hitung: kamu menyelesaikan 6 Pomodoro (25 menit). Berapa total waktu fokusmu?",
               "options": [
                 {
                   "id": "a",
-                  "text": "Istirahat panjang 15–30 menit",
-                  "correct": true,
-                  "why": "Istirahat panjang memulihkan energi."
+                  "text": "3 jam",
+                  "correct": false,
+                  "why": "Itu kalau jedanya ikut dihitung sebagai fokus."
                 },
                 {
                   "id": "b",
-                  "text": "Langsung lanjut 4 lagi",
+                  "text": "1 jam 30 menit",
                   "correct": false,
-                  "why": "Kelelahan menurunkan kualitas kerja."
+                  "why": "Itu 6 × 15 menit."
                 },
                 {
                   "id": "c",
-                  "text": "Berhenti untuk hari itu",
+                  "text": "2 jam",
                   "correct": false,
-                  "why": "Tidak harus, cukup istirahat panjang."
+                  "why": "Itu 6 × 20 menit."
+                },
+                {
+                  "id": "d",
+                  "text": "2 jam 30 menit",
+                  "correct": true,
+                  "why": "6 × 25 menit = 150 menit."
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Apa yang dilakukan kalau ide lain muncul di tengah Pomodoro?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Catat di kertas, lanjutkan tugas, urus setelah sesi",
+                  "correct": true,
+                  "why": "Mencatat menenangkan pikiran tanpa memutus fokus."
+                },
+                {
+                  "id": "b",
+                  "text": "Langsung kerjakan ide itu",
+                  "correct": false,
+                  "why": "Memutus fokus dan membuat tugas utama terbengkalai."
+                },
+                {
+                  "id": "c",
+                  "text": "Abaikan dan coba lupakan",
+                  "correct": false,
+                  "why": "Ide yang ditahan cenderung terus mengganggu."
+                }
+              ],
+              "sortOrder": 4
             }
           ]
         },
         {
-          "title": "Prioritas dengan matriks Eisenhower",
-          "estSeconds": 160,
+          "title": "Matriks Eisenhower",
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 2,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Tugas \"penting tapi tidak mendesak\" sebaiknya?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Dihapus",
+                  "correct": false,
+                  "why": "Itu untuk tidak penting dan tidak mendesak."
+                },
+                {
+                  "id": "b",
+                  "text": "Dijadwalkan",
+                  "correct": true,
+                  "why": "Kuadran ini berisi investasi jangka panjang seperti skripsi dan olahraga."
+                },
+                {
+                  "id": "c",
+                  "text": "Dikerjakan sekarang juga",
+                  "correct": false,
+                  "why": "Itu untuk penting dan mendesak."
+                },
+                {
+                  "id": "d",
+                  "text": "Didelegasikan",
+                  "correct": false,
+                  "why": "Itu untuk mendesak tapi tidak penting."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: tenggat laporan praktikum besok pagi, dan nilainya 30% dari mata kuliah. Masuk kuadran mana?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Penting, tidak mendesak",
+                  "correct": false,
+                  "why": "Tenggatnya besok, jadi sudah mendesak."
+                },
+                {
+                  "id": "b",
+                  "text": "Tidak penting, mendesak",
+                  "correct": false,
+                  "why": "Bobot 30% jelas penting."
+                },
+                {
+                  "id": "c",
+                  "text": "Penting dan mendesak",
+                  "correct": true,
+                  "why": "Tenggat dekat dan dampaknya besar, jadi kerjakan dulu."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Kalau hampir semua tugasmu ada di kuadran \"penting dan mendesak\", artinya perencanaanmu sudah bagus.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Biasanya itu tanda tugas penting dibiarkan sampai mendesak. Pindahkan lebih banyak kerja ke kuadran terjadwal."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Biasanya itu tanda tugas penting dibiarkan sampai mendesak. Pindahkan lebih banyak kerja ke kuadran terjadwal."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Contoh tugas \"mendesak tapi tidak penting\" bagi mahasiswa?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Membalas sebagian besar notifikasi grup yang tidak terkait tugasmu",
+                  "correct": true,
+                  "why": "Terasa mendesak, padahal dampaknya kecil."
+                },
+                {
+                  "id": "b",
+                  "text": "Revisi bab 2 dari dosen pembimbing",
+                  "correct": false,
+                  "why": "Itu penting."
+                },
+                {
+                  "id": "c",
+                  "text": "Belajar untuk UAS",
+                  "correct": false,
+                  "why": "Itu penting."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Time blocking",
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 3,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Inti time blocking?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mengerjakan semua tugas sekaligus",
+                  "correct": false,
+                  "why": "Multitasking menurunkan kualitas."
+                },
+                {
+                  "id": "b",
+                  "text": "Memberi setiap tugas slot waktu tertentu di kalender",
+                  "correct": true,
+                  "why": "Tugas punya \"janji temu\" dengan dirimu sendiri."
+                },
+                {
+                  "id": "c",
+                  "text": "Membuat daftar tugas sepanjang mungkin",
+                  "correct": false,
+                  "why": "Daftar tanpa waktu sering tidak tersentuh."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: kamu paling segar jam 7–10 pagi. Slot itu paling baik dipakai untuk?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Membalas email dan chat",
+                  "correct": false,
+                  "why": "Pekerjaan ringan bisa dikerjakan saat energi turun."
+                },
+                {
+                  "id": "b",
+                  "text": "Rapat organisasi",
+                  "correct": false,
+                  "why": "Lebih baik di slot yang energinya lebih rendah."
+                },
+                {
+                  "id": "c",
+                  "text": "Pekerjaan berat, misalnya menulis bab skripsi",
+                  "correct": true,
+                  "why": "Taruh pekerjaan yang butuh fokus tinggi di jam energi terbaikmu."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Time blocking yang baik menyisakan waktu kosong (buffer) di antara blok.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Tugas hampir selalu molor. Buffer mencegah satu keterlambatan merusak seluruh jadwal."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Tugas hampir selalu molor. Buffer mencegah satu keterlambatan merusak seluruh jadwal."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kesalahan time blocking yang paling umum?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mengisi kalender 100% tanpa jeda dan istirahat",
+                  "correct": true,
+                  "why": "Jadwal yang terlalu padat cepat runtuh dan membuat frustrasi."
+                },
+                {
+                  "id": "b",
+                  "text": "Memakai warna berbeda untuk tiap jenis tugas",
+                  "correct": false,
+                  "why": "Itu justru membantu."
+                },
+                {
+                  "id": "c",
+                  "text": "Meninjau jadwal tiap Minggu malam",
+                  "correct": false,
+                  "why": "Itu kebiasaan bagus."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Mengatasi prokrastinasi",
+          "estSeconds": 195,
+          "basePoints": 20,
+          "baseCoins": 30,
+          "sortOrder": 4,
+          "cards": [
+            {
+              "kind": "swipe_binary",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Prokrastinasi pada dasarnya adalah masalah malas.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Riset melihatnya lebih sebagai cara menghindari emosi tidak nyaman, misalnya cemas, bosan, atau takut gagal."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Tepat. Riset melihatnya lebih sebagai cara menghindari emosi tidak nyaman, misalnya cemas, bosan, atau takut gagal."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Teknik \"aturan 2 menit\" berarti?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Istirahat 2 menit tiap jam",
+                  "correct": false,
+                  "why": "Itu teknik jeda, bukan anti-prokrastinasi."
+                },
+                {
+                  "id": "b",
+                  "text": "Mulai tugas cukup 2 menit saja; biasanya kamu akan lanjut",
+                  "correct": true,
+                  "why": "Memulai adalah bagian terberat, dan momentum datang setelahnya."
+                },
+                {
+                  "id": "c",
+                  "text": "Kerjakan tugas paling lama 2 menit",
+                  "correct": false,
+                  "why": "Bukan itu maksudnya."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: kamu menunda bab 3 karena terasa terlalu besar. Langkah terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tunggu sampai mood datang",
+                  "correct": false,
+                  "why": "Mood sering datang SETELAH mulai, bukan sebelumnya."
+                },
+                {
+                  "id": "b",
+                  "text": "Kerjakan semuanya dalam satu malam",
+                  "correct": false,
+                  "why": "Itu resep begadang dan kualitas rendah."
+                },
+                {
+                  "id": "c",
+                  "text": "Pecah jadi tugas kecil yang jelas, misalnya \"tulis 3 paragraf definisi operasional\"",
+                  "correct": true,
+                  "why": "Tugas kecil yang konkret jauh lebih mudah dimulai."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Mematikan notifikasi dan menaruh HP di ruangan lain bisa mengurangi prokrastinasi.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Mengurangi godaan di lingkungan lebih efektif daripada mengandalkan tekad."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Mengurangi godaan di lingkungan lebih efektif daripada mengandalkan tekad."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Mana yang termasuk \"implementation intention\"?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "\"Setelah sarapan, saya menulis 300 kata di perpustakaan\"",
+                  "correct": true,
+                  "why": "Rencana jika-maka dengan waktu dan tempat jelas meningkatkan peluang dikerjakan."
+                },
+                {
+                  "id": "b",
+                  "text": "\"Minggu ini saya harus lebih rajin\"",
+                  "correct": false,
+                  "why": "Terlalu abstrak."
+                },
+                {
+                  "id": "c",
+                  "text": "\"Semoga besok sempat\"",
+                  "correct": false,
+                  "why": "Itu harapan, bukan rencana."
+                }
+              ],
+              "sortOrder": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ujian, Energi & Belajar Bersama",
+      "sortOrder": 3,
+      "lessons": [
+        {
+          "title": "Persiapan UTS/UAS",
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
+          "sortOrder": 1,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kapan sebaiknya mulai menyiapkan UAS?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Malam sebelum ujian",
+                  "correct": false,
+                  "why": "Cramming membuat ingatan cepat hilang."
+                },
+                {
+                  "id": "b",
+                  "text": "Sejak minggu-minggu awal, dengan mengulang materi tiap minggu",
+                  "correct": true,
+                  "why": "Pengulangan berjarak membuat minggu ujian jauh lebih ringan."
+                },
+                {
+                  "id": "c",
+                  "text": "Seminggu sebelum ujian",
+                  "correct": false,
+                  "why": "Bisa, tapi materinya menumpuk."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Bahan latihan paling bernilai untuk persiapan ujian?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rangkuman teman tanpa soal",
+                  "correct": false,
+                  "why": "Membantu, tapi tetap pasif."
+                },
+                {
+                  "id": "b",
+                  "text": "Video motivasi belajar",
+                  "correct": false,
+                  "why": "Tidak melatih materinya."
+                },
+                {
+                  "id": "c",
+                  "text": "Soal ujian tahun lalu atau soal latihan dari dosen",
+                  "correct": true,
+                  "why": "Memperlihatkan format dan tingkat kesulitan yang sebenarnya."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Saat ujian, mengerjakan soal yang paling mudah lebih dulu adalah strategi yang wajar.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Mengamankan poin pasti dan membangun rasa percaya diri sebelum soal sulit."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Mengamankan poin pasti dan membangun rasa percaya diri sebelum soal sulit."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Situasi: 10 menit terakhir ujian esai dan satu soal belum disentuh. Langkah terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tulis poin-poin inti jawabannya",
+                  "correct": true,
+                  "why": "Kerangka jawaban sering tetap mendapat nilai sebagian."
+                },
+                {
+                  "id": "b",
+                  "text": "Biarkan kosong",
+                  "correct": false,
+                  "why": "Kosong pasti nol."
+                },
+                {
+                  "id": "c",
+                  "text": "Perbaiki tulisan tangan di soal lain",
+                  "correct": false,
+                  "why": "Tidak menambah nilai berarti."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Tidur & memori",
+          "estSeconds": 180,
           "basePoints": 10,
           "baseCoins": 20,
           "sortOrder": 2,
           "cards": [
             {
-              "kind": "multiple_choice",
-              "prompt": "Revisi bab 2 dengan tenggat bimbingan lusa masuk kuadran?",
+              "kind": "swipe_binary",
+              "prompt": "Mitos atau fakta? Geser kanan kalau fakta: Begadang sebelum ujian membuat hasil lebih baik karena waktu belajar bertambah.",
               "options": [
                 {
-                  "id": "a",
-                  "text": "Penting dan mendesak",
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kurang tepat. Tidur membantu mengonsolidasi ingatan. Kurang tidur menurunkan konsentrasi dan daya ingat saat ujian."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
                   "correct": true,
-                  "why": "Berdampak besar dan tenggatnya dekat."
-                },
-                {
-                  "id": "b",
-                  "text": "Tidak penting tapi mendesak",
-                  "correct": false,
-                  "why": "Revisi skripsi jelas penting."
-                },
-                {
-                  "id": "c",
-                  "text": "Tidak penting dan tidak mendesak",
-                  "correct": false,
-                  "why": "Keliru."
+                  "why": "Tepat. Tidur membantu mengonsolidasi ingatan. Kurang tidur menurunkan konsentrasi dan daya ingat saat ujian."
                 }
               ],
               "sortOrder": 1
             },
             {
-              "kind": "swipe_binary",
-              "prompt": "Pernyataan: Tugas penting tapi tidak mendesak paling sering terabaikan.",
+              "kind": "multiple_choice",
+              "prompt": "Berapa jam tidur yang umumnya disarankan untuk dewasa muda?",
               "options": [
                 {
-                  "id": "true",
-                  "text": "Benar",
-                  "correct": true,
-                  "why": "Tanpa tenggat dekat, tugas seperti olahraga atau menyicil skripsi mudah tertunda."
+                  "id": "a",
+                  "text": "12 jam",
+                  "correct": false,
+                  "why": "Lebih dari kebutuhan umum."
                 },
                 {
-                  "id": "false",
-                  "text": "Salah",
+                  "id": "b",
+                  "text": "Sekitar 7–9 jam",
+                  "correct": true,
+                  "why": "Itu rekomendasi umum untuk usia 18–25 tahun."
+                },
+                {
+                  "id": "c",
+                  "text": "4–5 jam",
                   "correct": false,
-                  "why": "Kuadran ini justru yang paling menentukan jangka panjang."
+                  "why": "Kurang dari kebutuhan kebanyakan orang."
                 }
               ],
               "sortOrder": 2
             },
             {
-              "kind": "multiple_choice",
-              "prompt": "Apa yang sebaiknya dilakukan pada tugas tidak penting tapi mendesak?",
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Tidur siang singkat sekitar 20 menit bisa membantu kewaspadaan tanpa membuat pusing.",
               "options": [
                 {
-                  "id": "a",
-                  "text": "Delegasikan atau selesaikan secepatnya",
+                  "id": "true",
+                  "text": "Benar",
                   "correct": true,
-                  "why": "Jangan biarkan menyita waktu tugas penting."
+                  "why": "Tepat. Tidur singkat menghindari fase tidur dalam yang membuat grogi saat bangun."
                 },
                 {
-                  "id": "b",
-                  "text": "Kerjakan paling teliti",
+                  "id": "false",
+                  "text": "Salah",
                   "correct": false,
-                  "why": "Membuang waktu untuk hal berdampak kecil."
-                },
-                {
-                  "id": "c",
-                  "text": "Jadikan prioritas utama",
-                  "correct": false,
-                  "why": "Itu jebakan rasa mendesak."
+                  "why": "Kurang tepat. Tidur singkat menghindari fase tidur dalam yang membuat grogi saat bangun."
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kebiasaan mana yang paling membantu kualitas tidur?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Minum kopi pukul 10 malam",
+                  "correct": false,
+                  "why": "Kafein bisa bertahan berjam-jam dan mengganggu tidur."
+                },
+                {
+                  "id": "b",
+                  "text": "Scrolling di kasur sampai mengantuk",
+                  "correct": false,
+                  "why": "Layar dan konten membuat otak tetap aktif."
+                },
+                {
+                  "id": "c",
+                  "text": "Jam tidur dan bangun yang konsisten",
+                  "correct": true,
+                  "why": "Ritme sirkadian bekerja paling baik dengan jadwal teratur."
+                }
+              ],
+              "sortOrder": 4
             }
           ]
         },
         {
-          "title": "Menyicil skripsi tiap minggu",
-          "estSeconds": 170,
-          "basePoints": 10,
-          "baseCoins": 20,
+          "title": "Belajar kelompok yang efektif",
+          "estSeconds": 180,
+          "basePoints": 15,
+          "baseCoins": 25,
           "sortOrder": 3,
           "cards": [
             {
               "kind": "multiple_choice",
-              "prompt": "Target mingguan skripsi yang paling realistis?",
+              "prompt": "Ukuran kelompok belajar yang biasanya paling efektif?",
               "options": [
                 {
                   "id": "a",
-                  "text": "Satu sub-bab atau 500 kata per minggu",
+                  "text": "3–5 orang",
                   "correct": true,
-                  "why": "Target kecil dan terukur lebih mudah dijaga."
+                  "why": "Cukup beragam tanpa banyak yang hanya ikut duduk."
                 },
                 {
                   "id": "b",
-                  "text": "Satu bab penuh tiap malam",
+                  "text": "15 orang",
                   "correct": false,
-                  "why": "Tidak realistis dan memicu burnout."
+                  "why": "Terlalu besar dan banyak yang pasif."
                 },
                 {
                   "id": "c",
-                  "text": "Tidak perlu target",
+                  "text": "Selalu sendirian lebih baik",
                   "correct": false,
-                  "why": "Tanpa target, skripsi mudah tertunda."
+                  "why": "Belajar bersama bisa sangat efektif kalau terstruktur."
                 }
               ],
               "sortOrder": 1
             },
             {
-              "kind": "swipe_binary",
-              "prompt": "Pernyataan: Menunggu mood yang tepat adalah cara terbaik mulai menulis.",
+              "kind": "multiple_choice",
+              "prompt": "Format sesi kelompok yang paling produktif?",
               "options": [
                 {
-                  "id": "true",
-                  "text": "Benar",
+                  "id": "a",
+                  "text": "Datang tanpa persiapan lalu mengobrol",
                   "correct": false,
-                  "why": "Mood sering datang setelah mulai, bukan sebelum."
+                  "why": "Biasanya berakhir jadi nongkrong."
                 },
                 {
-                  "id": "false",
-                  "text": "Salah",
+                  "id": "b",
+                  "text": "Tiap orang menyiapkan satu topik lalu saling menguji",
                   "correct": true,
-                  "why": "Jadwalkan waktu menulis tetap, bahkan 30 menit."
+                  "why": "Persiapan individu plus saling menguji menggabungkan active recall dan teknik Feynman."
+                },
+                {
+                  "id": "c",
+                  "text": "Membaca materi bersama-sama dengan suara keras",
+                  "correct": false,
+                  "why": "Lambat dan pasif."
                 }
               ],
               "sortOrder": 2
             },
             {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Menjelaskan materi ke teman juga menguntungkan orang yang menjelaskan.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Ini disebut efek protégé: mengajar memperdalam pemahaman pengajarnya."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Ini disebut efek protégé: mengajar memperdalam pemahaman pengajarnya."
+                }
+              ],
+              "sortOrder": 3
+            },
+            {
               "kind": "multiple_choice",
-              "prompt": "Kebiasaan yang membantu bimbingan lancar?",
+              "prompt": "Situasi: satu anggota kelompok selalu hanya menyalin jawaban. Langkah paling sehat?",
               "options": [
                 {
                   "id": "a",
-                  "text": "Kirim draf dan daftar pertanyaan sebelum jadwal bimbingan",
-                  "correct": true,
-                  "why": "Dosen bisa menyiapkan masukan yang tepat."
+                  "text": "Diam saja supaya tidak canggung",
+                  "correct": false,
+                  "why": "Masalahnya akan terus berulang."
                 },
                 {
                   "id": "b",
-                  "text": "Datang tanpa draf",
+                  "text": "Keluarkan dia tanpa bicara",
                   "correct": false,
-                  "why": "Waktu bimbingan terbuang."
+                  "why": "Bicarakan dulu, karena mungkin dia butuh bantuan."
                 },
                 {
                   "id": "c",
-                  "text": "Menunggu dosen menghubungi",
+                  "text": "Sepakati pembagian topik dan giliran menjelaskan",
+                  "correct": true,
+                  "why": "Struktur yang jelas membuat semua orang berkontribusi."
+                }
+              ],
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "title": "Catatan Cornell",
+          "estSeconds": 165,
+          "basePoints": 10,
+          "baseCoins": 20,
+          "sortOrder": 4,
+          "cards": [
+            {
+              "kind": "multiple_choice",
+              "prompt": "Tiga bagian halaman catatan Cornell?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Kolom kata kunci/pertanyaan, kolom catatan, dan ringkasan di bawah",
+                  "correct": true,
+                  "why": "Kolom kiri dipakai untuk menguji diri, bagian bawah untuk merangkum."
+                },
+                {
+                  "id": "b",
+                  "text": "Judul, isi, daftar pustaka",
                   "correct": false,
-                  "why": "Inisiatif ada di mahasiswa."
+                  "why": "Itu struktur makalah."
+                },
+                {
+                  "id": "c",
+                  "text": "Tanggal, nama dosen, tanda tangan",
+                  "correct": false,
+                  "why": "Bukan sistem Cornell."
+                }
+              ],
+              "sortOrder": 1
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kolom kiri (cue) paling berguna untuk?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Menulis ulang catatan yang sama",
+                  "correct": false,
+                  "why": "Duplikasi tanpa manfaat."
+                },
+                {
+                  "id": "b",
+                  "text": "Menutup kolom catatan lalu menjawab pertanyaan di kolom kiri",
+                  "correct": true,
+                  "why": "Itu active recall yang dibangun langsung ke dalam catatanmu."
+                },
+                {
+                  "id": "c",
+                  "text": "Menggambar dekorasi",
+                  "correct": false,
+                  "why": "Tidak membantu mengingat."
+                }
+              ],
+              "sortOrder": 2
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Ringkasan di bagian bawah catatan Cornell sebaiknya ditulis dengan kata-katamu sendiri.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Tepat. Merangkum dengan bahasa sendiri memaksa pemrosesan yang lebih dalam."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Kurang tepat. Merangkum dengan bahasa sendiri memaksa pemrosesan yang lebih dalam."
                 }
               ],
               "sortOrder": 3

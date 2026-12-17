@@ -14,6 +14,7 @@
     "seed:content": "node db/seeds/seed-content.mjs",
     "seed:demo": "node scripts/seed-demo.mjs",
     "demo:tur": "node scripts/demo-tur.mjs",
+    "demo:hibah": "node scripts/demo-hibah.mjs",
     "dev": "concurrently -k -n web,api,ai -c cyan,magenta,yellow \"pnpm dev:web\" \"pnpm dev:api\" \"pnpm dev:ai\"",
     "dev:web": "pnpm --filter @strive/web dev",
     "dev:api": "pnpm --filter @strive/api dev",
