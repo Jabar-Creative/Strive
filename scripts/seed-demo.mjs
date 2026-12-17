@@ -68,6 +68,13 @@ for (const f of berkas) {
   ]);
 }
 
+if (process.argv.includes('--hanya-konten')) {
+  // Untuk menambah track baru ke database demo yang riwayatnya SUDAH disemai
+  // di hari lain — seeder riwayat tidak dijalankan ulang (lihat README).
+  console.log('[seed:demo] hanya konten (--hanya-konten), seeder riwayat dilewati');
+  process.exit(0);
+}
+
 if (process.argv.includes('--tanpa-build')) {
   console.log('[seed:demo] build dilewati (--tanpa-build)');
 } else {

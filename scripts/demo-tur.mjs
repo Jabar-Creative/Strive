@@ -37,7 +37,7 @@ class GalatApi extends Error {
   }
 }
 
-async function panggil(token, metode, jalur, { body, kunci, form } = {}) {
+async function panggil(token, metode, jalur, { body, kunci, form } = {}, percobaan = 0) {
   const headers = { origin: BASIS };
   if (token) headers.authorization = `Bearer ${token}`;
   if (kunci) headers['idempotency-key'] = kunci;
@@ -47,6 +47,14 @@ async function panggil(token, metode, jalur, { body, kunci, form } = {}) {
     headers,
     body: form ?? (body !== undefined ? JSON.stringify(body) : undefined),
   });
+  if (r.status === 429 && (percobaan ?? 0) < 4) {
+    // Batas /auth/* 10/menit per IP (R-03): tur masuk sebagai beberapa akun
+    // berturut-turut. Tunggu sesuai Retry-After, jangan menyerah.
+    const detik = Number(r.headers.get('retry-after')) || 30;
+    log(`  … dibatasi (429), menunggu ${detik} dtk`);
+    await tunggu(detik * 1000);
+    return panggil(token, metode, jalur, { body, kunci, form }, (percobaan ?? 0) + 1);
+  }
   const teks = await r.text();
   const isi = teks ? JSON.parse(teks) : null;
   if (!r.ok) throw new GalatApi(r.status, isi);
@@ -76,10 +84,10 @@ async function langkah(nama, fn) {
 }
 let gagal = 0;
 
-async function topUp(token, email, paket) {
+async function topUp(token, email, paket, ke = 1) {
   const o = await panggil(token, 'POST', '/payments/checkout', {
     body: { package_id: paket },
-    kunci: `demo-tur:${email}:topup:${paket}`,
+    kunci: `demo-tur:${email}:topup:${paket}${ke > 1 ? `:${ke}` : ''}`,
   });
   if (o.status === 'paid') return `order ${paket} sudah lunas`;
   const r = await panggil(token, 'POST', `/payments/demo/${o.order_id}/complete`, {
@@ -138,21 +146,32 @@ async function cv(token, email, profil, targetRole) {
 }
 
 async function mastery(token, email, target, jawaban, statement) {
+  // Disusun ulang dari daftar sesi supaya aman diulang: run sebelumnya bisa
+  // berhenti SETELAH sesi wawancara dibuka (gratis) tapi SEBELUM jawabannya
+  // dikirim (berbayar) — sesi `draft` itu yang dilanjutkan, bukan dilewati.
   const ada = await panggil(token, 'GET', '/mastery/sessions');
   const daftar = Array.isArray(ada) ? ada : (ada?.data ?? []);
-  if (daftar.length > 0) return `sudah ada ${daftar.length} sesi`;
-  const sesi = await panggil(token, 'POST', '/mastery/interview', { body: { target } });
-  await panggil(token, 'POST', `/mastery/interview/${sesi.id}/submit`, {
-    body: { answers: jawaban },
-    kunci: `demo-tur:${email}:wawancara:${target}`,
-  });
-  if (statement) {
+  const hasil = [];
+
+  let wawancara = daftar.find((x) => x.kind === 'interview' && x.target === target);
+  if (!wawancara)
+    wawancara = await panggil(token, 'POST', '/mastery/interview', { body: { target } });
+  if (wawancara.status === 'draft') {
+    await panggil(token, 'POST', `/mastery/interview/${wawancara.id}/submit`, {
+      body: { answers: jawaban },
+      kunci: `demo-tur:${email}:wawancara:${target}`,
+    });
+    hasil.push(`wawancara ${target} dikirim`);
+  } else hasil.push(`wawancara ${target} sudah ${wawancara.status}`);
+
+  if (statement && !daftar.some((x) => x.kind === 'statement' && x.target === target)) {
     await panggil(token, 'POST', '/mastery/statement', {
       body: { target, text: statement },
       kunci: `demo-tur:${email}:statement:${target}`,
     });
+    hasil.push('personal statement dikirim');
   }
-  return `wawancara ${target}${statement ? ' + personal statement' : ''}`;
+  return hasil.join(', ');
 }
 
 const PROFIL_NADIA = {
@@ -213,10 +232,11 @@ async function main() {
     Array.isArray(x) ? x : (x.data ?? x.items),
   );
   await langkah('top-up Skripsi', () => topUp(t, email, 'skripsi'));
-  await langkah('beli pustaka prompt', () => beli(t, email, items, 'prompt-revisi-skripsi'));
-  await langkah('beli template CV', () => beli(t, email, items, 'aset-cv-ats'));
-  await langkah('beli template Notion', () => beli(t, email, items, 'template-notion-skripsi'));
-  await langkah('scan bab 1', () => scan(t, email, bab1, 'Bab-1-Pendahuluan.pdf'));
+  await langkah('top-up Reguler', () => topUp(t, email, 'reguler', 2));
+  // Fitur AI dulu, belanja belakangan: Mastery (800 koin) gagal
+  // INSUFFICIENT_COINS kalau saldo sudah habis untuk store.
+  await langkah('Mastery LPDP', () => mastery(t, email, 'lpdp', JAWABAN_LPDP, STATEMENT));
+
   await langkah('prompt lab #1', () =>
     promptLab(t, email, 1, {
       role: 'Kamu dosen pembimbing metodologi yang teliti',
@@ -237,7 +257,10 @@ async function main() {
     }),
   );
   await langkah('CV ATS', () => cv(t, email, PROFIL_NADIA, 'Data Analyst Intern'));
-  await langkah('Mastery LPDP', () => mastery(t, email, 'lpdp', JAWABAN_LPDP, STATEMENT));
+  await langkah('beli pustaka prompt', () => beli(t, email, items, 'prompt-revisi-skripsi'));
+  await langkah('beli template CV', () => beli(t, email, items, 'aset-cv-ats'));
+  await langkah('beli template Notion', () => beli(t, email, items, 'template-notion-skripsi'));
+  await langkah('scan bab 1', () => scan(t, email, bab1, 'Bab-1-Pendahuluan.pdf'));
 
   // ── Beberapa akun lain, supaya admin melihat lebih dari satu pembeli ──
   const lain = [

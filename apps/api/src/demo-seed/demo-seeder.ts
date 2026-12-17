@@ -53,6 +53,7 @@ interface Kartu {
 
 interface Lesson {
   id: string;
+  trackId: string;
   basePoints: number;
   baseCoins: number;
   kartu: Kartu[];
@@ -179,6 +180,7 @@ export class DemoSeeder {
       .where('c.kind', 'in', ['multiple_choice', 'swipe_binary'])
       .select([
         'l.id as lesson_id',
+        't.id as track_id',
         'l.base_points',
         'l.base_coins',
         'c.id as card_id',
@@ -196,7 +198,13 @@ export class DemoSeeder {
     for (const r of rows) {
       let lesson = indeks.get(r.lesson_id);
       if (!lesson) {
-        lesson = { id: r.lesson_id, basePoints: r.base_points, baseCoins: r.base_coins, kartu: [] };
+        lesson = {
+          id: r.lesson_id,
+          trackId: r.track_id,
+          basePoints: r.base_points,
+          baseCoins: r.base_coins,
+          kartu: [],
+        };
         indeks.set(r.lesson_id, lesson);
         urut.push(lesson);
       }
@@ -234,7 +242,15 @@ export class DemoSeeder {
     return hari;
   }
 
-  private async riwayat(p: Pengguna, kurikulum: Lesson[]): Promise<Attempt[]> {
+  private async riwayat(p: Pengguna, semua: Lesson[]): Promise<Attempt[]> {
+    // Akun utama TIDAK menyentuh track terakhir: Hub menyarankan lesson yang
+    // belum pernah dikerjakan, dan juara 30 hari akan menghabiskan seluruh
+    // kurikulum — "Lanjut belajar" kosong di akun yang paling sering dibuka.
+    const trackTerakhir = semua[semua.length - 1]?.trackId;
+    const kurikulum =
+      p.persona.lokal === AKUN_UTAMA && semua.some((l) => l.trackId !== trackTerakhir)
+        ? semua.filter((l) => l.trackId !== trackTerakhir)
+        : semua;
     const pola = POLA[p.persona.profil];
     const r = pembangkit(`attempt:${p.persona.lokal}`);
 
