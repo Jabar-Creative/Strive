@@ -124,11 +124,23 @@ async function scan(token, email, berkas, nama) {
 }
 
 async function promptLab(token, email, n, sections) {
-  const r = await panggil(token, 'POST', '/career/prompt-lab/run', {
-    body: { sections },
-    kunci: `demo-tur:${email}:prompt:${n}`,
-  });
-  return `${r.output.length} karakter keluaran`;
+  // Run yang GAGAL (mis. 503 saat service ai tidur) tetap meninggalkan
+  // kuncinya di coin_ledger yang append-only — hold-nya dilepas, tapi kunci
+  // itu tidak bisa dipakai lagi dan API menjawab 409 KEY_CONFLICT. Jadi tur
+  // mencoba akhiran berikutnya; run yang BERHASIL tetap dijawab ulang oleh
+  // kunci pertamanya, sehingga pengulangan tidak menambah run baru.
+  for (let ke = 0; ; ke++) {
+    const kunci = `demo-tur:${email}:prompt:${n}${ke ? `:ulang${ke}` : ''}`;
+    try {
+      const r = await panggil(token, 'POST', '/career/prompt-lab/run', {
+        body: { sections },
+        kunci,
+      });
+      return `${r.output.length} karakter keluaran`;
+    } catch (e) {
+      if (!(e instanceof GalatApi && e.code === 'KEY_CONFLICT') || ke >= 3) throw e;
+    }
+  }
 }
 
 async function cv(token, email, profil, targetRole) {
