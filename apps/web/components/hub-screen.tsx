@@ -10,6 +10,8 @@ import { ApiError, createApiClient } from '@/lib/api-client';
 import { jamSisaHariLokal, statusStreak } from '@/lib/streak-status';
 import { StreakWarningBanner } from './streak-warning-banner';
 import { apiBase } from '@/lib/api-base';
+import { Ikon } from './ikon';
+import { KARTU, KepalaHalaman, TOMBOL_UTAMA, WADAH } from './kepala-halaman';
 
 /**
  * Layar Hub — S-03 (Dev B), PRD §7 E3 SK-9/SK-10 + §14.4.
@@ -92,12 +94,12 @@ export function HubScreen() {
   // dari streaks.timezone yang dipakai server menghitung status.)
 
   if (fase === 'memuat')
-    return <Pesan judul="Memuat Hub…" teks="Sebentar, ringkasanmu sedang disiapkan." />;
+    return <Pesan judul="Memuat Beranda…" teks="Sebentar, ringkasanmu sedang disiapkan." />;
 
   if (fase === 'gagal' && galat) {
     return (
       <Pesan
-        judul="Hub gagal dimuat"
+        judul="Beranda gagal dimuat"
         teks={galat.message}
         kode={galat.code}
         aksi={
@@ -121,124 +123,208 @@ export function HubScreen() {
   const sisaJam = jamSisaHariLokal(kini, hub.streak.timezone);
   const menit = sisaJam >= 0 ? Math.floor(sisaJam * 60) : -1;
 
+  const persenQuest =
+    hub.quest.target_tasks === 0
+      ? 0
+      : Math.min(100, Math.round((hub.quest.done_tasks / hub.quest.target_tasks) * 100));
+
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col gap-3 px-4 pb-8 pt-2" data-testid="hub">
+    <div className={WADAH} data-testid="hub">
+      <KepalaHalaman judul="Beranda" aksi={<CoinPill amount={hub.balance} />} />
       <StreakWarningBanner />
-      <section
-        className="rounded-card border border-line bg-background p-4"
-        data-testid="kartu-streak"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <StreakChip status={st.status} />
-          <CoinPill amount={hub.balance} />
-        </div>
-        <p className="mt-3 font-medium">
-          {st.kop}
-          {hub.streak.freeze_credits > 0 ? (
-            <span className="text-ink-500">{` · ${hub.streak.freeze_credits} kredit beku`}</span>
-          ) : null}
-        </p>
-        {st.status === 'broken' ? (
-          <p className="mt-1 text-sm text-ink-500">
-            Satu micro-task hari ini menyalakannya kembali — rekor terpanjangmu{' '}
-            {hub.streak.longest_streak} hari tetap tersimpan.
-          </p>
-        ) : st.status === 'frozen' ? (
-          <p className="mt-1 text-sm text-ink-500">
-            Hari ini aman lewat kredit beku — streak lanjut besok tanpa hitungan.
-          </p>
-        ) : hub.streak.at_risk_today && sisaJam >= 0 ? (
-          <p className="mt-1 text-sm text-ink-500" data-testid="sisa-jam">
-            Sisa {Math.floor(sisaJam)} jam {menit % 60 > 0 ? `${menit % 60} menit ` : ''}hari ini
-            untuk menjaga streak-mu.
-          </p>
-        ) : null}
-      </section>
 
-      <section
-        className="rounded-card border border-line bg-background p-4"
-        data-testid="kartu-quest"
-      >
-        <p className="font-medium">Quest hari ini</p>
-        <div className="mt-3 flex items-center gap-2">
-          <div
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"
-            role="progressbar"
-            aria-valuenow={
-              hub.quest.target_tasks === 0
-                ? 0
-                : Math.round((hub.quest.done_tasks / hub.quest.target_tasks) * 100)
-            }
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${hub.quest.done_tasks} dari ${hub.quest.target_tasks} quest selesai`}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <section
+            className="rounded-card bg-brand p-6 text-paper"
+            data-testid="kartu-streak"
+            aria-labelledby="judul-streak"
           >
-            <div
-              className="h-full bg-primary"
-              style={{
-                width: `${hub.quest.target_tasks === 0 ? 0 : Math.round((hub.quest.done_tasks / hub.quest.target_tasks) * 100)}%`,
-              }}
-            />
-          </div>
-          <span className="font-mono text-label text-ink-500 tabular-nums">
-            {hub.quest.done_tasks}/{hub.quest.target_tasks}
-          </span>
-        </div>
-        <p className="mt-2 text-sm text-ink-500">
-          {hub.quest.completed
-            ? 'Quest selesai — kembali besok.'
-            : 'Selesaikan micro-task untuk maju.'}
-        </p>
-      </section>
-
-      {hub.squad ? (
-        <section
-          className="rounded-card border border-line bg-background p-4"
-          data-testid="kartu-squad"
-        >
-          <p className="font-medium">{hub.squad.name}</p>
-          <p className="mt-1 text-sm text-ink-500">
-            Peringkat {hub.squad.rank} dari {hub.squad.members} · {hub.squad.weekly_points} poin
-            minggu ini
-          </p>
-        </section>
-      ) : null}
-
-      {hub.next_cards.length > 0 ? (
-        <section
-          className="rounded-card border border-line bg-background p-4"
-          data-testid="kartu-lanjut"
-        >
-          <p className="font-medium">Lanjutkan belajar</p>
-          <ul className="mt-2 flex flex-col gap-1">
-            {hub.next_cards.map(
-              (c: { lesson_id: string; lesson_title: string; track_title: string }) => (
-                <li key={c.lesson_id}>
-                  <Link
-                    href={`/learn/lesson/${c.lesson_id}`}
-                    className="flex min-h-12 items-center justify-between gap-2 rounded-ctl px-3 py-2 text-sm transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-4">
+                <span
+                  className={`grid size-14 shrink-0 place-items-center rounded-full ${
+                    st.status === 'active' ? 'bg-flame-500 text-brand' : 'bg-paper/10 text-paper'
+                  }`}
+                >
+                  <Ikon nama="api" isi={st.status === 'active'} className="size-7" />
+                </span>
+                <div>
+                  <p
+                    id="judul-streak"
+                    className="text-5xl font-extrabold leading-none tracking-tight"
                   >
-                    <span>{c.lesson_title}</span>
-                    <span className="font-mono text-label uppercase text-ink-500">
-                      {c.track_title}
+                    <span className="font-num">{hub.streak.current_streak}</span>
+                    <span className="ml-2 text-2xl font-bold">hari</span>
+                  </p>
+                  <p className="mt-1 font-medium text-lime-300">{st.kop}</p>
+                </div>
+              </div>
+              <StreakChip
+                status={st.status}
+                className="hidden border-paper/20 bg-paper/10 text-paper sm:inline-flex"
+              />
+            </div>
+            {st.status === 'broken' ? (
+              <p className="mt-4 text-sm text-paper/80">
+                Satu kartu hari ini menyalakannya kembali. Rekor terpanjangmu{' '}
+                {hub.streak.longest_streak} hari tetap tersimpan.
+              </p>
+            ) : st.status === 'frozen' ? (
+              <p className="mt-4 text-sm text-paper/80">
+                Hari ini aman berkat pembeku streak. Hitungan lanjut besok.
+              </p>
+            ) : hub.streak.at_risk_today && sisaJam >= 0 ? (
+              <p className="mt-4 text-sm text-paper/80" data-testid="sisa-jam">
+                Sisa {Math.floor(sisaJam)} jam {menit % 60 > 0 ? `${menit % 60} menit ` : ''}hari
+                ini untuk menjaga streak-mu.
+              </p>
+            ) : (
+              <p className="mt-4 text-sm text-paper/80">
+                Kartu hari ini sudah selesai. Sampai besok.
+              </p>
+            )}
+            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-paper/70">
+              <span>Rekor {hub.streak.longest_streak} hari</span>
+              {hub.streak.freeze_credits > 0 ? (
+                <span>{hub.streak.freeze_credits} pembeku streak tersisa</span>
+              ) : null}
+            </p>
+          </section>
+
+          <section className={KARTU} data-testid="kartu-lanjut" aria-labelledby="judul-lanjut">
+            <h2 id="judul-lanjut" className="text-lg font-bold">
+              Lanjutkan belajar
+            </h2>
+            {hub.next_cards.length > 0 ? (
+              <ul className="mt-3 flex flex-col gap-2">
+                {hub.next_cards.map(
+                  (c: { lesson_id: string; lesson_title: string; track_title: string }) => (
+                    <li key={c.lesson_id}>
+                      <Link
+                        href={`/learn/lesson/${c.lesson_id}`}
+                        className="group flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-paper px-4 py-3 transition-colors hover:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <span className="min-w-0">
+                          <span className="block font-semibold text-ink-900">{c.lesson_title}</span>
+                          <span className="block text-sm text-ink-500">{c.track_title}</span>
+                        </span>
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-lime-300">
+                          <Ikon nama="panah" />
+                        </span>
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </ul>
+            ) : (
+              <div className="mt-3 flex flex-col items-start gap-3">
+                <p className="text-sm text-ink-500">
+                  Belum ada lesson yang sedang berjalan. Pilih satu track untuk mulai.
+                </p>
+                <Link href="/learn" className={TOMBOL_UTAMA}>
+                  Pilih track
+                </Link>
+              </div>
+            )}
+          </section>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-5">
+          <section className={KARTU} data-testid="kartu-quest" aria-labelledby="judul-quest">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 id="judul-quest" className="text-lg font-bold">
+                Quest hari ini
+              </h2>
+              <span className="font-num text-sm font-semibold text-ink-500">
+                {hub.quest.done_tasks} dari {hub.quest.target_tasks}
+              </span>
+            </div>
+            <div
+              className="mt-3 h-2.5 overflow-hidden rounded-full bg-paper"
+              role="progressbar"
+              aria-valuenow={persenQuest}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${hub.quest.done_tasks} dari ${hub.quest.target_tasks} quest selesai`}
+            >
+              <div className="h-full rounded-full bg-brand" style={{ width: `${persenQuest}%` }} />
+            </div>
+            <p className="mt-3 text-sm text-ink-500">
+              {hub.quest.completed
+                ? 'Quest selesai. Kembali lagi besok.'
+                : 'Selesaikan kartu belajar untuk maju.'}
+            </p>
+          </section>
+
+          <section className={KARTU} data-testid="kartu-squad" aria-labelledby="judul-squad">
+            <h2 id="judul-squad" className="text-lg font-bold">
+              {hub.squad ? hub.squad.name : 'Squad'}
+            </h2>
+            {hub.squad ? (
+              <>
+                <p className="mt-3 flex items-baseline gap-2">
+                  <span className="font-num text-3xl font-extrabold">#{hub.squad.rank}</span>
+                  <span className="text-sm text-ink-500">dari {hub.squad.members} anggota</span>
+                </p>
+                <p className="mt-1 text-sm text-ink-500">
+                  <span className="font-num">{hub.squad.weekly_points}</span> poin minggu ini
+                </p>
+                <Link
+                  href="/squad"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1 font-semibold underline-offset-4 hover:underline"
+                >
+                  Lihat papan peringkat <Ikon nama="panah" className="size-4" />
+                </Link>
+              </>
+            ) : (
+              <p className="mt-2 text-sm text-ink-500">
+                Squad dibentuk otomatis tiap minggu dari pengguna yang aktif belajar.
+              </p>
+            )}
+          </section>
+
+          <section className={KARTU} aria-labelledby="judul-alat">
+            <h2 id="judul-alat" className="text-lg font-bold">
+              Alat lain
+            </h2>
+            <ul className="mt-2 divide-y divide-line">
+              {ALAT.map((a) => (
+                <li key={a.href}>
+                  <Link
+                    href={a.href}
+                    className="flex min-h-14 items-center gap-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-paper">
+                      <Ikon nama={a.ikon} />
                     </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold">{a.judul}</span>
+                      <span className="block text-sm text-ink-500">{a.teks}</span>
+                    </span>
+                    <Ikon nama="panah" className="size-4 text-ink-500" />
                   </Link>
                 </li>
-              ),
-            )}
-          </ul>
-        </section>
-      ) : null}
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }
+
+const ALAT = [
+  { href: '/clinic', ikon: 'klinik', judul: 'Klinik', teks: 'Cek kemiripan sebelum dikumpulkan' },
+  { href: '/career', ikon: 'karier', judul: 'Karier', teks: 'CV ramah ATS dan Prompt Lab' },
+  { href: '/store', ikon: 'store', judul: 'Store', teks: 'Tukar koin dengan template' },
+] as const;
 
 function galatJaringan() {
   return new ApiError('NETWORK_ERROR', 0, 'Koneksi ke server terputus. Coba lagi.');
 }
 
-const KELAS_TOMBOL =
-  'min-h-12 rounded-ctl bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const KELAS_TOMBOL = TOMBOL_UTAMA;
 
 function Pesan({
   judul,
@@ -252,10 +338,10 @@ function Pesan({
   aksi?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-2 px-4 py-16 text-center">
-      <p className="font-medium">{judul}</p>
+    <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2 px-4 py-16 text-center">
+      <h1 className="text-xl font-bold">{judul}</h1>
       <p className="text-sm text-ink-500">{teks}</p>
-      {kode ? <p className="font-mono text-xs text-ink-500">code: {kode}</p> : null}
+      {kode ? <p className="font-num text-xs text-ink-500">code: {kode}</p> : null}
       {aksi ? <div className="mt-2">{aksi}</div> : null}
     </div>
   );

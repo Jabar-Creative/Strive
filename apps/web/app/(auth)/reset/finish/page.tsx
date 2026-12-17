@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
 
 import { Button } from '@strive/ui';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@strive/ui';
+import { Card, CardContent, CardDescription, CardHeader } from '@strive/ui';
 
 import { authClient } from '@/lib/auth-client';
 import { registerRequestSchema } from '@strive/contracts';
@@ -57,7 +57,9 @@ function FormulirReset() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Tautan tidak lengkap</CardTitle>
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+            Tautan tidak lengkap
+          </h1>
           <CardDescription>Buka tautan dari email, atau minta yang baru.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -72,7 +74,9 @@ function FormulirReset() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl">Password baru</CardTitle>
+        <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+          Password baru
+        </h1>
         <CardDescription>Sesi di perangkat lain akan dicabut demi keamanan.</CardDescription>
       </CardHeader>
       <CardContent>
@@ -83,7 +87,7 @@ function FormulirReset() {
             </label>
             <input
               autoComplete="new-password"
-              className="h-10 rounded-ctl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="h-12 rounded-2xl border border-input bg-surface px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               id="password"
               onChange={(e) => setPassword(e.target.value)}
               type="password"
@@ -98,7 +102,7 @@ function FormulirReset() {
             </label>
             <input
               autoComplete="new-password"
-              className="h-10 rounded-ctl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="h-12 rounded-2xl border border-input bg-surface px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               id="ulangi"
               onChange={(e) => setUlangi(e.target.value)}
               type="password"
@@ -108,7 +112,7 @@ function FormulirReset() {
 
           {error && (
             <p
-              className="rounded-ctl border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+              className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
               role="alert"
             >
               {error}
@@ -126,7 +130,7 @@ function FormulirReset() {
 
 export default function ResetFinishPage() {
   return (
-    <section className="mx-auto w-full max-w-sm px-6 py-12">
+    <section className="mx-auto w-full max-w-md px-4 py-8 sm:py-14">
       <Suspense fallback={null}>
         <FormulirReset />
       </Suspense>

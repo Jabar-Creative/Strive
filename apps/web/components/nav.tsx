@@ -32,7 +32,7 @@ export function Nav({
       <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 sm:px-6">
         <Link
           href={links[0]?.href ?? '/'}
-          className="flex min-h-11 shrink-0 items-center pr-2 font-display text-lg font-extrabold tracking-tight text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="flex min-h-11 shrink-0 items-center pr-2 font-display text-lg font-extrabold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Strive
         </Link>
@@ -45,7 +45,7 @@ export function Nav({
                   aria-current={aktif ? 'page' : undefined}
                   className={
                     aktif
-                      ? 'flex min-h-11 items-center border-b-2 border-indigo-600 px-2 font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary'
+                      ? 'flex min-h-11 items-center border-b-2 border-brand px-2 font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary'
                       : 'flex min-h-11 items-center border-b-2 border-transparent px-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary'
                   }
                   href={l.href}

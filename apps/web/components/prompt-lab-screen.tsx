@@ -68,22 +68,19 @@ export function PromptLabScreen() {
     return <Pesan teks="Prompt Lab gagal dimuat. Muat ulang halaman untuk mencoba lagi." />;
 
   return (
-    <div
-      className="mx-auto flex w-full max-w-sm flex-col gap-3 px-4 pb-8 pt-2"
-      data-testid="prompt-lab"
-    >
+    <div className="flex w-full flex-col gap-4" data-testid="prompt-lab">
       <header>
-        <p className="font-mono text-label uppercase text-ink-500">Karir · Prompt Lab</p>
+        <h2 className="text-xl font-bold">Prompt Lab</h2>
         <p className="mt-1 text-sm text-ink-500">
-          Latih menyusun prompt terstruktur — {state.biaya ?? 20} koin per run.
+          Latih menyusun prompt terstruktur. {state.biaya ?? 20} koin per run.
           {state.saldo !== null ? ` Saldo kamu ${state.saldo.toLocaleString('id-ID')} koin.` : ''}
         </p>
       </header>
 
-      <section className="rounded-card border border-line bg-background p-4">
+      <section className="rounded-card bg-surface p-5 ring-1 ring-line">
         <p className="font-medium">Template contoh</p>
         <p className="mt-1 text-sm text-ink-500">
-          Salin satu, ubah sesukamu, lalu jalankan — salinannya jadi milikmu.
+          Salin satu, ubah sesukamu, lalu jalankan. Salinannya jadi milikmu.
         </p>
         <div className="mt-2 flex flex-col gap-2">
           {TEMPLATE_CONTOH.map((t, i) => (
@@ -100,7 +97,7 @@ export function PromptLabScreen() {
         </div>
       </section>
 
-      <section className="rounded-card border border-line bg-background p-4">
+      <section className="rounded-card bg-surface p-5 ring-1 ring-line">
         {KUNCI_BAGIAN.map((k) => (
           <div key={k} className="mb-3 last:mb-0">
             <label className="text-sm font-medium" htmlFor={`bagian-${k}`}>
@@ -109,7 +106,7 @@ export function PromptLabScreen() {
             </label>
             <textarea
               id={`bagian-${k}`}
-              className="mt-1 w-full rounded-ctl border border-line bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
               rows={k === 'context' || k === 'constraints' ? 3 : 2}
               maxLength={2000}
               value={state.form[k]}
@@ -127,7 +124,7 @@ export function PromptLabScreen() {
 
         <button
           type="button"
-          className="mt-3 rounded-ctl bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50"
+          className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
           disabled={state.sedangJalan || KUNCI_BAGIAN.some((k) => state.form[k].trim() === '')}
           onClick={jalankan}
           data-testid="tombol-jalankan"
@@ -137,19 +134,13 @@ export function PromptLabScreen() {
       </section>
 
       {state.hasil ? (
-        <section
-          className="rounded-card border border-line bg-background p-4"
-          data-testid="hasil-run"
-        >
+        <section className="rounded-card bg-surface p-5 ring-1 ring-line" data-testid="hasil-run">
           <p className="font-medium">Hasil</p>
           <p className="mt-2 whitespace-pre-wrap text-sm">{state.hasil.output}</p>
         </section>
       ) : null}
 
-      <section
-        className="rounded-card border border-line bg-background p-4"
-        data-testid="riwayat-lab"
-      >
+      <section className="rounded-card bg-surface p-5 ring-1 ring-line" data-testid="riwayat-lab">
         <p className="font-medium">Riwayat</p>
         {state.riwayat.length === 0 ? (
           <p className="mt-2 text-sm text-ink-500">
@@ -184,7 +175,7 @@ export function PromptLabScreen() {
                       className="border-t border-line px-3 py-2"
                       data-testid={`pasangan-${r.id.slice(0, 8)}`}
                     >
-                      <p className="text-label font-medium uppercase text-ink-500">Prompt</p>
+                      <p className="text-label text-ink-500">Prompt</p>
                       <dl className="mt-1 flex flex-col gap-1.5">
                         {KUNCI_BAGIAN.map((k) => (
                           <div key={k}>
@@ -193,11 +184,11 @@ export function PromptLabScreen() {
                           </div>
                         ))}
                       </dl>
-                      <p className="mt-3 text-label font-medium uppercase text-ink-500">Hasil</p>
+                      <p className="mt-3 text-label text-ink-500">Hasil</p>
                       <p className="mt-1 whitespace-pre-wrap text-sm">{r.output ?? ''}</p>
                       <button
                         type="button"
-                        className="mt-3 rounded-ctl border border-line px-3 py-1.5 text-sm hover:bg-line"
+                        className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-ink-900 ring-1 ring-inset ring-ink-900 transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-ink-500 disabled:ring-line"
                         onClick={() => setState((s) => muatDariRiwayat(s, r))}
                         data-testid={`salin-${r.id.slice(0, 8)}`}
                       >
@@ -217,7 +208,7 @@ export function PromptLabScreen() {
 
 function Pesan({ teks }: { teks: string }) {
   return (
-    <div className="mx-auto w-full max-w-sm px-4 py-10 text-center text-sm text-ink-500">
+    <div className="mx-auto w-full max-w-md px-4 py-10 text-center text-sm text-ink-500">
       {teks}
     </div>
   );

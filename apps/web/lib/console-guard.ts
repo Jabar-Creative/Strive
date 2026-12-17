@@ -57,31 +57,27 @@ export const HALAMAN_TERLARANG = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>403, Area konsol, Strive Academy</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: light; }
   * { box-sizing: border-box; margin: 0; }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     min-height: 100svh; display: grid; place-items: center; padding: 24px;
-    background: #ffffff; color: #171717;
-  }
-  @media (prefers-color-scheme: dark) {
-    body { background: #0f0f10; color: #ededed; }
-    a { color: #a5b4fc; }
+    background: #f3f4ef; color: #111311;
   }
   main { max-width: 26rem; text-align: center; }
   .kode {
-    font-size: 3.5rem; font-weight: 700; letter-spacing: -0.04em;
-    color: #4f46e5;
+    font-size: 3.5rem; font-weight: 800; letter-spacing: -0.04em;
+    color: #111311;
   }
   h1 { font-size: 1.25rem; font-weight: 600; margin: 4px 0 12px; }
   p { font-size: 0.95rem; line-height: 1.6; }
-  .sub { color: #6b7280; margin-top: 8px; font-size: 0.875rem; }
+  .sub { color: #53584f; margin-top: 8px; font-size: 0.875rem; }
   a {
-    display: inline-block; margin-top: 20px; padding: 10px 20px;
-    border-radius: 8px; background: #4f46e5; color: #ffffff;
+    display: inline-block; margin-top: 20px; padding: 14px 24px;
+    border-radius: 999px; background: #111311; color: #d7ff3a;
     font-weight: 600; text-decoration: none; font-size: 0.95rem;
   }
-  a:hover { background: #4338ca; }
+  a:hover { background: #2a2d28; }
 </style>
 </head>
 <body>
@@ -92,7 +88,7 @@ export const HALAMAN_TERLARANG = `<!doctype html>
   <strong>superadmin</strong>.</p>
   <p class="sub">Kalau akunmu memang mentor atau superadmin, coba muat ulang
   halaman ini; kalau tetap muncul, keluar lalu masuk kembali.</p>
-  <a href="/hub">Kembali ke Hub</a>
+  <a href="/hub">Kembali ke Beranda</a>
 </main>
 </body>
 </html>`;

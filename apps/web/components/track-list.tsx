@@ -11,6 +11,7 @@ import {
   type TrackSummaryResponse,
 } from '@/lib/api-client';
 import { apiBase } from '@/lib/api-base';
+import { KepalaHalaman, WADAH } from './kepala-halaman';
 
 /**
  * Layar daftar track & progres — L-05 (Dev B), PRD §7 E2 LE-9.
@@ -153,20 +154,26 @@ export function TrackList() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col gap-3 px-4 pb-8 pt-2">
-      <ul className="flex flex-col gap-3">
+    <div className={WADAH}>
+      <KepalaHalaman
+        judul="Belajar"
+        sub="Pilih track, lalu kerjakan satu lesson. Setiap lesson butuh sekitar lima menit."
+      />
+      <ul className="flex max-w-3xl flex-col gap-3">
         {tracks.map((t) => (
           <li key={t.id}>
             <button
               type="button"
               onClick={() => bukaTrack(t.id)}
               aria-expanded={terpilih?.id === t.id}
-              className="w-full rounded-card border border-line bg-background p-4 text-left transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="w-full rounded-card bg-surface ring-1 ring-line p-4 text-left transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-medium">{t.title}</span>
+                <span className="text-lg font-bold">{t.title}</span>
                 {t.category ? (
-                  <span className="font-mono text-label uppercase text-ink-500">{t.category}</span>
+                  <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-semibold text-ink-500">
+                    {t.category}
+                  </span>
                 ) : null}
               </div>
               {t.description ? <p className="mt-1 text-sm text-ink-500">{t.description}</p> : null}
@@ -180,7 +187,7 @@ export function TrackList() {
             {terpilih?.id === t.id ? <DetailTrack detail={terpilih} /> : null}
             {memuatDetail ? <p className="px-1 pt-2 text-sm text-ink-500">Memuat modul…</p> : null}
             {galatDetail ? (
-              <p className="px-1 pt-2 font-mono text-xs text-ink-500">
+              <p className="px-1 pt-2 font-num text-xs text-ink-500">
                 modul gagal dimuat · code: {galatDetail}
               </p>
             ) : null}
@@ -193,10 +200,7 @@ export function TrackList() {
 
 function DetailTrack({ detail }: { detail: TrackDetailResponse }) {
   return (
-    <div
-      className="mt-2 rounded-card border border-dashed border-line p-3"
-      data-testid="detail-track"
-    >
+    <div className="mt-2 rounded-card bg-surface p-4 ring-1 ring-line" data-testid="detail-track">
       <BarProgres
         selesai={detail.progress.completedLessons}
         total={detail.progress.totalLessons}
@@ -205,21 +209,21 @@ function DetailTrack({ detail }: { detail: TrackDetailResponse }) {
       {detail.modules.map((m: ModuleDetailResponse) => (
         <section key={m.id} className="mt-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="text-sm font-medium">{m.title}</h3>
-            <span className="font-mono text-label text-ink-500 tabular-nums">
+            <h3 className="font-semibold">{m.title}</h3>
+            <span className="font-num text-label text-ink-500 tabular-nums">
               {m.progress.completedLessons}/{m.progress.totalLessons}
             </span>
           </div>
-          <ul className="mt-1 flex flex-col gap-1">
+          <ul className="mt-2 flex flex-col gap-2">
             {m.lessons.map((l) => (
               <li key={l.id}>
                 <Link
                   href={`/learn/lesson/${l.id}`}
-                  className="flex min-h-12 items-center justify-between gap-2 rounded-ctl px-3 py-2 text-sm transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="flex min-h-12 items-center justify-between gap-2 rounded-2xl bg-paper px-4 py-3 text-[15px] font-medium transition-colors hover:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className={l.completed ? 'text-ink-500 line-through' : ''}>{l.title}</span>
-                  <span className="font-mono text-label text-ink-500 tabular-nums">
-                    {l.completed ? '✓' : `${Math.round(l.estSeconds / 60)} mnt`}
+                  <span className="font-num text-label text-ink-500 tabular-nums">
+                    {l.completed ? 'Selesai' : `${Math.max(1, Math.round(l.estSeconds / 60))} mnt`}
                   </span>
                 </Link>
               </li>
@@ -243,7 +247,7 @@ function BarProgres({
   return (
     <div className="mt-3 flex items-center gap-2">
       <div
-        className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"
+        className="h-2 flex-1 overflow-hidden rounded-full bg-paper"
         role="progressbar"
         aria-valuenow={persen}
         aria-valuemin={0}
@@ -251,9 +255,9 @@ function BarProgres({
         aria-label={`${selesai} dari ${total} lesson selesai`}
       >
         {/* width dari persen SERVER — bukan dihitung ulang di sini. */}
-        <div className="h-full bg-primary" style={{ width: `${persen}%` }} />
+        <div className="h-full rounded-full bg-brand" style={{ width: `${persen}%` }} />
       </div>
-      <span className="font-mono text-label text-ink-500 tabular-nums" data-testid="progres">
+      <span className="font-num text-label text-ink-500 tabular-nums" data-testid="progres">
         {selesai}/{total}
       </span>
     </div>
@@ -265,7 +269,7 @@ function galatJaringan() {
 }
 
 const KELAS_TOMBOL =
-  'min-h-12 rounded-ctl bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500';
 
 function Pesan({
   judul,
@@ -279,10 +283,10 @@ function Pesan({
   aksi?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-2 px-4 py-16 text-center">
-      <p className="font-medium">{judul}</p>
+    <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2 px-4 py-16 text-center">
+      <h1 className="text-xl font-bold">{judul}</h1>
       <p className="text-sm text-ink-500">{teks}</p>
-      {kode ? <p className="font-mono text-xs text-ink-500">code: {kode}</p> : null}
+      {kode ? <p className="font-num text-xs text-ink-500">code: {kode}</p> : null}
       {aksi ? <div className="mt-2">{aksi}</div> : null}
     </div>
   );

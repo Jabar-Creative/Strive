@@ -2043,18 +2043,28 @@ Satu set token, **dua profil kepadatan**: Student bermain, Console (mentor + sup
 
 Setiap warna aksen dipatok ke **satu makna** dan tidak boleh dipinjam. Ini aturan yang paling sering dilanggar di produk gamified: begitu oranye dipakai untuk tombol biasa, api streak berhenti berarti.
 
+> **Revamp "Saku" — 16 Des 2026, keputusan fatih.** Palet indigo dan tiga
+> font di bawah diganti lewat audit desain (`/mnt/project-files/revamp/audit-and-plan.md`,
+> skor rubrik impeccable sebelum 11/20). `indigo-600` berganti nama jadi `brand`
+> karena nilainya kini hitam; makna tiap token tidak berubah. Aturan "satu warna,
+> satu makna" tetap berlaku: lime hanya untuk sorotan/aktif, oranye hanya streak.
+
 | Token | Terang | Gelap | Makna |
 |---|---|---|---|
-| `indigo-600` | `#4F3DE8` | `#8477FF` | Aksi utama, tautan, fokus. Warna merek. |
-| `flame-500` | `#FF6B35` | `#FF7A45` | **Streak dan hanya streak.** Tidak untuk CTA. |
-| `coin-500` | `#FFC24B` | `#FFC94F` | Strive Coins, hadiah, liga Gold |
-| `mint-500` | `#14B88A` | `#2FCB9C` | Benar, selesai, tervalidasi |
-| `rose-500` | `#E5484D` | `#F26B70` | Salah, gagal, destruktif |
-| `ink-900` | `#14122B` | `#F0EDFF` | Teks utama (netral berbias indigo) |
-| `ink-500` | `#7C74A3` | `#8A82B4` | Teks sekunder, label |
-| `paper` | `#FBFAFE` | `#0D0B1A` | Latar aplikasi |
-| `surface` | `#FFFFFF` | `#161231` | Latar kartu |
-| `line` | `#E4E0F3` | `#2A2452` | Garis pemisah |
+| `brand` (dulu `indigo-600`) | `#111311` | `#D7FF3A` | Aksi utama, tautan, fokus. Warna merek. |
+| `lime-300` | `#D7FF3A` | `#D7FF3A` | Sorotan: tab aktif, teks di atas tombol hitam. Bukan teks di atas terang. |
+| `flame-500` | `#FF6A2B` | `#FF7A45` | **Streak dan hanya streak.** Tidak untuk CTA. |
+| `flame-600` | `#B3401A` | `#FF9A6E` | Teks bernada streak/peringatan (4,5:1+) |
+| `coin-500` | `#F2B705` | `#FFC94F` | Strive Coins: ikon dan latar |
+| `coin-700` | `#7A5C00` | `#FFD77A` | Strive Coins sebagai teks |
+| `mint-500` | `#15703D` | `#4FD18B` | Benar, selesai, tervalidasi |
+| `rose-500` | `#C62A2A` | `#FF7B7B` | Salah, gagal, destruktif |
+| `ink-900` | `#111311` | `#F1F2EC` | Teks utama |
+| `ink-500` | `#53584F` | `#A9AEA2` | Teks sekunder, label (6,6:1 di atas `paper`; dulu 4,14:1) |
+| `paper` | `#F3F4EF` | `#111311` | Latar aplikasi |
+| `surface` | `#FFFFFF` | `#1B1D1A` | Latar kartu |
+| `line` | `#E2E4DC` | `#2C2F2A` | Garis pemisah |
+| `line-strong` | `#8A8F84` | `#6B7066` | Garis kontrol (input), 3:1 |
 
 > **Mode gelap bukan inversi.** Setiap token punya nilai gelap yang ditulis terpisah. Uji kontras setiap aksen di kedua latar sebelum token dikunci. Kontras teks utama minimal **4,5:1**.
 
@@ -2062,24 +2072,26 @@ Setiap warna aksen dipatok ke **satu makna** dan tidak boleh dipinjam. Ini atura
 
 | Peran | Font | Ukuran | Bobot |
 |---|---|---|---|
-| Display | Bricolage Grotesque | 40px | 800 |
-| Judul | Bricolage Grotesque | 24px | 700 |
-| Body | Plus Jakarta Sans | 15px | 400 |
-| Caption | Plus Jakarta Sans | 13px | 500 |
-| Label | JetBrains Mono | 11px, `letter-spacing: .1em`, uppercase | 500 |
-| Data/angka | JetBrains Mono, `tabular-nums` | 14px | 400 |
+| Display | Onest | 44px, `letter-spacing: -.02em` | 800 |
+| Judul | Onest | 24px | 700 |
+| Body | Onest | 15px | 400 |
+| Caption | Onest | 13px | 500 |
+| Label | Onest | 13px, huruf biasa (bukan kapital) | 600 |
+| Data/angka | Onest, `tabular-nums` (kelas `font-num`) | 14px | 500 |
 
-**Plus Jakarta Sans** dipilih karena tinggi x-nya besar (terbaca di kartu kecil) dan menangani diakritik Indonesia dengan benar.
+**Revamp "Saku" (16 Des 2026):** satu keluarga font, Onest, menggantikan
+Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono. Label mono huruf
+kapital dibuang karena dipakai sebagai hiasan di hampir setiap layar (audit desain).
 
 ### 14.3 Spacing, radius, gerak
 
 | Token | Nilai | Profil Student | Profil Console |
 |---|---|---|---|
 | Basis spacing | 4px | skala 4·8·12·16·24·32·48 | sama, padding kartu −1 langkah |
-| `--r-card` | | 18px — lembut, mengundang swipe | 8px — padat, mudah dipindai |
+| `--r-card` | | 24px — lembut, mengundang swipe (revamp; dulu 18px) | 8px — padat, mudah dipindai |
 | `--r-ctl` | | 999px (pill) | 6px |
-| `--t-base` | | 320 ms `cubic-bezier(.34,1.56,.64,1)` | 160 ms `ease-out` |
-| `--t-cel` | | 640 ms — confetti koin, api streak | tidak ada |
+| `--t-base` | | 240 ms `cubic-bezier(.22,1,.36,1)` (revamp; easing memantul dibuang) | 160 ms `ease-out` |
+| `--t-cel` | | 480 ms — confetti koin, api streak | tidak ada |
 | Maskot | | toast kontekstual, maks 3/hari | tidak pernah tampil |
 | Bayangan | | hanya pada kartu yang bisa di-swipe | hanya pada popover & menu |
 

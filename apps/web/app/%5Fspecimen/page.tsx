@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const COLOR_TOKEN_NAMES = Object.keys(colorTokens) as ColorTokenName[];
 const TYPOGRAPHY_ROLE_NAMES = Object.keys(typographyTokens) as Array<keyof typeof typographyTokens>;
 const ACCENT_TOKEN_NAMES: ColorTokenName[] = [
-  'indigo-600',
+  'brand',
   'flame-500',
   'coin-500',
   'mint-500',
@@ -92,7 +92,7 @@ export default function SpecimenPage() {
   return (
     <main className="mx-auto max-w-4xl space-y-12 px-6 py-12">
       <header>
-        <p className="font-mono text-label uppercase text-ink-500">/_specimen · item F-06</p>
+        <p className="text-label text-ink-500">/_specimen · item F-06</p>
         <h1 className="mt-2 font-display text-display text-ink-900">Design tokens</h1>
         <p className="mt-4 text-body text-ink-500">
           Halaman internal untuk membuktikan token warna, tipografi, radius, dan durasi dari{' '}
@@ -118,14 +118,12 @@ export default function SpecimenPage() {
             <tbody>
               {COLOR_TOKEN_NAMES.map((name) => (
                 <tr key={name} className="border-b border-line/60">
-                  <td className="py-2 pr-4 font-mono text-data">{name}</td>
+                  <td className="py-2 pr-4 font-num text-data">{name}</td>
                   <td className="py-2 pr-4 text-ink-500">{colorTokens[name].meaning}</td>
-                  <td className="py-2 pr-4 font-mono text-data tabular-nums">
+                  <td className="py-2 pr-4 font-num text-data tabular-nums">
                     {colorTokens[name].light}
                   </td>
-                  <td className="py-2 font-mono text-data tabular-nums">
-                    {colorTokens[name].dark}
-                  </td>
+                  <td className="py-2 font-num text-data tabular-nums">{colorTokens[name].dark}</td>
                 </tr>
               ))}
             </tbody>
@@ -164,10 +162,10 @@ export default function SpecimenPage() {
                 ].filter(Boolean);
                 return (
                   <tr key={role} className="border-b border-line/60">
-                    <td className="py-2 pr-4 font-mono text-data">{role}</td>
+                    <td className="py-2 pr-4 font-num text-data">{role}</td>
                     <td className="py-2 pr-4 text-ink-500">{spec.fontFamily}</td>
-                    <td className="py-2 pr-4 font-mono text-data tabular-nums">{spec.sizePx}px</td>
-                    <td className="py-2 pr-4 font-mono text-data tabular-nums">{spec.weight}</td>
+                    <td className="py-2 pr-4 font-num text-data tabular-nums">{spec.sizePx}px</td>
+                    <td className="py-2 pr-4 font-num text-data tabular-nums">{spec.weight}</td>
                     <td className="py-2 text-ink-500">
                       {notes.length > 0 ? notes.join(', ') : '—'}
                     </td>
@@ -198,38 +196,38 @@ export default function SpecimenPage() {
             </thead>
             <tbody>
               <tr className="border-b border-line/60">
-                <td className="py-2 pr-4 font-mono text-data">--r-card</td>
-                <td className="py-2 pr-4 font-mono text-data tabular-nums">
+                <td className="py-2 pr-4 font-num text-data">--r-card</td>
+                <td className="py-2 pr-4 font-num text-data tabular-nums">
                   {densityProfiles.student.radiusCardPx}px
                 </td>
-                <td className="py-2 font-mono text-data tabular-nums">
+                <td className="py-2 font-num text-data tabular-nums">
                   {densityProfiles.console.radiusCardPx}px
                 </td>
               </tr>
               <tr className="border-b border-line/60">
-                <td className="py-2 pr-4 font-mono text-data">--r-ctl</td>
-                <td className="py-2 pr-4 font-mono text-data tabular-nums">
+                <td className="py-2 pr-4 font-num text-data">--r-ctl</td>
+                <td className="py-2 pr-4 font-num text-data tabular-nums">
                   {densityProfiles.student.radiusCtlPx}px
                 </td>
-                <td className="py-2 font-mono text-data tabular-nums">
+                <td className="py-2 font-num text-data tabular-nums">
                   {densityProfiles.console.radiusCtlPx}px
                 </td>
               </tr>
               <tr className="border-b border-line/60">
-                <td className="py-2 pr-4 font-mono text-data">--t-base</td>
-                <td className="py-2 pr-4 font-mono text-data tabular-nums">
+                <td className="py-2 pr-4 font-num text-data">--t-base</td>
+                <td className="py-2 pr-4 font-num text-data tabular-nums">
                   {densityProfiles.student.tBaseMs}ms {densityProfiles.student.tBaseEasing}
                 </td>
-                <td className="py-2 font-mono text-data tabular-nums">
+                <td className="py-2 font-num text-data tabular-nums">
                   {densityProfiles.console.tBaseMs}ms {densityProfiles.console.tBaseEasing}
                 </td>
               </tr>
               <tr className="border-b border-line/60">
-                <td className="py-2 pr-4 font-mono text-data">--t-cel</td>
-                <td className="py-2 pr-4 font-mono text-data tabular-nums">
+                <td className="py-2 pr-4 font-num text-data">--t-cel</td>
+                <td className="py-2 pr-4 font-num text-data tabular-nums">
                   {densityProfiles.student.tCelMs}ms
                 </td>
-                <td className="py-2 font-mono text-data tabular-nums">tidak ada</td>
+                <td className="py-2 font-num text-data tabular-nums">tidak ada</td>
               </tr>
             </tbody>
           </table>
@@ -251,7 +249,7 @@ export default function SpecimenPage() {
           aria-labelledby="finding-heading"
           className="rounded-card border border-rose-500/40 bg-rose-500/5 p-4"
         >
-          <h2 id="finding-heading" className="font-mono text-label uppercase text-rose-500">
+          <h2 id="finding-heading" className="text-label text-rose-500">
             Temuan — bukan bug implementasi
           </h2>
           <p className="mt-2 text-body text-ink-900">

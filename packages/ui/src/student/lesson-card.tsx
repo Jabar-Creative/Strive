@@ -2,7 +2,7 @@ import * as React from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { Button } from '../primitives/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '../primitives/card';
+import { Card, CardContent, CardFooter, CardHeader } from '../primitives/card';
 
 export type LessonCardVariant = 'multiple_choice' | 'swipe_binary';
 
@@ -57,15 +57,18 @@ export function LessonCard({
   className,
 }: LessonCardProps) {
   return (
-    <Card className={cn('rounded-card shadow-md', className)}>
-      <CardHeader>
-        <p className="font-mono text-label uppercase text-ink-500">
-          {variant === 'multiple_choice' ? 'Pilihan ganda' : 'Swipe benar/salah'}
+    // Revamp "Saku": pertanyaan adalah judulnya (besar), jenis kartu dan
+    // petunjuk turun jadi satu baris kecil di atasnya.
+    <Card className={cn('rounded-card border-0 shadow-none ring-1 ring-line', className)}>
+      <CardHeader className="space-y-2 pb-4">
+        <p className="text-sm font-semibold text-ink-500">
+          {variant === 'multiple_choice' ? 'Pilihan ganda' : 'Benar atau salah'} · {title}
         </p>
-        <CardTitle>{title}</CardTitle>
+        {/* h2, bukan CardTitle (h3): layar lesson punya h1 judul lesson,
+            jadi pertanyaan adalah tingkat berikutnya (impeccable: skipped-heading). */}
+        <h2 className="text-[22px] font-bold leading-snug tracking-tight text-ink-900">{prompt}</h2>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-body text-ink-900">{prompt}</p>
         {variant === 'multiple_choice' ? children : null}
       </CardContent>
       {variant === 'swipe_binary' ? (

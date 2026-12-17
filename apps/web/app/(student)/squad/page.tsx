@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ReviewQueueScreen } from '@/components/review-queue-screen';
+import { KepalaHalaman, WADAH } from '@/components/kepala-halaman';
 import { SquadScreen } from '@/components/squad-screen';
 
 export const metadata: Metadata = { title: 'Squad' };
@@ -12,9 +13,15 @@ export const metadata: Metadata = { title: 'Squad' };
  */
 export default function Page() {
   return (
-    <>
-      <SquadScreen />
-      <ReviewQueueScreen />
-    </>
+    <div className={WADAH}>
+      <KepalaHalaman
+        judul="Squad"
+        sub="Bersaing poin mingguan dengan 8 sampai 12 orang, dan bantu menilai tugas sesama."
+      />
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <SquadScreen />
+        <ReviewQueueScreen />
+      </div>
+    </div>
   );
 }

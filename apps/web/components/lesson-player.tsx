@@ -15,6 +15,7 @@ import {
 } from '@/lib/api-client';
 import { answerCard, attemptPayload, startPlayer, type PlayerState } from '@/lib/lesson-player';
 import { apiBase } from '@/lib/api-base';
+import { Ikon } from './ikon';
 
 /**
  * Pemain lesson bite-sized — L-04 (Dev B), PRD §7 E2 + §14.
@@ -186,26 +187,32 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
 
   return (
     <div
-      className="mx-auto flex w-full max-w-sm flex-col gap-4 px-4 pb-8 pt-4"
+      className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pb-8 pt-5 lg:pt-10"
       data-reduced-motion={reduksi ? 'ya' : 'tidak'}
     >
-      <header className="flex items-center justify-between">
-        <p className="font-mono text-label uppercase text-ink-500">{lesson.title}</p>
-        <p className="font-mono text-label text-ink-500 tabular-nums">
-          {Math.min(player.cardIndex + 1, lesson.cards.length)}/{lesson.cards.length}
+      <header className="flex items-center gap-3">
+        <Link
+          href="/learn"
+          aria-label="Tutup lesson, kembali ke Belajar"
+          className="grid size-11 shrink-0 place-items-center rounded-full text-ink-500 hover:bg-surface hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <Ikon nama="silang" />
+        </Link>
+        <div aria-hidden="true" className="flex flex-1 gap-1.5">
+          {lesson.cards.map((c, i) => (
+            <span
+              key={c.id}
+              className={
+                'h-2.5 flex-1 rounded-full ' + (i < player.cardIndex ? 'bg-brand' : 'bg-line')
+              }
+            />
+          ))}
+        </div>
+        <p className="font-num text-sm font-semibold text-ink-500">
+          {Math.min(player.cardIndex + 1, lesson.cards.length)} dari {lesson.cards.length}
         </p>
       </header>
-
-      <div aria-hidden="true" className="flex gap-1.5">
-        {lesson.cards.map((c, i) => (
-          <span
-            key={c.id}
-            className={
-              'h-1.5 flex-1 rounded-full ' + (i < player.cardIndex ? 'bg-primary' : 'bg-line')
-            }
-          />
-        ))}
-      </div>
+      <h1 className="text-lg font-bold text-ink-900">{lesson.title}</h1>
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -238,15 +245,21 @@ function KartuPilihan({
 }) {
   return (
     <LessonCard variant="multiple_choice" title="Pilih satu" prompt={kartu.prompt}>
-      <div className="flex flex-col gap-2">
-        {kartu.content.options.map((opsi) => (
+      <div className="flex flex-col gap-2.5">
+        {kartu.content.options.map((opsi, i) => (
           <button
             key={opsi.id}
             type="button"
             onClick={() => onJawab(opsi.id)}
             data-testid="opsi-kartu"
-            className="min-h-12 w-full rounded-card border border-line bg-background px-4 py-3 text-left text-body transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-left text-[15px] font-medium ring-1 ring-inset ring-line-strong transition-colors hover:bg-paper hover:ring-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
+            <span
+              aria-hidden="true"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-sm font-bold text-ink-500"
+            >
+              {String.fromCharCode(65 + i)}
+            </span>
             {opsi.text}
           </button>
         ))}
@@ -321,16 +334,20 @@ function HasilAttempt({
   }, [lesson.cards]);
 
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col gap-4 px-4 pb-8 pt-4">
-      <header className="text-center">
-        <p className="font-mono text-label uppercase text-ink-500">Hasil</p>
-        <p className="text-title tabular-nums" data-testid="skor">
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pb-8 pt-5 lg:pt-10">
+      <header className="rounded-card bg-brand p-6 text-center text-paper">
+        <h1 className="text-lg font-semibold text-paper/80">Hasil {lesson.title}</h1>
+        <p className="mt-2 font-num text-6xl font-extrabold tracking-tight" data-testid="skor">
           {hasil.score}
-          <span className="text-body text-ink-500">/100</span>
+          <span className="text-2xl font-bold text-paper/60">/100</span>
+        </p>
+        <p className="mt-1 text-sm text-paper/80">
+          {hasil.feedback.filter((f) => f.correct).length} dari {hasil.feedback.length} jawaban
+          benar
         </p>
         {hasil.rewarded ? (
           <motion.p
-            className="text-body font-medium"
+            className="mt-4 inline-flex rounded-full bg-lime-300 px-4 py-1.5 font-num text-sm font-bold text-brand"
             initial={reduksi ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduksi ? 0 : T_CEL }}
@@ -338,8 +355,8 @@ function HasilAttempt({
             +{hasil.coins} koin · +{hasil.points} poin
           </motion.p>
         ) : (
-          <p className="text-sm text-ink-500">
-            Latihan ulang — lesson ini sudah dihargai hari ini, tanpa koin baru.
+          <p className="mt-4 text-sm text-paper/80">
+            Latihan ulang. Lesson ini sudah memberi koin hari ini, jadi tidak ada koin baru.
           </p>
         )}
       </header>
@@ -348,35 +365,45 @@ function HasilAttempt({
         {hasil.feedback.map((f) => (
           <li
             key={f.card_id}
-            className="rounded-card border border-line bg-background p-3 text-sm"
+            className="flex gap-3 rounded-2xl bg-surface p-4 text-sm ring-1 ring-line"
             data-testid="feedback-kartu"
           >
-            <p className="font-medium">
-              {f.correct ? 'Benar' : 'Salah'} — {promptById.get(f.card_id) ?? 'Kartu'}
-            </p>
-            <p className="text-ink-500">{f.why}</p>
+            <span
+              className={`grid size-7 shrink-0 place-items-center rounded-full ${
+                f.correct ? 'bg-mint-500 text-white' : 'bg-rose-500 text-white'
+              }`}
+            >
+              <Ikon nama={f.correct ? 'centang' : 'silang'} className="size-4" />
+            </span>
+            <div>
+              <p className="font-semibold">
+                <span className="sr-only">{f.correct ? 'Benar: ' : 'Salah: '}</span>
+                {promptById.get(f.card_id) ?? 'Kartu'}
+              </p>
+              <p className="mt-1 text-ink-500">{f.why}</p>
+            </div>
           </li>
         ))}
       </ul>
 
       <p className="text-center text-sm text-ink-500">
         Streak {hasil.streak.current} hari{hasil.streak.is_new_record ? ' (rekor baru)' : ''} ·
-        quest {hasil.quest.done_tasks}/{hasil.quest.target_tasks}
+        quest {hasil.quest.done_tasks} dari {hasil.quest.target_tasks}
       </p>
 
       <div className="flex flex-col gap-2">
         <button
           type="button"
           onClick={onUlang}
-          className="min-h-12 rounded-ctl bg-primary px-4 font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Ulangi latihan
         </button>
         <Link
-          className="min-h-12 rounded-ctl border border-line px-4 py-3 text-center text-body hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-surface px-6 font-semibold ring-1 ring-inset ring-ink-900 hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           href="/hub"
         >
-          Kembali ke Hub
+          Kembali ke Beranda
         </Link>
       </div>
     </div>
@@ -396,10 +423,10 @@ function PesanKosong({
   aksi?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-2 px-4 py-16 text-center">
-      <p className="font-medium">{judul}</p>
+    <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2 px-4 py-16 text-center">
+      <h1 className="text-xl font-bold">{judul}</h1>
       <p className="text-sm text-ink-500">{teks}</p>
-      {kode ? <p className="font-mono text-xs text-ink-500">code: {kode}</p> : null}
+      {kode ? <p className="font-num text-xs text-ink-500">code: {kode}</p> : null}
       {aksi ? <div className="mt-2">{aksi}</div> : null}
     </div>
   );
@@ -410,7 +437,7 @@ function TombolSekunder({ onClick, children }: { onClick: () => void; children: 
     <button
       type="button"
       onClick={onClick}
-      className="min-h-12 rounded-ctl bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
     >
       {children}
     </button>

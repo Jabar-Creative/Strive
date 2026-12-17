@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { apiBase } from '@/lib/api-base';
 import { ApiError, createApiClient } from '@/lib/api-client';
+import { KepalaHalaman, WADAH_SEMPIT } from './kepala-halaman';
 import {
   ASPEK_STATEMENT,
   JUMLAH_JAWABAN,
@@ -205,13 +206,16 @@ export function MasteryScreen() {
   const sesiStatement = sesi?.kind === 'statement' ? sesi : null;
 
   return (
-    <section className="mx-auto max-w-2xl space-y-4 p-4" data-testid="mastery">
-      <header>
-        <h1 className="font-display text-2xl font-bold">Mastery Track</h1>
-        <p className="text-sm text-ink-500">Latihan wawancara dan personal statement beasiswa.</p>
-      </header>
+    <section className={WADAH_SEMPIT} data-testid="mastery">
+      <KepalaHalaman
+        judul="Mastery"
+        sub="Latihan wawancara dan umpan balik personal statement untuk beasiswa."
+      />
 
-      <div className="flex gap-2" role="tablist">
+      <div
+        className="inline-flex gap-1 self-start rounded-full bg-surface p-1 ring-1 ring-line"
+        role="tablist"
+      >
         {(['wawancara', 'statement'] as const).map((t) => (
           <button
             key={t}
@@ -219,8 +223,8 @@ export function MasteryScreen() {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={`rounded-ctl border border-line px-3 py-1.5 text-sm ${
-              tab === t ? 'bg-foreground text-background' : ''
+            className={`min-h-11 rounded-full px-5 text-sm font-semibold ${
+              tab === t ? 'bg-brand text-lime-300' : 'text-ink-500 hover:text-ink-900'
             }`}
             data-testid={`tab-${t}`}
           >
@@ -250,7 +254,7 @@ export function MasteryScreen() {
       )}
 
       {tab === 'wawancara' ? (
-        <div className="space-y-3 rounded-card border border-line p-4">
+        <div className="space-y-3 rounded-card bg-surface p-5 ring-1 ring-line">
           {!sesiWawancara ? (
             <>
               <p className="text-sm">
@@ -261,7 +265,7 @@ export function MasteryScreen() {
                 type="button"
                 disabled={sibuk}
                 onClick={() => void mulaiWawancara()}
-                className="rounded-ctl bg-foreground px-4 py-2 text-sm font-medium text-background disabled:opacity-50"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
                 data-testid="mulai-wawancara"
               >
                 Mulai sesi
@@ -300,7 +304,7 @@ export function MasteryScreen() {
                     type="button"
                     disabled={sibuk}
                     onClick={kirimJawaban}
-                    className="rounded-ctl bg-foreground px-4 py-2 text-sm font-medium text-background disabled:opacity-50"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
                     data-testid="kirim-jawaban"
                   >
                     {sesiWawancara.status === 'failed' ? 'Kirim ulang' : 'Kirim untuk feedback'}
@@ -323,7 +327,7 @@ export function MasteryScreen() {
           )}
         </div>
       ) : (
-        <div className="space-y-3 rounded-card border border-line p-4">
+        <div className="space-y-3 rounded-card bg-surface p-5 ring-1 ring-line">
           {sesiStatement ? (
             <>
               <p className="text-xs text-ink-500">
@@ -365,7 +369,7 @@ export function MasteryScreen() {
                 type="button"
                 disabled={sibuk}
                 onClick={kirimStatement}
-                className="rounded-ctl bg-foreground px-4 py-2 text-sm font-medium text-background disabled:opacity-50"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
                 data-testid="kirim-statement"
               >
                 Minta review
@@ -377,7 +381,7 @@ export function MasteryScreen() {
       )}
 
       {galat ? (
-        <p className="text-sm text-red-600" role="alert" data-testid="mastery-galat">
+        <p className="text-sm text-rose-500" role="alert" data-testid="mastery-galat">
           {galat}{' '}
           {kodeGalat === 'INSUFFICIENT_COINS' ? (
             <Link href="/wallet" className="underline">
@@ -427,7 +431,7 @@ export function MasteryScreen() {
 /** MT-5: setiap feedback berlabel saran — ditampilkan, bukan disembunyikan di FAQ. */
 function LabelSaran() {
   return (
-    <p className="text-xs font-medium text-amber-700 dark:text-amber-300" data-testid="label-saran">
+    <p className="text-xs font-medium text-flame-600" data-testid="label-saran">
       Saran, bukan penilaian resmi.
     </p>
   );

@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 
 import { Button } from '@strive/ui';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@strive/ui';
+import { Card, CardContent, CardDescription, CardHeader } from '@strive/ui';
 
 import { authClient } from '@/lib/auth-client';
 
@@ -60,7 +60,9 @@ function IsiVerifikasi() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl">Verifikasi email</CardTitle>
+        <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+          Verifikasi email
+        </h1>
         <CardDescription>
           Verifikasi membuka top-up Strive Coins. Belajar dan streak tetap bisa tanpa verifikasi.
         </CardDescription>
@@ -81,7 +83,7 @@ function IsiVerifikasi() {
 
         {status === 'gagal' && (
           <p
-            className="rounded-ctl border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+            className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
             role="alert"
           >
             Tautan tidak valid atau sudah kedaluwarsa.
@@ -113,7 +115,7 @@ function IsiVerifikasi() {
 
 export default function VerifyPage() {
   return (
-    <section className="mx-auto w-full max-w-sm px-6 py-12">
+    <section className="mx-auto w-full max-w-md px-4 py-8 sm:py-14">
       <Suspense fallback={null}>
         <IsiVerifikasi />
       </Suspense>

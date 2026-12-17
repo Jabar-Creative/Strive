@@ -34,7 +34,7 @@ const pillVariants = cva(
     variants: {
       tone: {
         neutral: 'border border-line bg-surface',
-        brand: 'border border-transparent bg-indigo-600/10',
+        brand: 'border border-transparent bg-brand/10',
         success: 'border border-mint-500/30 bg-mint-500/15',
         danger: 'border border-rose-500/30 bg-rose-500/15',
       },

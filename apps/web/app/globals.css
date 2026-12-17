@@ -3,6 +3,13 @@
 @tailwind utilities;
 
 /*
+ * REVAMP "SAKU" (16 Des 2026): nilai token di bawah diganti dari palet
+ * indigo PRD §14.1 ke hitam + lime atas keputusan fatih. `indigo-600`
+ * diganti nama jadi `brand` (aksi utama), `ink-500` digelapkan ke
+ * 6,6:1, dan `--input` kini memakai `line-strong` (3:1). Komentar
+ * pemetaan di bawah masih menjelaskan STRUKTUR slot dengan benar;
+ * angka kontras lama di dalamnya tidak berlaku lagi.
+ *
  * Slot semantik shadcn/ui dipetakan ke token Strive — item F-07 (Dev B),
  * docs/PRD.md §14.1. Sebelumnya nilai default shadcn (slate, HSL literal)
  * dibiarkan sengaja sampai keputusan warna varian komponen diambil di sesi
@@ -70,8 +77,8 @@
     --card-foreground: var(--color-ink-900);
     --popover: var(--color-surface);
     --popover-foreground: var(--color-ink-900);
-    --primary: var(--color-indigo-600);
-    --primary-foreground: var(--color-paper);
+    --primary: var(--color-brand);
+    --primary-foreground: var(--color-lime-300);
     --secondary: var(--color-surface);
     --secondary-foreground: var(--color-ink-900);
     --muted: var(--color-surface);
@@ -79,14 +86,14 @@
     --accent: var(--color-line);
     --accent-foreground: var(--color-ink-900);
     /* Dipatok, TIDAK ikut ganti nilai di .dark — lihat penjelasan panjang di atas. */
-    --ink-on-accent: #14122b;
+    --ink-on-accent: #ffffff;
     --destructive: var(--color-rose-500);
     --destructive-foreground: var(--ink-on-accent);
     --success: var(--color-mint-500);
     --success-foreground: var(--ink-on-accent);
     --border: var(--color-line);
-    --input: var(--color-line);
-    --ring: var(--color-indigo-600);
+    --input: var(--color-line-strong);
+    --ring: var(--color-brand);
     --radius: 0.5rem;
   }
 
@@ -105,8 +112,8 @@
     --card-foreground: var(--color-ink-900);
     --popover: var(--color-surface);
     --popover-foreground: var(--color-ink-900);
-    --primary: var(--color-indigo-600);
-    --primary-foreground: var(--color-paper);
+    --primary: var(--color-brand);
+    --primary-foreground: #111311;
     --secondary: var(--color-surface);
     --secondary-foreground: var(--color-ink-900);
     --muted: var(--color-surface);
@@ -118,8 +125,8 @@
     --success: var(--color-mint-500);
     --success-foreground: var(--ink-on-accent);
     --border: var(--color-line);
-    --input: var(--color-line);
-    --ring: var(--color-indigo-600);
+    --input: var(--color-line-strong);
+    --ring: var(--color-brand);
   }
 
   /*
@@ -138,29 +145,41 @@
    * (blok ini) hanya menyediakan tokennya; F-07 yang memasangnya ke slot.
    */
   :root {
-    --color-indigo-600: #4f3de8;
-    --color-flame-500: #ff6b35;
-    --color-coin-500: #ffc24b;
-    --color-mint-500: #14b88a;
-    --color-rose-500: #e5484d;
-    --color-ink-900: #14122b;
-    --color-ink-500: #7c74a3;
-    --color-paper: #fbfafe;
+    /* Revamp arah "Saku" (16 Des 2026, keputusan fatih: token PRD §14.1
+       boleh diubah). Hitam = aksi utama, lime = sorotan/aktif, oranye =
+       streak saja. Setiap warna teks di sini >= 4.5:1 di atas paper DAN
+       surface; garis kontrol (--color-line-strong) >= 3:1 (WCAG 1.4.11). */
+    --color-brand: #111311;
+    --color-lime-300: #d7ff3a;
+    --color-flame-500: #ff6a2b;
+    --color-flame-600: #b3401a;
+    --color-coin-500: #f2b705;
+    --color-coin-700: #7a5c00;
+    --color-mint-500: #15703d;
+    --color-rose-500: #c62a2a;
+    --color-ink-900: #111311;
+    --color-ink-500: #53584f;
+    --color-paper: #f3f4ef;
     --color-surface: #ffffff;
-    --color-line: #e4e0f3;
+    --color-line: #e2e4dc;
+    --color-line-strong: #8a8f84;
   }
 
   .dark {
-    --color-indigo-600: #8477ff;
+    --color-brand: #d7ff3a;
+    --color-lime-300: #d7ff3a;
     --color-flame-500: #ff7a45;
+    --color-flame-600: #ff9a6e;
     --color-coin-500: #ffc94f;
-    --color-mint-500: #2fcb9c;
-    --color-rose-500: #f26b70;
-    --color-ink-900: #f0edff;
-    --color-ink-500: #8a82b4;
-    --color-paper: #0d0b1a;
-    --color-surface: #161231;
-    --color-line: #2a2452;
+    --color-coin-700: #ffd77a;
+    --color-mint-500: #4fd18b;
+    --color-rose-500: #ff7b7b;
+    --color-ink-900: #f1f2ec;
+    --color-ink-500: #a9aea2;
+    --color-paper: #111311;
+    --color-surface: #1b1d1a;
+    --color-line: #2c2f2a;
+    --color-line-strong: #6b7066;
   }
 
   /*
@@ -183,12 +202,12 @@
    * tidak bisa menerima shorthand gabungan.
    */
   :root {
-    --r-card: 18px;
+    --r-card: 24px;
     --r-ctl: 999px;
-    --t-base-duration: 320ms;
-    --t-base-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --t-base-duration: 240ms;
+    --t-base-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --t-base: var(--t-base-duration) var(--t-base-ease);
-    --t-cel-duration: 640ms;
+    --t-cel-duration: 480ms;
     --t-cel: var(--t-cel-duration) var(--t-base-ease);
   }
 
@@ -216,6 +235,11 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Revamp "Saku": placeholder bawaan browser (#9ca3af) hanya 2,5:1. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-ink-500);
+  }
 }
 
 /*
@@ -225,6 +249,14 @@
  * seluruh halaman. Framer Motion TIDAK otomatis ikut aturan ini — komponen
  * yang memakainya (F-07) wajib memanggil `useReducedMotion()` sendiri.
  */
+/* Angka (saldo, skor, poin) — revamp "Saku": font body dengan angka
+   tabular, pengganti JetBrains Mono. */
+@layer utilities {
+  .font-num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --t-base-duration: 0ms;

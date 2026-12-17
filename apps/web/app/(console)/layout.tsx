@@ -16,7 +16,7 @@ const LINKS = [
  */
 export default function ConsoleLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main data-density="console">
+    <main id="konten" data-density="console">
       <Nav links={LINKS} />
       {children}
     </main>

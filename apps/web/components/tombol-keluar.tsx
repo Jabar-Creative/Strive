@@ -36,7 +36,7 @@ export function TombolKeluar() {
       type="button"
       onClick={tekan}
       disabled={keluar}
-      className="text-sm text-muted-foreground hover:text-foreground disabled:opacity-50"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink-500 hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
       data-testid="tombol-keluar"
     >
       {keluar ? 'Keluar…' : 'Keluar'}

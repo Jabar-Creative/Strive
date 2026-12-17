@@ -13,27 +13,28 @@ import { cn } from '../lib/utils';
  * per profil kepadatan, bukan nilai tetap).
  */
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-ctl text-sm font-medium ring-offset-background transition-colors duration-base ease-base disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-ctl text-[15px] font-semibold ring-offset-background transition-colors duration-base ease-base disabled:pointer-events-none disabled:bg-line disabled:text-ink-500 disabled:ring-0 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        default: 'bg-primary text-primary-foreground hover:bg-primary/85',
         // `border-line` ditambah eksplisit: token Strive tidak punya warna
         // "abu-abu netral" khusus, jadi `secondary` (surface) tanpa garis
         // nyaris tidak kelihatan di atas latar `paper` mode terang (keduanya
         // hampir putih). Ini bukan bagian dari template shadcn standar.
-        secondary:
-          'border border-line bg-secondary text-secondary-foreground hover:bg-secondary/80',
+        // Revamp "Saku": tombol kedua = garis hitam tipis di atas putih.
+        secondary: 'bg-surface text-ink-900 ring-1 ring-inset ring-ink-900 hover:bg-paper',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-        outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
+        outline: 'bg-surface ring-1 ring-inset ring-line-strong hover:bg-paper',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-10 px-4 py-2',
-        sm: 'h-9 px-3',
-        lg: 'h-11 px-8',
-        icon: 'h-10 w-10',
+        // Revamp "Saku": target sentuh >= 44px di semua ukuran.
+        default: 'h-12 px-6',
+        sm: 'h-11 px-4',
+        lg: 'h-12 px-8',
+        icon: 'h-11 w-11',
       },
     },
     defaultVariants: {

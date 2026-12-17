@@ -32,24 +32,36 @@ export interface ColorToken {
 }
 
 export const colorTokens = {
-  'indigo-600': {
-    light: '#4F3DE8',
-    dark: '#8477FF',
-    meaning: 'Aksi utama, tautan, fokus. Warna merek.',
+  brand: {
+    light: '#111311',
+    dark: '#D7FF3A',
+    meaning: 'Aksi utama, tautan, fokus. Warna merek (revamp Saku).',
+  },
+  'lime-300': {
+    light: '#D7FF3A',
+    dark: '#D7FF3A',
+    meaning: 'Sorotan: tab aktif, teks di atas tombol hitam, hari streak.',
   },
   'flame-500': {
-    light: '#FF6B35',
+    light: '#FF6A2B',
     dark: '#FF7A45',
     meaning: 'Streak dan HANYA streak. Tidak untuk CTA.',
   },
-  'coin-500': { light: '#FFC24B', dark: '#FFC94F', meaning: 'Strive Coins, hadiah, liga Gold.' },
-  'mint-500': { light: '#14B88A', dark: '#2FCB9C', meaning: 'Benar, selesai, tervalidasi.' },
-  'rose-500': { light: '#E5484D', dark: '#F26B70', meaning: 'Salah, gagal, destruktif.' },
-  'ink-900': { light: '#14122B', dark: '#F0EDFF', meaning: 'Teks utama (netral berbias indigo).' },
-  'ink-500': { light: '#7C74A3', dark: '#8A82B4', meaning: 'Teks sekunder, label.' },
-  paper: { light: '#FBFAFE', dark: '#0D0B1A', meaning: 'Latar aplikasi.' },
-  surface: { light: '#FFFFFF', dark: '#161231', meaning: 'Latar kartu.' },
-  line: { light: '#E4E0F3', dark: '#2A2452', meaning: 'Garis pemisah.' },
+  'flame-600': { light: '#B3401A', dark: '#FF9A6E', meaning: 'Teks bernada streak/peringatan.' },
+  'coin-500': { light: '#F2B705', dark: '#FFC94F', meaning: 'Strive Coins: isian ikon dan latar.' },
+  'coin-700': { light: '#7A5C00', dark: '#FFD77A', meaning: 'Strive Coins sebagai teks.' },
+  'mint-500': { light: '#15703D', dark: '#4FD18B', meaning: 'Benar, selesai, tervalidasi.' },
+  'rose-500': { light: '#C62A2A', dark: '#FF7B7B', meaning: 'Salah, gagal, destruktif.' },
+  'ink-900': { light: '#111311', dark: '#F1F2EC', meaning: 'Teks utama.' },
+  'ink-500': {
+    light: '#53584F',
+    dark: '#A9AEA2',
+    meaning: 'Teks sekunder, label (6,6:1 di atas paper).',
+  },
+  paper: { light: '#F3F4EF', dark: '#111311', meaning: 'Latar aplikasi.' },
+  surface: { light: '#FFFFFF', dark: '#1B1D1A', meaning: 'Latar kartu.' },
+  line: { light: '#E2E4DC', dark: '#2C2F2A', meaning: 'Garis pemisah.' },
+  'line-strong': { light: '#8A8F84', dark: '#6B7066', meaning: 'Garis kontrol (input), >= 3:1.' },
 } as const satisfies Record<string, ColorToken>;
 
 export type ColorTokenName = keyof typeof colorTokens;
@@ -57,7 +69,7 @@ export type ColorTokenName = keyof typeof colorTokens;
 /** Satu peran tipografi — docs/PRD.md §14.2. */
 export interface TypographyRole {
   /** Kunci keluarga font di theme.extend.fontFamily (tailwind.config.ts). */
-  fontFamily: 'display' | 'body' | 'mono';
+  fontFamily: 'display' | 'body' | 'num';
   sizePx: number;
   weight: number;
   letterSpacingEm?: number;
@@ -67,12 +79,12 @@ export interface TypographyRole {
 }
 
 export const typographyTokens = {
-  display: { fontFamily: 'display', sizePx: 40, weight: 800 },
+  display: { fontFamily: 'display', sizePx: 44, weight: 800 },
   title: { fontFamily: 'display', sizePx: 24, weight: 700 },
   body: { fontFamily: 'body', sizePx: 15, weight: 400 },
   caption: { fontFamily: 'body', sizePx: 13, weight: 500 },
-  label: { fontFamily: 'mono', sizePx: 11, weight: 500, letterSpacingEm: 0.1, uppercase: true },
-  data: { fontFamily: 'mono', sizePx: 14, weight: 400, tabularNums: true },
+  label: { fontFamily: 'body', sizePx: 13, weight: 600 },
+  data: { fontFamily: 'num', sizePx: 14, weight: 500, tabularNums: true },
 } as const satisfies Record<string, TypographyRole>;
 
 export type TypographyRoleName = keyof typeof typographyTokens;
@@ -96,11 +108,11 @@ export interface DensityProfile {
 
 export const densityProfiles = {
   student: {
-    radiusCardPx: 18,
+    radiusCardPx: 24,
     radiusCtlPx: 999,
-    tBaseMs: 320,
-    tBaseEasing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-    tCelMs: 640,
+    tBaseMs: 240,
+    tBaseEasing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    tCelMs: 480,
   },
   console: {
     radiusCardPx: 8,

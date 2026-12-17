@@ -18,7 +18,7 @@ export function ModeToggle({ children }: { children: React.ReactNode }) {
         type="button"
         aria-pressed={isDark}
         onClick={() => setIsDark((prev) => !prev)}
-        className="rounded-ctl border border-line bg-surface px-4 py-2 font-mono text-label uppercase text-ink-900 transition-colors duration-base ease-base hover:border-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        className="rounded-ctl border border-line bg-surface px-4 py-2 text-label text-ink-900 transition-colors duration-base ease-base hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         {isDark ? 'Mode gelap aktif — beralih ke terang' : 'Mode terang aktif — beralih ke gelap'}
       </button>

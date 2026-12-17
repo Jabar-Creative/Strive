@@ -21,7 +21,7 @@ export function StreakWarningBanner() {
 
   return (
     <section
-      className="rounded-card border border-line bg-background p-4"
+      className="rounded-card bg-coin-500/15 p-4 ring-1 ring-coin-500/40"
       role="status"
       data-testid="banner-streak"
     >
@@ -32,7 +32,7 @@ export function StreakWarningBanner() {
         </div>
         <button
           type="button"
-          className="rounded-ctl border border-line px-2 py-1 text-sm hover:bg-line"
+          className="min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ring-1 ring-inset ring-ink-900 hover:bg-surface"
           onClick={() => tandai(peringatan.id)}
           aria-label="Tutup peringatan streak"
           data-testid="tutup-banner-streak"
