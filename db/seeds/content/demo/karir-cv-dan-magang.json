@@ -87,6 +87,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Rina menyimpan CV-nya sebagai gambar JPG agar desainnya tidak berubah. Apa risikonya di ATS?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Teks di gambar tidak terbaca, jadi CV bisa dianggap kosong",
+                  "correct": true,
+                  "why": "ATS membaca teks, bukan piksel. Kirim PDF berbasis teks atau DOCX."
+                },
+                {
+                  "id": "b",
+                  "text": "Ukuran berkas terlalu kecil",
+                  "correct": false,
+                  "why": "Ukuran bukan masalah utamanya; isinya yang tidak terbaca."
+                },
+                {
+                  "id": "c",
+                  "text": "ATS otomatis memberi nilai lebih untuk desain menarik",
+                  "correct": false,
+                  "why": "ATS tidak menilai estetika."
+                },
+                {
+                  "id": "d",
+                  "text": "Tidak ada risiko selama resolusinya tinggi",
+                  "correct": false,
+                  "why": "Resolusi tinggi tetap gambar, bukan teks."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Mana elemen tata letak yang PALING berisiko membuat ATS salah membaca urutan isi?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Dua kolom dengan tabel dan text box",
+                  "correct": true,
+                  "why": "Parser sering membaca kolom dan text box tidak berurutan."
+                },
+                {
+                  "id": "b",
+                  "text": "Satu kolom dengan judul bagian tebal",
+                  "correct": false,
+                  "why": "Ini tata letak paling aman."
+                },
+                {
+                  "id": "c",
+                  "text": "Poin-poin berawalan tanda hubung",
+                  "correct": false,
+                  "why": "Poin sederhana terbaca dengan baik."
+                },
+                {
+                  "id": "d",
+                  "text": "Font standar seperti Arial atau Calibri",
+                  "correct": false,
+                  "why": "Font standar justru disarankan."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -165,6 +227,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Ubah poin lemah ini: \"Bertanggung jawab atas media sosial himpunan\". Mana versi terbaik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Menaikkan pengikut Instagram himpunan dari 800 ke 2.300 dalam 4 bulan lewat 3 konten seri mingguan",
+                  "correct": true,
+                  "why": "Ada kata kerja aktif, angka, durasi, dan caranya."
+                },
+                {
+                  "id": "b",
+                  "text": "Mengurus media sosial himpunan dengan penuh tanggung jawab",
+                  "correct": false,
+                  "why": "Masih tugas, belum hasil."
+                },
+                {
+                  "id": "c",
+                  "text": "Sangat aktif dan kreatif di media sosial",
+                  "correct": false,
+                  "why": "Klaim sifat tanpa bukti."
+                },
+                {
+                  "id": "d",
+                  "text": "Admin Instagram",
+                  "correct": false,
+                  "why": "Hanya jabatan, tidak ada dampak."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Angka perkiraan yang jujur, misalnya \"sekitar 40 peserta\", lebih baik daripada tidak ada angka sama sekali.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Perkiraan yang wajar dan bisa kamu jelaskan memberi skala pada pencapaianmu."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Tanpa angka, perekrut sulit menilai besar dampakmu. Perkiraan jujur tetap membantu."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -243,6 +355,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Lowongan menulis \"Microsoft Excel (pivot table, VLOOKUP)\". Kamu menguasainya. Cara menuliskannya di CV?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tulis istilah yang sama persis dan contoh pemakaiannya di poin pengalaman",
+                  "correct": true,
+                  "why": "Kata kunci persis memudahkan ATS, contoh pemakaian meyakinkan manusia."
+                },
+                {
+                  "id": "b",
+                  "text": "Cukup tulis \"Office\"",
+                  "correct": false,
+                  "why": "Terlalu umum, kata kuncinya hilang."
+                },
+                {
+                  "id": "c",
+                  "text": "Tulis \"spreadsheet tingkat lanjut\" agar terdengar berbeda",
+                  "correct": false,
+                  "why": "Sinonim bisa tidak cocok dengan pencarian ATS."
+                },
+                {
+                  "id": "d",
+                  "text": "Salin semua kata kunci lowongan ke teks putih tersembunyi",
+                  "correct": false,
+                  "why": "Trik ini mudah ketahuan dan merusak kepercayaan."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Menyalin seluruh deskripsi lowongan ke CV adalah cara aman lolos ATS.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Perekrut manusia tetap membaca CV-mu. Pakai kata kunci secara wajar dalam konteks pengalaman nyata."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Benar bahwa ini tidak aman: CV yang menyalin lowongan terlihat jelas oleh perekrut manusia setelah lolos ATS."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         }
@@ -327,6 +489,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Pertanyaan: \"Ceritakan saat kamu menghadapi konflik di tim.\" Kalimat mana yang termasuk bagian Result?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Acara tetap berjalan tepat waktu dan dua divisi itu sepakat memakai satu jadwal bersama",
+                  "correct": true,
+                  "why": "Result menjelaskan hasil yang terukur atau terlihat."
+                },
+                {
+                  "id": "b",
+                  "text": "Saya menjadi koordinator acara kampus",
+                  "correct": false,
+                  "why": "Ini Situation, latar belakangnya."
+                },
+                {
+                  "id": "c",
+                  "text": "Saya mengajak kedua ketua divisi rapat bertiga",
+                  "correct": false,
+                  "why": "Ini Action, apa yang kamu lakukan."
+                },
+                {
+                  "id": "d",
+                  "text": "Saya harus memastikan jadwal tidak bentrok",
+                  "correct": false,
+                  "why": "Ini Task, tanggung jawabmu."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Porsi waktu yang ideal saat bercerita dengan STAR?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Paling banyak di Action, singkat di Situation",
+                  "correct": true,
+                  "why": "Pewawancara menilai apa yang KAMU lakukan."
+                },
+                {
+                  "id": "b",
+                  "text": "Paling banyak di Situation agar konteksnya jelas",
+                  "correct": false,
+                  "why": "Latar yang panjang menghabiskan waktu."
+                },
+                {
+                  "id": "c",
+                  "text": "Sama rata untuk keempat bagian",
+                  "correct": false,
+                  "why": "Action dan Result lebih penting daripada latar."
+                },
+                {
+                  "id": "d",
+                  "text": "Fokus di Result saja",
+                  "correct": false,
+                  "why": "Tanpa Action, hasilnya tidak bisa dinilai."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -405,6 +629,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Ringkasan (About) LinkedIn mana yang paling kuat untuk mahasiswa?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "3-4 kalimat: bidang minat, 2 bukti pengalaman, dan peran yang dicari",
+                  "correct": true,
+                  "why": "Singkat, spesifik, dan jelas arahnya."
+                },
+                {
+                  "id": "b",
+                  "text": "Kutipan motivasi tokoh terkenal",
+                  "correct": false,
+                  "why": "Tidak bercerita apa pun tentang kamu."
+                },
+                {
+                  "id": "c",
+                  "text": "Daftar 30 keterampilan dipisah koma",
+                  "correct": false,
+                  "why": "Keterampilan punya bagian sendiri."
+                },
+                {
+                  "id": "d",
+                  "text": "Dikosongkan agar terlihat misterius",
+                  "correct": false,
+                  "why": "Bagian kosong menyia-nyiakan ruang pencarian."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Foto profil yang jelas meningkatkan peluang profil dilihat orang.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "LinkedIn sendiri menyarankan foto profil; profil berfoto lebih sering dikunjungi."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Profil tanpa foto cenderung dilewati dan terlihat tidak aktif."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -483,6 +757,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Subjek email follow-up mana yang paling jelas?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Terima kasih – Wawancara Magang Data Analyst, 12 Des",
+                  "correct": true,
+                  "why": "Posisi dan tanggal membantu perekrut langsung mengenali."
+                },
+                {
+                  "id": "b",
+                  "text": "Halo kak",
+                  "correct": false,
+                  "why": "Tidak informatif dan terkesan tidak formal."
+                },
+                {
+                  "id": "c",
+                  "text": "PENTING!!! Mohon dibalas",
+                  "correct": false,
+                  "why": "Memaksa dan tidak profesional."
+                },
+                {
+                  "id": "d",
+                  "text": "(tanpa subjek)",
+                  "correct": false,
+                  "why": "Mudah terlewat atau masuk spam."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kamu ditolak setelah wawancara. Langkah paling bermanfaat?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Balas singkat berterima kasih dan minta satu masukan untuk perbaikan",
+                  "correct": true,
+                  "why": "Menjaga hubungan dan kadang memberi masukan berharga."
+                },
+                {
+                  "id": "b",
+                  "text": "Tidak membalas sama sekali",
+                  "correct": false,
+                  "why": "Kesempatan menjaga hubungan hilang."
+                },
+                {
+                  "id": "c",
+                  "text": "Meminta keputusan ditinjau ulang",
+                  "correct": false,
+                  "why": "Jarang mengubah hasil dan terkesan memaksa."
+                },
+                {
+                  "id": "d",
+                  "text": "Menulis ulasan buruk tentang perusahaan",
+                  "correct": false,
+                  "why": "Merugikan reputasimu sendiri."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         }

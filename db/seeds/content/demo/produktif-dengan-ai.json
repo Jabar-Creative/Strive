@@ -87,6 +87,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Prompt: \"Buatkan caption.\" Bagian apa yang PALING mendesak ditambahkan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Konteks dan tujuan: produk apa, untuk siapa, di platform apa",
+                  "correct": true,
+                  "why": "Tanpa konteks, AI hanya bisa menebak."
+                },
+                {
+                  "id": "b",
+                  "text": "Kata \"tolong\" di awal",
+                  "correct": false,
+                  "why": "Sopan, tapi tidak menambah informasi."
+                },
+                {
+                  "id": "c",
+                  "text": "Tanda seru agar AI lebih semangat",
+                  "correct": false,
+                  "why": "Tidak mengubah kualitas jawaban."
+                },
+                {
+                  "id": "d",
+                  "text": "Permintaan agar jawabannya \"bagus\"",
+                  "correct": false,
+                  "why": "\"Bagus\" tidak terukur."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Menyebut kriteria jawaban yang baik, misalnya \"maksimal 3 poin, bahasa santai\", membuat hasil lebih sesuai.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Kriteria yang jelas adalah standar yang bisa dipenuhi AI."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "AI tidak tahu standarmu kalau tidak disebut."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -165,6 +215,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Mana konteks yang TIDAK perlu dan sebaiknya tidak ditempel ke chatbot?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Nomor KTP dan alamat lengkap responden penelitian",
+                  "correct": true,
+                  "why": "Data pribadi orang lain harus dilindungi."
+                },
+                {
+                  "id": "b",
+                  "text": "Topik dan tujuan penelitianmu",
+                  "correct": false,
+                  "why": "Ini konteks yang membantu."
+                },
+                {
+                  "id": "c",
+                  "text": "Format keluaran yang kamu inginkan",
+                  "correct": false,
+                  "why": "Ini justru memperjelas permintaan."
+                },
+                {
+                  "id": "d",
+                  "text": "Tingkat pembaca yang dituju",
+                  "correct": false,
+                  "why": "Membantu AI memilih gaya bahasa."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Jawaban AI terlalu umum. Perbaikan prompt yang paling efektif?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Beri contoh kasusmu dan minta jawaban khusus untuk situasi itu",
+                  "correct": true,
+                  "why": "Detail spesifik menghasilkan jawaban spesifik."
+                },
+                {
+                  "id": "b",
+                  "text": "Minta jawaban yang \"lebih pintar\"",
+                  "correct": false,
+                  "why": "Tidak memberi arah baru."
+                },
+                {
+                  "id": "c",
+                  "text": "Ulangi prompt yang sama persis",
+                  "correct": false,
+                  "why": "Hasilnya cenderung mirip."
+                },
+                {
+                  "id": "d",
+                  "text": "Ganti ke bahasa Inggris tanpa mengubah isi",
+                  "correct": false,
+                  "why": "Masalahnya isi, bukan bahasa."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -243,6 +355,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kamu butuh daftar 10 jurnal beserta tahun dan metode. Format apa yang paling tepat diminta?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tabel dengan kolom Judul, Tahun, Metode",
+                  "correct": true,
+                  "why": "Data berkolom paling mudah dibandingkan dan disalin."
+                },
+                {
+                  "id": "b",
+                  "text": "Satu paragraf panjang",
+                  "correct": false,
+                  "why": "Sulit dipindai dan dipindahkan."
+                },
+                {
+                  "id": "c",
+                  "text": "Puisi",
+                  "correct": false,
+                  "why": "Tidak sesuai kebutuhan."
+                },
+                {
+                  "id": "d",
+                  "text": "Bebas, biar AI yang memilih",
+                  "correct": false,
+                  "why": "Hasilnya tidak konsisten."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Membatasi panjang jawaban, misalnya \"maksimal 100 kata\", termasuk cara mengatur format keluaran.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Batas panjang adalah bagian dari format dan membuat jawaban lebih padat."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Batas panjang memang bagian format keluaran."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         }
@@ -327,6 +489,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "AI memberi kutipan: \"Menurut Kemendikbud 2023, 87,4% mahasiswa memakai AI.\" Langkah pertama?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cari dokumen aslinya di situs resmi sebelum memakai angka itu",
+                  "correct": true,
+                  "why": "Angka yang terlalu spesifik tanpa tautan perlu dicek."
+                },
+                {
+                  "id": "b",
+                  "text": "Langsung kutip karena menyebut lembaga resmi",
+                  "correct": false,
+                  "why": "Nama lembaga bisa ikut dikarang."
+                },
+                {
+                  "id": "c",
+                  "text": "Bulatkan menjadi 87% agar aman",
+                  "correct": false,
+                  "why": "Pembulatan tidak membuat angka jadi benar."
+                },
+                {
+                  "id": "d",
+                  "text": "Tanyakan lagi ke AI apakah ia yakin",
+                  "correct": false,
+                  "why": "AI bisa yakin pada jawaban yang salah."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Pertanyaan mana yang PALING rawan dijawab dengan halusinasi?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Daftar 5 jurnal lengkap dengan DOI tentang topik yang sangat spesifik",
+                  "correct": true,
+                  "why": "Detail bibliografis spesifik sering dikarang."
+                },
+                {
+                  "id": "b",
+                  "text": "Ide judul untuk presentasi kelas",
+                  "correct": false,
+                  "why": "Tugas kreatif, tidak ada fakta yang dipertaruhkan."
+                },
+                {
+                  "id": "c",
+                  "text": "Memperbaiki tata bahasa paragrafmu",
+                  "correct": false,
+                  "why": "Bahannya dari kamu sendiri."
+                },
+                {
+                  "id": "d",
+                  "text": "Merangkum teks yang kamu tempel",
+                  "correct": false,
+                  "why": "Lebih aman karena berdasar teks yang diberikan."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -405,6 +629,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Mana pemakaian AI yang paling berisiko melanggar integritas akademik?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mengumpulkan esai buatan AI sebagai tulisan sendiri tanpa izin dosen",
+                  "correct": true,
+                  "why": "Ini menyamarkan kepemilikan karya."
+                },
+                {
+                  "id": "b",
+                  "text": "Meminta AI menjelaskan konsep yang belum dipahami",
+                  "correct": false,
+                  "why": "Umumnya diterima sebagai bantuan belajar."
+                },
+                {
+                  "id": "c",
+                  "text": "Memakai AI untuk mencari ide kata kunci pencarian pustaka",
+                  "correct": false,
+                  "why": "Bantuan awal yang wajar."
+                },
+                {
+                  "id": "d",
+                  "text": "Memeriksa ejaan dengan AI",
+                  "correct": false,
+                  "why": "Setara dengan pemeriksa ejaan."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Kalau ragu boleh tidaknya memakai AI untuk suatu tugas, tanyakan langsung ke dosen pengampu.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Aturan bisa berbeda per mata kuliah; bertanya menghindarkan salah paham."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Aturan bisa berbeda per dosen. Bertanya selalu lebih aman."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -483,6 +757,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kamu menemukan angka di blog tanpa sumber. Tindakan paling tepat?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Telusuri angka itu sampai ke sumber primer, misalnya BPS atau jurnal",
+                  "correct": true,
+                  "why": "Sumber primer adalah tempat angka berasal."
+                },
+                {
+                  "id": "b",
+                  "text": "Pakai saja karena blognya populer",
+                  "correct": false,
+                  "why": "Popularitas bukan bukti akurasi."
+                },
+                {
+                  "id": "c",
+                  "text": "Tulis \"menurut internet\"",
+                  "correct": false,
+                  "why": "Bukan sitasi yang bisa diperiksa."
+                },
+                {
+                  "id": "d",
+                  "text": "Ubah sedikit angkanya",
+                  "correct": false,
+                  "why": "Itu memalsukan data."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Urutan cek fakta yang paling efisien?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Siapa sumbernya → kapan diterbitkan → apakah sumber lain sepakat",
+                  "correct": true,
+                  "why": "Tiga pertanyaan cepat ini menyaring sebagian besar kesalahan."
+                },
+                {
+                  "id": "b",
+                  "text": "Hitung jumlah kata artikel",
+                  "correct": false,
+                  "why": "Panjang tidak menunjukkan akurasi."
+                },
+                {
+                  "id": "c",
+                  "text": "Lihat jumlah like di media sosial",
+                  "correct": false,
+                  "why": "Viral bukan berarti benar."
+                },
+                {
+                  "id": "d",
+                  "text": "Percaya pada judul yang paling meyakinkan",
+                  "correct": false,
+                  "why": "Judul sering melebih-lebihkan."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         }

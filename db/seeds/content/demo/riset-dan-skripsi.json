@@ -87,6 +87,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Ubah topik \"Media sosial dan mahasiswa\" menjadi rumusan masalah. Mana yang paling tajam?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bagaimana durasi pemakaian TikTok berhubungan dengan jam tidur mahasiswa tingkat akhir di Bandung?",
+                  "correct": true,
+                  "why": "Variabel, subjek, dan lokasi jelas."
+                },
+                {
+                  "id": "b",
+                  "text": "Apa dampak media sosial?",
+                  "correct": false,
+                  "why": "Terlalu luas untuk satu skripsi."
+                },
+                {
+                  "id": "c",
+                  "text": "Media sosial itu baik atau buruk?",
+                  "correct": false,
+                  "why": "Bersifat opini, sulit diukur."
+                },
+                {
+                  "id": "d",
+                  "text": "Seberapa populer media sosial di dunia?",
+                  "correct": false,
+                  "why": "Jauh dari kemampuan satu peneliti."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Rumusan masalah sebaiknya dapat dijawab dengan data yang benar-benar bisa kamu kumpulkan.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Kelayakan data adalah syarat penelitian bisa selesai."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Pertanyaan yang tidak bisa dijawab dengan data yang ada membuat skripsi macet."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -165,6 +215,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kamu menemukan 60 artikel. Cara tercepat menyaringnya?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Baca judul dan abstrak dulu, simpan yang relevan, baru baca penuh",
+                  "correct": true,
+                  "why": "Penyaringan bertahap menghemat waktu berjam-jam."
+                },
+                {
+                  "id": "b",
+                  "text": "Baca semuanya dari awal sampai akhir",
+                  "correct": false,
+                  "why": "Tidak efisien."
+                },
+                {
+                  "id": "c",
+                  "text": "Ambil 10 artikel pertama hasil pencarian",
+                  "correct": false,
+                  "why": "Belum tentu yang paling relevan."
+                },
+                {
+                  "id": "d",
+                  "text": "Pilih yang judulnya paling panjang",
+                  "correct": false,
+                  "why": "Panjang judul tidak menandakan relevansi."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Tinjauan pustaka yang baik terutama menunjukkan…",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Celah penelitian yang belum dijawab studi sebelumnya",
+                  "correct": true,
+                  "why": "Celah itulah alasan penelitianmu perlu dilakukan."
+                },
+                {
+                  "id": "b",
+                  "text": "Seberapa banyak buku yang kamu punya",
+                  "correct": false,
+                  "why": "Jumlah bukan tujuan."
+                },
+                {
+                  "id": "c",
+                  "text": "Definisi kamus setiap istilah",
+                  "correct": false,
+                  "why": "Definisi perlu, tapi bukan inti."
+                },
+                {
+                  "id": "d",
+                  "text": "Biografi para peneliti",
+                  "correct": false,
+                  "why": "Tidak relevan dengan argumen."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -243,6 +355,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kamu ingin mengukur pengaruh jam belajar terhadap IPK pada 200 mahasiswa. Pendekatan yang cocok?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Kuantitatif dengan kuesioner dan analisis regresi",
+                  "correct": true,
+                  "why": "Hubungan antarvariabel terukur pada sampel besar."
+                },
+                {
+                  "id": "b",
+                  "text": "Studi kasus satu orang",
+                  "correct": false,
+                  "why": "Tidak cukup untuk melihat pola."
+                },
+                {
+                  "id": "c",
+                  "text": "Etnografi selama dua tahun",
+                  "correct": false,
+                  "why": "Tidak sesuai tujuan pengukuran."
+                },
+                {
+                  "id": "d",
+                  "text": "Analisis puisi",
+                  "correct": false,
+                  "why": "Tidak berkaitan."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Metode campuran (mixed methods) menggabungkan data kuantitatif dan kualitatif dalam satu penelitian.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": true,
+                  "why": "Contohnya survei diikuti wawancara mendalam."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": false,
+                  "why": "Mixed methods memang memadukan keduanya."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         }
@@ -327,6 +489,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Format daftar pustaka APA 7 untuk artikel jurnal yang benar?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sari, D. (2022). Judul artikel. Nama Jurnal, 5(2), 10–20. https://doi.org/xxx",
+                  "correct": true,
+                  "why": "Penulis, tahun, judul, jurnal, volume(nomor), halaman, DOI."
+                },
+                {
+                  "id": "b",
+                  "text": "Dewi Sari, Judul artikel, 2022",
+                  "correct": false,
+                  "why": "Urutan dan unsur tidak lengkap."
+                },
+                {
+                  "id": "c",
+                  "text": "Judul artikel (Sari) 2022 Nama Jurnal",
+                  "correct": false,
+                  "why": "Tidak mengikuti APA."
+                },
+                {
+                  "id": "d",
+                  "text": "https://doi.org/xxx saja",
+                  "correct": false,
+                  "why": "Tautan saja tidak cukup."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Sitasi naratif APA 7 untuk dua penulis yang benar?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Putri dan Hakim (2021) menemukan…",
+                  "correct": true,
+                  "why": "Dua penulis selalu ditulis keduanya."
+                },
+                {
+                  "id": "b",
+                  "text": "Putri dkk. (2021) menemukan…",
+                  "correct": false,
+                  "why": "\"dkk.\" untuk tiga penulis atau lebih."
+                },
+                {
+                  "id": "c",
+                  "text": "(2021) Putri, Hakim menemukan…",
+                  "correct": false,
+                  "why": "Urutannya keliru."
+                },
+                {
+                  "id": "d",
+                  "text": "Putri (2021) dan kawan menemukan…",
+                  "correct": false,
+                  "why": "Bukan format APA."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -405,6 +629,56 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Saat mencatat dari sumber, kebiasaan yang paling mencegah plagiarisme tak sengaja?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tandai kutipan langsung dengan tanda petik dan langsung catat sumbernya",
+                  "correct": true,
+                  "why": "Kamu tidak akan lupa mana kata-katamu sendiri."
+                },
+                {
+                  "id": "b",
+                  "text": "Salin-tempel dulu, sitasi belakangan",
+                  "correct": false,
+                  "why": "Sumbernya sering lupa."
+                },
+                {
+                  "id": "c",
+                  "text": "Mengganti beberapa kata dengan sinonim",
+                  "correct": false,
+                  "why": "Masih dianggap plagiarisme."
+                },
+                {
+                  "id": "d",
+                  "text": "Mengandalkan ingatan",
+                  "correct": false,
+                  "why": "Ingatan mudah keliru."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "swipe_binary",
+              "prompt": "Pernyataan: Skor kemiripan 0% wajib dicapai agar skripsi lolos.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "Benar",
+                  "correct": false,
+                  "why": "Kampus biasanya memberi batas maksimal, bukan 0%. Yang penting kemiripannya bersitasi dengan benar."
+                },
+                {
+                  "id": "false",
+                  "text": "Salah",
+                  "correct": true,
+                  "why": "Benar ini keliru: kutipan bersitasi dan istilah baku wajar terdeteksi mirip."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         },
@@ -483,6 +757,68 @@
                 }
               ],
               "sortOrder": 3
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kalimat mana yang paling tepat di bagian hasil abstrak?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Durasi tidur berkorelasi negatif dengan skor stres (r = −0,42; p < 0,01)",
+                  "correct": true,
+                  "why": "Hasil utama, spesifik, dengan angka."
+                },
+                {
+                  "id": "b",
+                  "text": "Penelitian ini sangat menarik dan penting",
+                  "correct": false,
+                  "why": "Penilaian, bukan hasil."
+                },
+                {
+                  "id": "c",
+                  "text": "Bab 4 akan membahas hasil",
+                  "correct": false,
+                  "why": "Abstrak harus berdiri sendiri."
+                },
+                {
+                  "id": "d",
+                  "text": "Banyak hal ditemukan",
+                  "correct": false,
+                  "why": "Tidak informatif."
+                }
+              ],
+              "sortOrder": 4
+            },
+            {
+              "kind": "multiple_choice",
+              "prompt": "Kata kunci (keywords) abstrak sebaiknya…",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "3-5 istilah yang dipakai orang saat mencari topikmu",
+                  "correct": true,
+                  "why": "Membantu karyamu ditemukan di basis data."
+                },
+                {
+                  "id": "b",
+                  "text": "Satu kalimat panjang",
+                  "correct": false,
+                  "why": "Kata kunci berupa istilah, bukan kalimat."
+                },
+                {
+                  "id": "c",
+                  "text": "Kata umum seperti \"penelitian\"",
+                  "correct": false,
+                  "why": "Terlalu umum untuk pencarian."
+                },
+                {
+                  "id": "d",
+                  "text": "Nama pembimbing",
+                  "correct": false,
+                  "why": "Bukan istilah topik."
+                }
+              ],
+              "sortOrder": 5
             }
           ]
         }

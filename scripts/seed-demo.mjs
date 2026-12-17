@@ -71,7 +71,14 @@ await klien.end();
 for (const f of berkas) {
   const slug = JSON.parse(readFileSync(f, 'utf8')).track?.slug;
   if (ada.has(slug)) {
-    console.log(`[seed:demo] konten ${slug} sudah dikerjakan pengguna, dilewati`);
+    // Isinya tidak diganti (hapus-lalu-sisip ditolak FK attempt), tapi
+    // kartu/lesson/modul BARU di berkasnya tetap ditambahkan lewat mode
+    // aditif — ia tidak pernah menghapus, jadi aman untuk lesson berriwayat.
+    jalankan(`konten ${slug} sudah dikerjakan pengguna, tambah kartu baru saja`, [
+      path.join(root, 'db', 'seeds', 'seed-content.mjs'),
+      f,
+      '--tambah-kartu',
+    ]);
     continue;
   }
   jalankan(`konten ${path.relative(root, f)}`, [

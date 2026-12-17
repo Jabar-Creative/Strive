@@ -194,7 +194,13 @@ Hanya untuk `DEMO_MODE=true` (keduanya menolak berjalan tanpa itu). Urutan:
    label: hibah kedua untuk akun yang sama butuh label lain.
 
 Menambah track baru ke database yang riwayatnya sudah disemai di hari lain:
-`pnpm seed:demo --hanya-konten` (seeder riwayat tidak dijalankan ulang).
+`pnpm seed:demo --hanya-konten` (seeder riwayat tidak dijalankan ulang). Track yang
+lesson-nya sudah dikerjakan tidak diganti, tapi kartu, lesson, atau modul BARU di
+berkasnya ditambahkan lewat `seed:content <file> --tambah-kartu` — mode aditif yang
+mencocokkan modul/lesson per judul dan kartu per prompt, lalu hanya menyisipkan yang
+belum ada. Ia tidak pernah menghapus atau mengubah baris lama, jadi aman untuk lesson
+berriwayat dan aman dijalankan dua kali. Mengubah kartu yang SUDAH ada tetap butuh
+migrasi konten tersendiri (lihat "Batas yang perlu diketahui").
 
 Kenapa riwayatnya ditulis langsung ke database: API selalu memakai "hari ini",
 jadi 30 hari ke belakang mustahil dibuat lewat pintu depan. Koin tetap lewat
