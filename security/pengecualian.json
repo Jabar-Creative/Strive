@@ -81,6 +81,16 @@
       "jalur": "dev/build",
       "alasan": "Hanya dev/test. Kerentanannya pada UI server Vitest, yang tidak pernah dijalankan di CI maupun produksi.",
       "tinjau_ulang": "2026-12-23"
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "paket": "vite",
+      "severity": "critical",
+      "judul": "Vite: Network-exposed development server permits remote code execution",
+      "tambal_ke": ">=6.4.6",
+      "jalur": "dev/build",
+      "alasan": "Hanya dev/test, lewat vitest 2.1.9 (menuntut vite ^5). Kerentanannya pada server dev vite yang terekspos ke jaringan; vitest di CI tidak menyalakan server dev, dan tidak ada artefak vite di jalur produksi API maupun image web (Next tidak memakai vite). Menutupnya berarti upgrade vitest, perubahan bersama yang ditinjau ulang bersama tetangganya (GHSA-587h-7wmj-h5pm, GHSA-5xrq-8626-4rwp).",
+      "tinjau_ulang": "2026-12-23"
     }
   ]
 }
