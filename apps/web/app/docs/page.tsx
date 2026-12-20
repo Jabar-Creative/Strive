@@ -127,7 +127,7 @@ export default function DocsPage() {
               </li>
             </ul>
             {MODE_DEMO ? (
-              <p className="mt-4 rounded-card bg-lime-300/40 p-4 text-sm">
+              <p className="mt-4 rounded-card bg-lime-300 p-4 text-sm text-on-lime">
                 <strong>Ini site demo.</strong> Tidak ada uang sungguhan. Skor kemiripan, feedback AI,
                 dan halaman bayar adalah contoh. Alur koinnya sama dengan produksi.
               </p>
@@ -232,7 +232,7 @@ export default function DocsPage() {
             <ol className="mt-6 space-y-3">
               {ALUR.map((a, i) => (
                 <li key={a.judul} className={`${KARTU} flex gap-4`}>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-num font-bold text-lime-300">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-num font-bold text-on-brand">
                     {i + 1}
                   </span>
                   <div>

@@ -9,7 +9,13 @@
  * Angka koin di sini mengikuti `docs/PRD.md` §6 dan `pricing_config` seed
  * (`db/seeds/seed-dev.mjs`). Kalau harga berubah, yang berlaku adalah yang
  * tampil di aplikasi; halaman ini menyebutkannya.
+ *
+ * Email dan sandi akun demo hanya boleh muncul saat `MODE_DEMO` — termasuk di
+ * butir langkah, bukan cuma di tabel akun. Build produksi tidak boleh
+ * mengiklankan akun bersandi bersama.
  */
+
+import { MODE_DEMO } from '@/lib/demo';
 
 export type Gambar = {
   src: string;
@@ -185,9 +191,13 @@ export const TUTORIAL_STUDENT: readonly Langkah[] = [
   {
     judul: 'Masuk',
     rute: '/login',
-    lakukan: ['Isi email, misalnya demo@strive.demo', 'Isi password demo123', 'Tekan Masuk'],
-    teks: ['Setelah masuk, semua peran dibawa ke Beranda (/hub).'],
-    gambar: [g('03-login-terisi', 'Halaman masuk dengan email demo@strive.demo terisi')],
+    lakukan: MODE_DEMO
+      ? ['Isi email, misalnya demo@strive.demo', 'Isi password demo123', 'Tekan Masuk']
+      : ['Isi email dan password akunmu', 'Tekan Masuk'],
+    teks: [
+      'Setelah masuk, Student dan Mentor dibawa ke Beranda (/hub). Superadmin langsung dibawa ke Konsol superadmin (/admin), karena Beranda hanya untuk Student dan Mentor.',
+    ],
+    gambar: [g('03-login-terisi', 'Halaman masuk dengan email dan password terisi')],
   },
   {
     judul: 'Kenali Beranda',
@@ -342,7 +352,9 @@ export const TUTORIAL_STUDENT: readonly Langkah[] = [
 export const TUTORIAL_MENTOR: readonly Langkah[] = [
   {
     judul: 'Masuk sebagai mentor',
-    lakukan: ['Masuk dengan mentor@strive.demo, password demo123'],
+    lakukan: [
+      MODE_DEMO ? 'Masuk dengan mentor@strive.demo, password demo123' : 'Masuk dengan akun mentormu',
+    ],
     teks: [
       'Mentor juga dibawa ke Beranda dulu, karena mentor bisa belajar seperti Student. Beranda mentor kosong karena akun mentor demo belum pernah belajar dan tidak ikut squad.',
     ],
@@ -374,16 +386,11 @@ export const TUTORIAL_MENTOR: readonly Langkah[] = [
 export const TUTORIAL_ADMIN: readonly Langkah[] = [
   {
     judul: 'Masuk sebagai superadmin',
-    lakukan: ['Masuk dengan admin@strive.demo, password demo123'],
-    teks: [
-      'Setelah masuk, superadmin juga dibawa ke Beranda, dan Beranda menolak dengan pesan "Beranda gagal dimuat" (FORBIDDEN_ROLE). Itu benar secara aturan, karena superadmin bukan Student, tapi tampilannya belum ramah. Lanjutkan ke /admin.',
-    ],
-    gambar: [g('80-admin-setelah-login', 'Beranda menolak superadmin dengan kode FORBIDDEN_ROLE')],
-  },
-  {
-    judul: 'Buka Konsol superadmin',
     rute: '/admin',
-    lakukan: ['Ketik /admin di alamat browser, atau tekan tab Superadmin di bilah konsol'],
+    lakukan: [
+      MODE_DEMO ? 'Masuk dengan admin@strive.demo, password demo123' : 'Masuk dengan akun superadminmu',
+      'Kamu langsung dibawa ke Konsol superadmin. Dari halaman konsol lain, tekan Ringkasan di navigasi konsol',
+    ],
     teks: [
       'Konsol hanya-baca: pengguna aktif per peran, lesson selesai hari ini dan 14 hari terakhir, pendapatan top-up, total koin beredar, jumlah scan dan job AI, transaksi top-up terbaru, squad musim ini, pengguna terbaru, dan log audit. Tanggal "hari ini" memakai WIB.',
     ],
