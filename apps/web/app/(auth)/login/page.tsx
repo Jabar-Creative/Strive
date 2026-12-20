@@ -149,6 +149,14 @@ export default function LoginPage() {
                 Lupa password?
               </Link>
             </p>
+            <p className="text-center text-sm text-muted-foreground">
+              <Link
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                href="/docs"
+              >
+                Panduan cara pakai
+              </Link>
+            </p>
           </form>
         </CardContent>
       </Card>
