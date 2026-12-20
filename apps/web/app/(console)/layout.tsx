@@ -1,4 +1,7 @@
+import { headers } from 'next/headers';
+
 import { Nav } from '@/components/nav';
+import { HEADER_PERAN } from '@/lib/console-guard';
 
 const LINKS = [
   { href: '/mentor', label: 'Antrean validasi' },
@@ -14,10 +17,14 @@ const LINKS = [
  * Mentor dan Superadmin adalah DUA peran berbeda: guard memeriksa peran yang
  * tepat, bukan "minimal" — docs/PRD.md §2.3.
  */
-export default function ConsoleLayout({ children }: { children: React.ReactNode }) {
+export default async function ConsoleLayout({ children }: { children: React.ReactNode }) {
+  // Superadmin melihat kedua tautan; mentor hanya antreannya, karena /admin
+  // akan menolaknya (403). Peran dari middleware, yang sudah memutuskan akses.
+  const peran = (await headers()).get(HEADER_PERAN);
+  const links = peran === 'superadmin' ? LINKS : LINKS.filter((l) => l.href !== '/admin');
   return (
     <main id="konten" data-density="console">
-      <Nav links={LINKS} />
+      <Nav links={links} />
       {children}
     </main>
   );
