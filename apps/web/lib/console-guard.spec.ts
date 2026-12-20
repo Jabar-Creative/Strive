@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { HALAMAN_TERLARANG, putusAksesConsole } from './console-guard';
+import {
+  HALAMAN_KHUSUS_SUPERADMIN,
+  HALAMAN_TERLARANG,
+  areaAdmin,
+  berandaUntukPeran,
+  putusAksesConsole,
+} from './console-guard';
 
 /**
  * Test unit untuk keputusan akses area konsol (A-04).
@@ -54,5 +60,45 @@ describe('HALAMAN_TERLARANG', () => {
     // Satu-satunya cara aman memaketkan halaman di dalam middleware:
     // tanpa interpolasi, tanpa refleksi path/cookie ke dalam markup.
     expect(typeof HALAMAN_TERLARANG).toBe('string');
+  });
+});
+
+describe('A-04 · /admin hanya superadmin (gate PLAN-RAMPUNG, 20 Des 2026)', () => {
+  it('mentor DITOLAK di /admin dan turunannya, tetap lewat di /mentor', () => {
+    expect(putusAksesConsole(200, 'mentor', '/admin')).toBe('terlarang');
+    expect(putusAksesConsole(200, 'mentor', '/admin/users')).toBe('terlarang');
+    expect(putusAksesConsole(200, 'mentor', '/mentor')).toBe('lewat');
+  });
+
+  it('superadmin lewat di /admin dan /mentor; student ditolak di keduanya', () => {
+    expect(putusAksesConsole(200, 'superadmin', '/admin')).toBe('lewat');
+    expect(putusAksesConsole(200, 'superadmin', '/mentor')).toBe('lewat');
+    expect(putusAksesConsole(200, 'student', '/admin')).toBe('terlarang');
+    expect(putusAksesConsole(200, 'student', '/mentor')).toBe('terlarang');
+  });
+
+  it('sesi tidak sah di /admin tetap ke login', () => {
+    expect(putusAksesConsole(401, undefined, '/admin')).toBe('login');
+  });
+
+  it('areaAdmin tidak tertipu awalan yang mirip', () => {
+    expect(areaAdmin('/admin')).toBe(true);
+    expect(areaAdmin('/admin/x')).toBe(true);
+    expect(areaAdmin('/administrasi')).toBe(false);
+    expect(areaAdmin('/mentor')).toBe(false);
+  });
+
+  it('halaman 403 /admin berbeda dan hanya menyebut superadmin', () => {
+    // Kalau .replace() di sumbernya berhenti cocok, kedua halaman jadi sama
+    // diam-diam — test ini yang memerahkannya.
+    expect(HALAMAN_KHUSUS_SUPERADMIN).not.toBe(HALAMAN_TERLARANG);
+    expect(HALAMAN_KHUSUS_SUPERADMIN).toContain('hanya untuk <strong>superadmin</strong>');
+  });
+
+  it('beranda setelah masuk: superadmin ke /admin, lainnya ke /hub', () => {
+    expect(berandaUntukPeran('superadmin')).toBe('/admin');
+    expect(berandaUntukPeran('mentor')).toBe('/hub');
+    expect(berandaUntukPeran('student')).toBe('/hub');
+    expect(berandaUntukPeran(undefined)).toBe('/hub');
   });
 });

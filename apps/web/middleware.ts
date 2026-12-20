@@ -1,6 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { HALAMAN_TERLARANG, putusAksesConsole } from '@/lib/console-guard';
+import {
+  HALAMAN_KHUSUS_SUPERADMIN,
+  HALAMAN_TERLARANG,
+  HEADER_PERAN,
+  areaAdmin,
+  putusAksesConsole,
+} from '@/lib/console-guard';
 
 /**
  * Middleware rute (student) vs (console) — A-04 (Dev B), PRD §2.3 dan §8.1.
@@ -15,7 +21,8 @@ import { HALAMAN_TERLARANG, putusAksesConsole } from '@/lib/console-guard';
  * Tiga keluaran, semuanya jelas bagi pengguna:
  *  - belum masuk        → redirect /login (bukan 403: belum ada yang ditolak)
  *  - masuk sebagai student → 403 + HALAMAN_TERLARANG (AC A-04)
- *  - mentor/superadmin  → lewat
+ *  - mentor/superadmin  → lewat (/mentor)
+ *  - /admin             → HANYA superadmin; mentor juga 403
  */
 
 const API_URL = process.env.API_URL || 'http://localhost:3001';
@@ -81,13 +88,22 @@ export async function middleware(req: NextRequest) {
     // penjaganya tidak menjawab.
   }
 
-  switch (putusAksesConsole(statusMe, peran)) {
-    case 'lewat':
-      return NextResponse.next();
+  const { pathname } = req.nextUrl;
+  switch (putusAksesConsole(statusMe, peran, pathname)) {
+    case 'lewat': {
+      // Peran diteruskan ke layout konsol HANYA untuk memilih tautan nav
+      // (mentor tidak ditawari tautan ke /admin yang akan menolaknya).
+      // Header kiriman klien dengan nama yang sama SELALU ditimpa di sini,
+      // dan tidak ada keputusan akses yang membacanya: penjaganya tetap
+      // keputusan di atas dan guard API.
+      const headers = new Headers(req.headers);
+      headers.set(HEADER_PERAN, peran ?? '');
+      return NextResponse.next({ request: { headers } });
+    }
     case 'login':
       return NextResponse.redirect(new URL('/login', req.url));
     case 'terlarang':
-      return new NextResponse(HALAMAN_TERLARANG, {
+      return new NextResponse(areaAdmin(pathname) ? HALAMAN_KHUSUS_SUPERADMIN : HALAMAN_TERLARANG, {
         status: 403,
         headers: { 'content-type': 'text/html; charset=utf-8' },
       });
