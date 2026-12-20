@@ -24,6 +24,7 @@ import { WALLET_LEDGER_LIMIT_MAX } from '@strive/contracts';
 // Bentuk antrean + hasil submit review hidup di lib/review-queue (PR-03)
 // — satu definisi untuk method klien dan layar, cermin bentuk server.
 // Antrean mentor (PR-04) sama pola: hidup di lib/mentor-console.
+import type { ProfilSaya } from './akun';
 import type { AdminOverview } from './admin-console';
 import type { AntreanMentorItem, HasilValidasi } from './mentor-console';
 import type { AntreanItem, HasilSubmit } from './review-queue';
@@ -331,6 +332,24 @@ export function createApiClient(config: ApiClientConfig) {
      */
     getMe(opts?: Pick<RequestOptions, 'signal'>) {
       return request<{ id: string; display_name: string }>('/me', { signal: opts?.signal });
+    },
+
+    /**
+     * GET /me dalam bentuk yang dibutuhkan halaman Akun (/akun). Dipisah dari
+     * `getMe` supaya pemanggil lama tidak ikut menuntut field yang tidak
+     * mereka pakai.
+     */
+    getProfilSaya(opts?: Pick<RequestOptions, 'signal'>) {
+      return request<ProfilSaya>('/me', { signal: opts?.signal });
+    },
+
+    /**
+     * PATCH /me — A-05. Server memakai daftar putih (`display_name`,
+     * `timezone`, `avatar_url`); field lain diabaikan, dan zona waktu ditulis
+     * ke `users` DAN `streaks` dalam satu transaksi.
+     */
+    updateProfilSaya(patch: { display_name?: string; timezone?: string }) {
+      return request<ProfilSaya>('/me', { method: 'PATCH', body: patch });
     },
 
     /**

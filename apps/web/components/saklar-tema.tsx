@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-
-import { KUNCI_TEMA, LABEL_TEMA, URUTAN_TEMA, bacaTema, pakaiGelap, type Tema } from '@/lib/tema';
+import { LABEL_TEMA, URUTAN_TEMA, type Tema } from '@/lib/tema';
+import { useTema } from '@/lib/use-tema';
 
 import { Ikon, type NamaIkon } from './ikon';
 
@@ -10,49 +9,18 @@ const IKON: Record<Tema, NamaIkon> = { sistem: 'layar', terang: 'matahari', gela
 
 /**
  * Saklar mode warna: satu tombol yang berputar Sistem → Terang → Gelap.
- * Satu tombol (bukan tiga) supaya muat di bilah atas HP di samping lonceng
- * dan Keluar. Label yang terbaca pembaca layar menyebut mode SEKARANG dan
+ * Dipakai di bilah atas halaman publik dan auth. Setelah masuk, pengaturan
+ * yang sama (dengan tiga pilihan terlihat) ada di halaman Akun (/akun);
+ * keduanya berbagi `useTema`. Label yang terbaca pembaca layar menyebut mode SEKARANG dan
  * mode BERIKUTNYA, karena ikon saja tidak memberi tahu apa yang akan terjadi.
  */
 export function SaklarTema({ className = '' }: { className?: string }) {
-  // `null` sampai terpasang: localStorage tidak ada di server, dan ikon yang
-  // salah sesaat lebih buruk daripada tombol kosong sesaat.
-  const [tema, setTema] = useState<Tema | null>(null);
-
-  useEffect(() => {
-    let awal: Tema = 'sistem';
-    try {
-      awal = bacaTema(localStorage.getItem(KUNCI_TEMA));
-    } catch {
-      /* localStorage diblokir: tetap `sistem` */
-    }
-    setTema(awal);
-  }, []);
-
-  useEffect(() => {
-    if (tema === null) return;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const terapkan = () =>
-      document.documentElement.classList.toggle('dark', pakaiGelap(tema, media.matches));
-    terapkan();
-    // Hanya `sistem` yang perlu ikut berubah saat OS berganti mode.
-    if (tema !== 'sistem') return;
-    media.addEventListener('change', terapkan);
-    return () => media.removeEventListener('change', terapkan);
-  }, [tema]);
+  const [tema, setTema] = useTema();
 
   const berikutnya = (t: Tema) => URUTAN_TEMA[(URUTAN_TEMA.indexOf(t) + 1) % URUTAN_TEMA.length]!;
 
   const tekan = () => {
-    if (tema === null) return;
-    const baru = berikutnya(tema);
-    setTema(baru);
-    try {
-      if (baru === 'sistem') localStorage.removeItem(KUNCI_TEMA);
-      else localStorage.setItem(KUNCI_TEMA, baru);
-    } catch {
-      /* tidak tersimpan, tapi tetap berlaku untuk halaman ini */
-    }
+    if (tema !== null) setTema(berikutnya(tema));
   };
 
   const sekarang = tema ?? 'sistem';

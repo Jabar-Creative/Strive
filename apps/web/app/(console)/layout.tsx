@@ -1,6 +1,5 @@
 import { ConsoleShell } from '@/components/console-shell';
-import { SaklarTema } from '@/components/saklar-tema';
-import { TombolKeluar } from '@/components/tombol-keluar';
+import { TautanAkun } from '@/components/tautan-akun';
 
 /**
  * Layout (console) — profil kepadatan "Console": radius 8px, tanpa maskot,
@@ -11,15 +10,7 @@ import { TombolKeluar } from '@/components/tombol-keluar';
  */
 export default function ConsoleLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ConsoleShell
-      aksi={
-        <>
-          <SaklarTema />
-          <TombolKeluar />
-        </>
-      }
-    >
-      {children}
-    </ConsoleShell>
+    // Mode warna dan Keluar tinggal di halaman Akun (/akun).
+    <ConsoleShell aksi={<TautanAkun />}>{children}</ConsoleShell>
   );
 }
