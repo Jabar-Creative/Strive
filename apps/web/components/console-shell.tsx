@@ -15,9 +15,9 @@ import { Ikon, type NamaIkon } from './ikon';
  * perayaan, dari `data-density="console"` (PRD §14.3). Sebelumnya konsol
  * memakai `Nav` bertab polos — sisa sebelum revamp, cuma warnanya diganti.
  *
- * Kedua tautan tetap tampil untuk kedua peran: gerbang peran ada di
- * middleware dan API, dan menyembunyikan tautan di sini tidak menambah
- * keamanan apa pun (Mentor dan Superadmin dua peran berbeda, PRD §2.3).
+ * Tautan /admin hanya ditawarkan ke superadmin (`denganAdmin`): mentor
+ * akan ditolak 403 di sana. Itu kenyamanan, bukan keamanan — gerbang peran
+ * tetap middleware dan API (Mentor dan Superadmin dua peran berbeda, PRD §2.3).
  */
 type Tujuan = { href: string; label: string; ikon: NamaIkon; sub: string };
 
@@ -30,8 +30,17 @@ function cocok(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function ConsoleShell({ aksi, children }: { aksi?: ReactNode; children: ReactNode }) {
+export function ConsoleShell({
+  aksi,
+  denganAdmin = false,
+  children,
+}: {
+  aksi?: ReactNode;
+  denganAdmin?: boolean;
+  children: ReactNode;
+}) {
   const pathname = usePathname() ?? '';
+  const tujuan = denganAdmin ? TUJUAN : TUJUAN.filter((t) => t.href !== '/admin');
 
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
@@ -44,7 +53,7 @@ export function ConsoleShell({ aksi, children }: { aksi?: ReactNode; children: R
         </div>
         <nav aria-label="Navigasi konsol">
           <ul className="flex flex-col gap-1">
-            {TUJUAN.map((t) => {
+            {tujuan.map((t) => {
               const aktif = cocok(pathname, t.href);
               return (
                 <li key={t.href}>
@@ -91,10 +100,10 @@ export function ConsoleShell({ aksi, children }: { aksi?: ReactNode; children: R
               </div>
             ) : null}
           </div>
-          {/* HP: dua tujuan sebagai tab di bawah bilah atas. */}
+          {/* HP: tujuan sebagai tab di bawah bilah atas. */}
           <nav aria-label="Navigasi konsol" className="border-t border-line lg:hidden">
-            <ul className="mx-auto grid max-w-6xl grid-cols-2 px-2">
-              {TUJUAN.map((t) => {
+            <ul className="mx-auto grid max-w-6xl auto-cols-fr grid-flow-col px-2">
+              {tujuan.map((t) => {
                 const aktif = cocok(pathname, t.href);
                 return (
                   <li key={t.href}>

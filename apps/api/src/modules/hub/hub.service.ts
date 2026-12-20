@@ -70,7 +70,18 @@ export class HubService {
       at_risk_today: boolean;
       freeze_used_today: boolean;
     }>`
-      SELECT COALESCE(s.current_streak, 0) AS current_streak,
+      -- Streak EFEKTIF, bukan angka tersimpan. current_streak baru ditulis
+      -- ulang saat aktivitas berikutnya (StreakService: gap > 1 → mulai dari
+      -- 1), jadi streak yang sudah putus tetap tersimpan sebagai angka lama.
+      -- Dibaca apa adanya, Hub menampilkan streak mati sebagai "berisiko"
+      -- lengkap dengan hitung mundur (temuan 20 Des). Masih hidup = aktif
+      -- (atau dibekukan) hari ini atau kemarin, di tanggal LOKAL pengguna.
+      SELECT CASE
+               WHEN s.last_activity_date >=
+                      (now() AT TIME ZONE COALESCE(s.timezone, u.timezone))::date - 1
+               THEN s.current_streak
+               ELSE 0
+             END AS current_streak,
              COALESCE(s.longest_streak, 0) AS longest_streak,
              COALESCE(s.freeze_credits, 0) AS freeze_credits,
              to_char(s.last_activity_date, 'YYYY-MM-DD') AS last_activity_date,

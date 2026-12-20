@@ -40,7 +40,11 @@ export default async function AkunLayout({ children }: { children: React.ReactNo
   if (kerangka === 'login') redirect('/login');
 
   if (kerangka === 'konsol') {
-    return <ConsoleShell aksi={<TautanAkun />}>{children}</ConsoleShell>;
+    return (
+      <ConsoleShell denganAdmin={peran === 'superadmin'} aksi={<TautanAkun />}>
+        {children}
+      </ConsoleShell>
+    );
   }
   return (
     <NotificationProvider>

@@ -167,7 +167,8 @@ describe('StreakWarningService (database nyata)', () => {
       .where('kind', '=', 'streak_warning')
       .execute();
     expect(n).toHaveLength(1);
-    expect(n[0]!.title).toContain('hampir putus');
+    // Pengguna baru: tidak ada streak yang "hampir putus".
+    expect(n[0]!.title).toBe('Belum belajar hari ini');
   });
 
   it('notifikasi memuat streak berjalan dan tanggal lokalnya', async () => {
@@ -179,7 +180,11 @@ describe('StreakWarningService (database nyata)', () => {
     // pernah turun).
     await db
       .updateTable('streaks')
-      .set({ current_streak: 12, longest_streak: 12 })
+      .set({
+        current_streak: 12,
+        longest_streak: 12,
+        last_activity_date: sql`(now() AT TIME ZONE ${sql.lit(tz)})::date - 1`,
+      })
       .where('user_id', '=', A)
       .execute();
 
@@ -192,5 +197,32 @@ describe('StreakWarningService (database nyata)', () => {
 
     expect(n.title).toContain('12');
     expect((n.data as { current_streak: number }).current_streak).toBe(12);
+  });
+
+  it('streak yang sudah PUTUS tidak disebut "hampir putus" dengan angka lamanya', async () => {
+    if (!reachable) return;
+    const tz = await zonaPadaJam(WARNING_HOUR_LOCAL);
+    await buat(A, 's1@uji.test', tz);
+    // Aktif terakhir dua hari lalu: angka tersimpan masih 12, tapi streak itu
+    // sudah mati — aktivitas berikutnya memulai dari 1.
+    await db
+      .updateTable('streaks')
+      .set({
+        current_streak: 12,
+        longest_streak: 12,
+        last_activity_date: sql`(now() AT TIME ZONE ${sql.lit(tz)})::date - 2`,
+      })
+      .where('user_id', '=', A)
+      .execute();
+
+    await job.run();
+    const n = await db
+      .selectFrom('notifications')
+      .selectAll()
+      .where('user_id', '=', A)
+      .executeTakeFirstOrThrow();
+
+    expect(n.title).toBe('Belum belajar hari ini');
+    expect((n.data as { current_streak: number }).current_streak).toBe(0);
   });
 });

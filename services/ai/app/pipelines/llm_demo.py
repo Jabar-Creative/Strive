@@ -44,6 +44,7 @@ _LINKEDIN = re.compile(r"(?:https?://)?(?:www\.)?linkedin\.com/\S+", re.I)
 _BARIS_PENGALAMAN = re.compile(r"^(.+?),\s*(.+?)\s*\((.+?)\s+-\s+(.+?)\)(?:\.\s*(.*))?$")
 # "gelar, institusi (mulai - selesai)" — tahun opsional.
 _BARIS_PENDIDIKAN = re.compile(r"^(.+?),\s*(.+?)(?:\s*\((.+?)\))?$")
+_TANGGAL_AWAL = re.compile(r"^\d{4}-\d{2}\b")
 
 
 def _perkiraan_token(teks: str) -> int:
@@ -81,8 +82,13 @@ def susun_cv_demo(sumber: str) -> dict[str, object]:
         kontak["email"] = m.group(0)
     if m := _LINKEDIN.search(teks):
         kontak["linkedin"] = m.group(0)
-    if m := _TELEPON.search(teks):
-        kontak["telepon"] = m.group(0).strip()
+    # Rentang tanggal "2021-08 - 2025-07" juga cocok pola telepon; tanpa
+    # penyaring ini CV tanpa nomor telepon mendapat nomor karangan dari
+    # tanggal pendidikannya.
+    for m in _TELEPON.finditer(teks):
+        if not _TANGGAL_AWAL.match(m.group(0)):
+            kontak["telepon"] = m.group(0).strip()
+            break
 
     cv["nama"] = baris[0][:120]
     bagian = "awal"
@@ -117,11 +123,17 @@ def susun_cv_demo(sumber: str) -> dict[str, object]:
                 }
             )
         elif bagian == "pendidikan" and (m := _BARIS_PENDIDIKAN.match(b)):
+            # `StructuredCV` punya SATU `tahun`; dari rentang "mulai - selesai"
+            # yang diambil tahun lulus. Rentang utuh tidak lolos aturan ATS
+            # `format-tanggal` (−4), jadi CV profil yang benar dihukum.
+            tahun = (m.group(3) or "").strip()
+            if " - " in tahun:
+                tahun = tahun.rsplit(" - ", 1)[1].strip()
             pendidikan.append(
                 {
                     "gelar": m.group(1).strip(),
                     "institusi": m.group(2).strip(),
-                    "tahun": (m.group(3) or "").strip() or None,
+                    "tahun": None if tahun.lower() in ("", "sekarang") else tahun,
                 }
             )
         elif bagian == "keterampilan":

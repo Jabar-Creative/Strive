@@ -19,6 +19,7 @@ import {
   pesanGalatCv,
   pilihSumber,
   pollingBerhenti,
+  profilKeBody,
   statusTiba,
   temuanDari,
   ulangiPercobaan,
@@ -51,7 +52,9 @@ export function CvBuilderScreen() {
       api.getActivePricing({ signal: batal.signal }),
       api.getMe({ signal: batal.signal }),
     ])
-      .then(([harga, aku]) => setState((s) => cvSiap(s, harga.cv_cost_coins, aku.display_name)))
+      .then(([harga, aku]) =>
+        setState((s) => cvSiap(s, harga.cv_cost_coins, aku.display_name, aku.email)),
+      )
       .catch(() => setState(cvGagal('NETWORK')));
     return () => batal.abort();
   }, [api]);
@@ -118,17 +121,7 @@ export function CvBuilderScreen() {
             target_role: state.targetRole.trim(),
             language: 'id' as const,
             source: 'profile' as const,
-            profile: {
-              nama: state.profil.nama.trim(),
-              ...(state.profil.headline.trim() ? { headline: state.profil.headline.trim() } : {}),
-              ...(state.profil.ringkasan.trim()
-                ? { ringkasan: state.profil.ringkasan.trim() }
-                : {}),
-              keterampilan: state.profil.keterampilan
-                .split(',')
-                .map((k) => k.trim())
-                .filter((k) => k !== ''),
-            },
+            profile: profilKeBody(state.profil),
           };
     api
       .generateCv(body, kunciRef.current)
@@ -285,6 +278,197 @@ export function CvBuilderScreen() {
                 data-testid="cv-keterampilan"
               />
             </div>
+            <fieldset className="flex flex-col gap-3">
+              <legend className="text-sm font-semibold">Kontak</legend>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-email">
+                    Email
+                  </label>
+                  <input
+                    id="cv-email"
+                    type="email"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    autoComplete="email"
+                    maxLength={320}
+                    value={state.profil.email}
+                    onChange={(e) => setState((s) => isiProfil(s, 'email', e.target.value))}
+                    data-testid="cv-email"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-telepon">
+                    Nomor telepon
+                  </label>
+                  <input
+                    id="cv-telepon"
+                    type="tel"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    placeholder="0812-3456-7890"
+                    autoComplete="tel"
+                    maxLength={40}
+                    value={state.profil.telepon}
+                    onChange={(e) => setState((s) => isiProfil(s, 'telepon', e.target.value))}
+                    data-testid="cv-telepon"
+                  />
+                </div>
+              </div>
+            </fieldset>
+            <fieldset className="flex flex-col gap-3">
+              <legend className="text-sm font-semibold">
+                Pengalaman terakhir{' '}
+                <span className="font-normal text-ink-500">
+                  · magang, organisasi, atau kerja paruh waktu
+                </span>
+              </legend>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-posisi">
+                    Posisi
+                  </label>
+                  <input
+                    id="cv-posisi"
+                    type="text"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    placeholder="mis. Staf Riset BEM"
+                    maxLength={200}
+                    value={state.profil.posisi}
+                    onChange={(e) => setState((s) => isiProfil(s, 'posisi', e.target.value))}
+                    data-testid="cv-posisi"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-perusahaan">
+                    Organisasi atau perusahaan
+                  </label>
+                  <input
+                    id="cv-perusahaan"
+                    type="text"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    maxLength={200}
+                    value={state.profil.perusahaan}
+                    onChange={(e) => setState((s) => isiProfil(s, 'perusahaan', e.target.value))}
+                    data-testid="cv-perusahaan"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-mulai-kerja">
+                    Mulai
+                  </label>
+                  <input
+                    id="cv-mulai-kerja"
+                    type="month"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    value={state.profil.mulaiKerja}
+                    onChange={(e) => setState((s) => isiProfil(s, 'mulaiKerja', e.target.value))}
+                    data-testid="cv-mulai-kerja"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-selesai-kerja">
+                    Selesai <span className="font-normal text-ink-500">· opsional</span>
+                  </label>
+                  <input
+                    id="cv-selesai-kerja"
+                    type="month"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    value={state.profil.selesaiKerja}
+                    onChange={(e) => setState((s) => isiProfil(s, 'selesaiKerja', e.target.value))}
+                    data-testid="cv-selesai-kerja"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="text-sm font-medium" htmlFor="cv-deskripsi-kerja">
+                  Capaian{' '}
+                  <span className="font-normal text-ink-500">· satu per baris, sertakan angka</span>
+                </label>
+                <textarea
+                  id="cv-deskripsi-kerja"
+                  className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  rows={3}
+                  maxLength={2000}
+                  placeholder="Menyusun survei untuk 300 responden"
+                  value={state.profil.deskripsiKerja}
+                  onChange={(e) => setState((s) => isiProfil(s, 'deskripsiKerja', e.target.value))}
+                  data-testid="cv-deskripsi-kerja"
+                />
+              </div>
+            </fieldset>
+            <fieldset className="flex flex-col gap-3">
+              <legend className="text-sm font-semibold">Pendidikan</legend>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-gelar">
+                    Jenjang atau gelar
+                  </label>
+                  <input
+                    id="cv-gelar"
+                    type="text"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    placeholder="mis. S1"
+                    maxLength={200}
+                    value={state.profil.gelar}
+                    onChange={(e) => setState((s) => isiProfil(s, 'gelar', e.target.value))}
+                    data-testid="cv-gelar"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-jurusan">
+                    Jurusan <span className="font-normal text-ink-500">· opsional</span>
+                  </label>
+                  <input
+                    id="cv-jurusan"
+                    type="text"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    maxLength={200}
+                    value={state.profil.jurusan}
+                    onChange={(e) => setState((s) => isiProfil(s, 'jurusan', e.target.value))}
+                    data-testid="cv-jurusan"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-institusi">
+                    Kampus
+                  </label>
+                  <input
+                    id="cv-institusi"
+                    type="text"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    maxLength={200}
+                    value={state.profil.institusi}
+                    onChange={(e) => setState((s) => isiProfil(s, 'institusi', e.target.value))}
+                    data-testid="cv-institusi"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-mulai-studi">
+                    Mulai
+                  </label>
+                  <input
+                    id="cv-mulai-studi"
+                    type="month"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    value={state.profil.mulaiStudi}
+                    onChange={(e) => setState((s) => isiProfil(s, 'mulaiStudi', e.target.value))}
+                    data-testid="cv-mulai-studi"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium" htmlFor="cv-selesai-studi">
+                    Lulus <span className="font-normal text-ink-500">· opsional</span>
+                  </label>
+                  <input
+                    id="cv-selesai-studi"
+                    type="month"
+                    className="mt-1 w-full rounded-2xl border border-input bg-surface px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    value={state.profil.selesaiStudi}
+                    onChange={(e) => setState((s) => isiProfil(s, 'selesaiStudi', e.target.value))}
+                    data-testid="cv-selesai-studi"
+                  />
+                </div>
+              </div>
+            </fieldset>
           </div>
         )}
 
