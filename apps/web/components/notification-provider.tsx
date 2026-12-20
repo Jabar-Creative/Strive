@@ -10,6 +10,8 @@ import {
   type ReactNode,
 } from 'react';
 
+import { usePathname } from 'next/navigation';
+
 import { ApiError, createApiClient } from '@/lib/api-client';
 import {
   bellGagal,
@@ -53,11 +55,16 @@ function useNotifier() {
     [api],
   );
 
+  // Layout (student) TIDAK di-mount ulang saat berpindah halaman, jadi
+  // daftar yang dimuat sekali di awal basi sampai reload (QA 15 Des #11):
+  // notifikasi yang lahir dari aksi di halaman lain tidak pernah muncul.
+  // Memuat ulang per perpindahan halaman = satu GET kecil per navigasi.
+  const pathname = usePathname();
   useEffect(() => {
     const batal = new AbortController();
     muat(batal.signal);
     return () => batal.abort();
-  }, [muat]);
+  }, [muat, pathname]);
 
   // Lencana harus jujur saat pengguna kembali ke tab — pola L-05/S-03.
   useEffect(() => {
