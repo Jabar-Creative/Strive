@@ -23,12 +23,24 @@ export interface StatusStreakInput {
    * streak" di situ berbohong soal urgensi.
    */
   freezeUsedToday: boolean;
+  /**
+   * Rekor terpanjang dari GET /hub. Bersama `currentStreak === 0` ia
+   * membedakan pengguna yang BELUM PERNAH punya streak dari yang streak-nya
+   * terhenti (QA 15 Des #10). Tanpa nilai ini dianggap pernah punya.
+   */
+  longestStreak?: number;
 }
 
 export interface StatusStreakHasil {
   status: StatusStreak;
   /** Kalimat pembuka di kartu streak. */
   kop: string;
+  /**
+   * `true` = belum pernah punya streak sama sekali. Status tetap `broken`
+   * (empat status PRD §14.4 tidak bertambah), tapi layar tidak boleh
+   * menyebutnya "terhenti": tidak ada yang terhenti.
+   */
+  pertama: boolean;
 }
 
 /**
@@ -39,18 +51,26 @@ export interface StatusStreakHasil {
  */
 export function statusStreak(input: StatusStreakInput): StatusStreakHasil {
   if (input.currentStreak === 0) {
-    return { status: 'broken', kop: 'Mulai lagi hari ini' };
+    if (input.longestStreak === 0) {
+      return { status: 'broken', kop: 'Nyalakan streak pertamamu', pertama: true };
+    }
+    return { status: 'broken', kop: 'Mulai lagi hari ini', pertama: false };
   }
   if (input.freezeUsedToday) {
-    return { status: 'frozen', kop: `Streak ${input.currentStreak} hari dibekukan` };
+    return {
+      status: 'frozen',
+      kop: `Streak ${input.currentStreak} hari dibekukan`,
+      pertama: false,
+    };
   }
   if (input.atRiskToday) {
     return {
       status: 'at_risk',
       kop: `Streak ${input.currentStreak} hari menunggu`,
+      pertama: false,
     };
   }
-  return { status: 'active', kop: `Streak ${input.currentStreak} hari menyala` };
+  return { status: 'active', kop: `Streak ${input.currentStreak} hari menyala`, pertama: false };
 }
 
 /**

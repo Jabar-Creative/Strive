@@ -330,7 +330,7 @@ export function createApiClient(config: ApiClientConfig) {
      * dua tempat yang menua dengan kecepatan berbeda.
      */
     getMe(opts?: Pick<RequestOptions, 'signal'>) {
-      return request<{ id: string; display_name: string; role: string }>('/me', {
+      return request<{ id: string; display_name: string; email: string; role: string }>('/me', {
         signal: opts?.signal,
       });
     },

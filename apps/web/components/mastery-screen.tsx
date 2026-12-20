@@ -280,10 +280,14 @@ export function MasteryScreen() {
               <ol className="space-y-4">
                 {pertanyaan(sesiWawancara).map((q, i) => (
                   <li key={i} className="space-y-1">
-                    <p className="text-sm font-medium">
+                    {/* <label>, bukan <p>: tanpanya kelima textarea tidak punya nama
+                        aksesibel dan pembaca layar hanya menyebut "edit teks"
+                        (QA 15 Des #12). */}
+                    <label htmlFor={`jawaban-${i}`} className="block text-sm font-medium">
                       {i + 1}. {q}
-                    </p>
+                    </label>
                     <textarea
+                      id={`jawaban-${i}`}
                       value={jawaban[i] ?? ''}
                       onChange={(e) => ubahJawaban(i, e.target.value)}
                       readOnly={!bolehKirim(sesiWawancara.status)}
@@ -352,7 +356,11 @@ export function MasteryScreen() {
             </>
           ) : (
             <>
+              <label htmlFor="draf-statement" className="sr-only">
+                Draf personal statement
+              </label>
               <textarea
+                id="draf-statement"
                 value={statement}
                 onChange={(e) => ubahStatement(e.target.value)}
                 rows={10}

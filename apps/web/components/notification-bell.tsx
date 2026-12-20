@@ -42,8 +42,12 @@ export function NotificationBell() {
   // kembali. Layar tidak pernah berbohong, dan itu cukup.
   const klikItem = (id: string) => tandai(id);
 
+  // Di HP wadahnya TIDAK `relative`: panel menempel ke header (sticky, jadi
+  // ikut jadi containing block) selebar layar dikurangi tepi. Menempel ke
+  // lonceng membuatnya terpotong di kiri pada 320–390 px, karena tombol
+  // Keluar ada di kanan lonceng (QA 15 Des #13).
   return (
-    <div className="relative">
+    <div className="sm:relative">
       <button
         type="button"
         className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-900 hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -52,7 +56,12 @@ export function NotificationBell() {
         aria-label={
           state.belumDibaca > 0 ? `Notifikasi, ${state.belumDibaca} belum dibaca` : 'Notifikasi'
         }
-        onClick={() => setTerbuka((v) => !v)}
+        onClick={() => {
+          // Membuka panel = ingin melihat keadaan SEKARANG, bukan saat
+          // halaman terakhir dimuat.
+          if (!terbuka) muat();
+          setTerbuka((v) => !v);
+        }}
         data-testid="tombol-lonceng"
       >
         <Ikon nama="lonceng" />
@@ -70,12 +79,13 @@ export function NotificationBell() {
         <div
           role="dialog"
           aria-label="Daftar notifikasi"
-          className="absolute right-0 z-10 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-card bg-surface ring-1 ring-line p-2 shadow-lg"
+          className="absolute inset-x-4 top-full z-10 mt-2 rounded-card sm:inset-x-auto sm:right-0 sm:top-auto sm:w-80 bg-surface ring-1 ring-line p-2 shadow-lg"
           data-testid="panel-notifikasi"
         >
           {state.notifikasi.length === 0 ? (
             <p className="px-2 py-3 text-sm text-ink-500">
-              Belum ada notifikasi. Selesaikan lesson pertamamu untuk memulai.
+              Belum ada notifikasi. Pengingat streak, hasil review, dan kabar squad akan muncul di
+              sini.
             </p>
           ) : (
             <ul className="flex max-h-80 flex-col gap-1 overflow-y-auto">

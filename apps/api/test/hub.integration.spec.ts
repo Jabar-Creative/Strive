@@ -188,6 +188,43 @@ describe('HubService (database nyata)', () => {
     expect(h.streak.timezone).toBe('Pacific/Kiritimati');
   });
 
+  it('streak yang sudah PUTUS dilaporkan 0, bukan angka tersimpan yang basi', async () => {
+    if (!reachable) return;
+    // Zona jauh dari UTC supaya "kemarin" lokal berbeda dari "kemarin" UTC
+    // di sebagian jam — ekspresinya wajib memakai tanggal lokal.
+    await setZona(USER, 'Pacific/Kiritimati');
+    const t = await sql<{ hari_ini: string; kemarin: string; lusa_lalu: string }>`
+      SELECT to_char((now() AT TIME ZONE s.timezone)::date, 'YYYY-MM-DD')     AS hari_ini,
+             to_char((now() AT TIME ZONE s.timezone)::date - 1, 'YYYY-MM-DD') AS kemarin,
+             to_char((now() AT TIME ZONE s.timezone)::date - 2, 'YYYY-MM-DD') AS lusa_lalu
+      FROM streaks s WHERE s.user_id = ${USER}
+    `.execute(db);
+    const { hari_ini, kemarin, lusa_lalu } = t.rows[0]!;
+    const setel = (tanggal: string) =>
+      db
+        .updateTable('streaks')
+        .set({ current_streak: 5, longest_streak: 7, last_activity_date: tanggal })
+        .where('user_id', '=', USER)
+        .execute();
+
+    // Aktif dua hari lalu: StreakService akan memulai dari 1 di aktivitas
+    // berikutnya, jadi streak 5 itu SUDAH mati. Rekor tidak ikut turun.
+    await setel(lusa_lalu);
+    let h = await hub.forUser(USER);
+    expect(h.streak.current_streak, 'streak putus').toBe(0);
+    expect(h.streak.longest_streak).toBe(7);
+
+    await setel(kemarin);
+    h = await hub.forUser(USER);
+    expect(h.streak.current_streak, 'kemarin = masih hidup, berisiko').toBe(5);
+    expect(h.streak.at_risk_today).toBe(true);
+
+    await setel(hari_ini);
+    h = await hub.forUser(USER);
+    expect(h.streak.current_streak).toBe(5);
+    expect(h.streak.at_risk_today).toBe(false);
+  });
+
   it('freeze_used_today: hanya hari lokal INI, bukan "pernah pakai freeze"', async () => {
     if (!reachable) return;
     expect((await hub.forUser(USER)).streak.freeze_used_today, 'belum pernah memakai freeze').toBe(
