@@ -72,6 +72,7 @@ export const LABEL_AKSI: Record<string, string> = {
   'auth.sessions_revoked': 'Cabut semua sesi',
   'coin.settle': 'Koin dilunasi',
   'coin.release': 'Koin dikembalikan',
+  'coin.reconcile': 'Rekonsiliasi koin',
   'notification.email_failed': 'Email gagal',
   'outbox.dead_letter': 'Event gagal permanen',
 };

@@ -58,7 +58,7 @@ export function NotificationBell() {
         <Ikon nama="lonceng" />
         {state.belumDibaca > 0 ? (
           <span
-            className="absolute -right-1 -top-1 min-w-5 rounded-full bg-brand px-1.5 text-center font-num text-xs font-semibold leading-5 text-lime-300"
+            className="absolute -right-1 -top-1 min-w-5 rounded-full bg-brand px-1.5 text-center font-num text-xs font-semibold leading-5 text-on-brand"
             data-testid="lencana-belum-dibaca"
           >
             {state.belumDibaca > 99 ? '99+' : state.belumDibaca}

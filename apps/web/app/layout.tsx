@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Onest } from 'next/font/google';
 import './globals.css';
 import { DemoBanner } from '@/components/demo-banner';
+import { SKRIP_TEMA } from '@/lib/tema';
 
 // Revamp "Saku" (16 Des 2026, keputusan fatih): SATU keluarga font, Onest,
 // untuk judul, isi, dan angka. Peran dibedakan lewat ukuran dan bobot, bukan
@@ -35,10 +36,14 @@ export const viewport: Viewport = { themeColor: '#111311' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" suppressHydrationWarning className={fontOnest.variable}>
+      <head>
+        {/* Sebelum dilukis, supaya mode gelap tidak berkedip putih — lib/tema.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA }} />
+      </head>
       <body className="min-h-screen font-body text-body antialiased">
         <a
           href="#konten"
-          className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-ctl bg-brand px-4 py-2 font-semibold text-lime-300 transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-ctl bg-brand px-4 py-2 font-semibold text-on-brand transition-transform focus:translate-y-0"
         >
           Lewati ke konten utama
         </a>

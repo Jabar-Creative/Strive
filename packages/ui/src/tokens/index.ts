@@ -62,6 +62,22 @@ export const colorTokens = {
   surface: { light: '#FFFFFF', dark: '#1B1D1A', meaning: 'Latar kartu.' },
   line: { light: '#E2E4DC', dark: '#2C2F2A', meaning: 'Garis pemisah.' },
   'line-strong': { light: '#8A8F84', dark: '#6B7066', meaning: 'Garis kontrol (input), >= 3:1.' },
+  'on-brand': {
+    light: '#D7FF3A',
+    dark: '#111311',
+    meaning: 'Teks/ikon di atas tombol brand (brand berbalik jadi lime di mode gelap).',
+  },
+  'on-lime': {
+    light: '#111311',
+    dark: '#111311',
+    meaning: 'Teks/ikon di atas lime-300. Selalu gelap: lime terang di kedua mode.',
+  },
+  panel: {
+    light: '#111311',
+    dark: '#262922',
+    meaning: 'Panel sorotan gelap (kartu streak, saldo). Tetap gelap di kedua mode.',
+  },
+  'on-panel': { light: '#F3F4EF', dark: '#F1F2EC', meaning: 'Teks utama di atas panel.' },
 } as const satisfies Record<string, ColorToken>;
 
 export type ColorTokenName = keyof typeof colorTokens;

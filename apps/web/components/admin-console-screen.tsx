@@ -14,7 +14,10 @@ import {
 import { apiBase } from '@/lib/api-base';
 import { createApiClient } from '@/lib/api-client';
 
-const KARTU = 'rounded-card bg-surface p-4 ring-1 ring-line';
+import { Ikon } from './ikon';
+
+const KARTU = 'rounded-card bg-surface p-4 ring-1 ring-line lg:p-5';
+const WADAH = 'mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 pb-8 pt-5 lg:px-8 lg:pt-8';
 
 /**
  * Konsol superadmin read-only — pengganti sementara Retool di site demo
@@ -41,7 +44,7 @@ export function AdminConsoleScreen() {
 
   if (gagal) {
     return (
-      <section className="mx-auto w-full max-w-6xl px-4 pb-8 pt-6">
+      <section className={WADAH}>
         <div className={`${KARTU} text-sm`}>
           Ringkasan admin tidak bisa dimuat. Muat ulang halaman.
         </div>
@@ -50,7 +53,9 @@ export function AdminConsoleScreen() {
   }
   if (!data) {
     return (
-      <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-6 text-sm text-ink-500">Memuat…</div>
+      <div className={`${WADAH} text-sm text-ink-500`} aria-busy="true">
+        Memuat ringkasan…
+      </div>
     );
   }
 
@@ -69,25 +74,45 @@ export function AdminConsoleScreen() {
   ];
 
   return (
-    <section
-      className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-8 pt-6"
-      data-testid="konsol-admin"
-    >
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Konsol superadmin</h1>
-        <p className="mt-1 text-sm text-ink-500">
-          Ringkasan read-only. Data hari ini memakai tanggal WIB.
-        </p>
+    <section className={WADAH} data-testid="konsol-admin">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink-900 lg:text-[34px]">
+            Konsol superadmin
+          </h1>
+          <p className="mt-1 max-w-prose text-[15px] text-ink-500">
+            Ringkasan read-only. Data hari ini memakai tanggal WIB.
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-ctl bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink-500 ring-1 ring-line">
+          <Ikon nama="gembok" className="size-3.5" />
+          Hanya baca
+        </span>
       </div>
 
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {angka.map(([label, nilai, sub]) => (
-          <li key={label} className={KARTU}>
-            <p className="text-label text-ink-500">{label}</p>
-            <p className="font-num mt-1 text-2xl font-bold">{nilai}</p>
-            <p className="mt-0.5 text-label text-ink-500">{sub}</p>
-          </li>
-        ))}
+        {angka.map(([label, nilai, sub], i) => {
+          // Angka pertama jadi panel sorotan, seperti kartu streak di Beranda.
+          const sorot = i === 0;
+          return (
+            <li
+              key={label}
+              className={sorot ? 'rounded-card bg-panel p-4 text-on-panel lg:p-5' : KARTU}
+            >
+              <p className={`text-sm font-medium ${sorot ? 'text-on-panel/75' : 'text-ink-500'}`}>
+                {label}
+              </p>
+              <p
+                className={`mt-1 font-num text-[28px] font-extrabold leading-tight tracking-tight ${sorot ? 'text-lime-300' : ''}`}
+              >
+                {nilai}
+              </p>
+              <p className={`mt-0.5 text-sm ${sorot ? 'text-on-panel/75' : 'text-ink-500'}`}>
+                {sub}
+              </p>
+            </li>
+          );
+        })}
       </ul>
 
       <GrafikAktivitas aktivitas={data.aktivitas} />
@@ -148,15 +173,28 @@ function GrafikAktivitas({ aktivitas }: { aktivitas: AdminOverview['aktivitas'] 
   const maks = Math.max(1, ...aktivitas.map((a) => a.attempt));
   return (
     <div className={KARTU}>
-      <p className="font-medium">Lesson selesai, 14 hari terakhir</p>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-lg font-bold">Lesson selesai, 14 hari terakhir</h2>
+        <p className="flex items-center gap-1.5 text-sm text-ink-500">
+          <span
+            aria-hidden="true"
+            className="inline-block size-2.5 rounded-sm bg-lime-300 ring-1 ring-ink-900/20"
+          />
+          hari ini
+        </p>
+      </div>
       <div className="mt-4 flex h-40 items-end gap-0.5 border-b border-line" aria-hidden="true">
-        {aktivitas.map((a) => (
+        {aktivitas.map((a, i) => (
           <div
             key={a.tanggal}
             className="group relative flex h-full flex-1 items-end justify-center"
           >
             <div
-              className="w-full max-w-8 rounded-t bg-brand transition-opacity group-hover:opacity-80"
+              className={`w-full max-w-8 rounded-t transition-opacity group-hover:opacity-80 ${
+                i === aktivitas.length - 1
+                  ? 'bg-lime-300 ring-1 ring-inset ring-ink-900/20'
+                  : 'bg-line-strong'
+              }`}
               style={{ height: `${Math.max(2, (a.attempt / maks) * 100)}%` }}
             />
             <div className="pointer-events-none absolute bottom-full z-10 mb-1 hidden whitespace-nowrap rounded-ctl bg-ink-900 px-2 py-1 text-label text-surface group-hover:block">
@@ -210,13 +248,13 @@ function Tabel({
 }) {
   return (
     <div className={`${KARTU} overflow-x-auto`}>
-      <p className="font-medium">{judul}</p>
+      <h2 className="text-lg font-bold">{judul}</h2>
       {baris.length === 0 ? (
         <p className="mt-2 text-sm text-ink-500">{kosong}</p>
       ) : (
         <table className="mt-2 w-full text-left text-sm">
           <thead>
-            <tr className="text-label text-ink-500">
+            <tr className="text-xs uppercase tracking-wide text-ink-500">
               {kolom.map((k) => (
                 <th key={k} className="whitespace-nowrap py-1.5 pr-3 font-medium">
                   {k}
@@ -226,7 +264,7 @@ function Tabel({
           </thead>
           <tbody>
             {baris.map((b, i) => (
-              <tr key={i} className="border-t border-line">
+              <tr key={i} className="border-t border-line hover:bg-paper">
                 {b.map((sel, j) => (
                   <td key={j} className="whitespace-nowrap py-1.5 pr-3">
                     {sel}

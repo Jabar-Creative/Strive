@@ -70,7 +70,11 @@
  * literal (bukan `var()`) dan sengaja identik di kedua mode.
  */
 @layer base {
-  :root {
+  /* `.terang` = pulau mode terang di dalam halaman gelap (mis. blok lime di
+     halaman depan, yang isinya tombol hitam + teks hitam). Lihat catatan
+     audit mode gelap di blok `.dark` warna di bawah. */
+  :root,
+  .terang {
     --background: var(--color-paper);
     --foreground: var(--color-ink-900);
     --card: var(--color-surface);
@@ -121,9 +125,11 @@
     --accent: var(--color-line);
     --accent-foreground: var(--color-ink-900);
     --destructive: var(--color-rose-500);
-    --destructive-foreground: var(--ink-on-accent);
+    /* Mode gelap: rose/mint jadi terang (#FF7B7B, #4FD18B) — putih di atasnya
+       hanya 2,3:1 dan 1,9:1. Teks hitam: 7,6:1 dan 10,4:1. */
+    --destructive-foreground: #111311;
     --success: var(--color-mint-500);
-    --success-foreground: var(--ink-on-accent);
+    --success-foreground: #111311;
     --border: var(--color-line);
     --input: var(--color-line-strong);
     --ring: var(--color-brand);
@@ -144,7 +150,8 @@
    * komponen item F-07 (Dev B), lihat komentar di atas blok shadcn. F-06
    * (blok ini) hanya menyediakan tokennya; F-07 yang memasangnya ke slot.
    */
-  :root {
+  :root,
+  .terang {
     /* Revamp arah "Saku" (16 Des 2026, keputusan fatih: token PRD §14.1
        boleh diubah). Hitam = aksi utama, lime = sorotan/aktif, oranye =
        streak saja. Setiap warna teks di sini >= 4.5:1 di atas paper DAN
@@ -163,6 +170,14 @@
     --color-surface: #ffffff;
     --color-line: #e2e4dc;
     --color-line-strong: #8a8f84;
+    /* Pasangan teks + panel (mode gelap, 20 Des 2026). Lihat komentar di
+       blok .dark di bawah: lime tetap terang di KEDUA mode, jadi teks di
+       atasnya wajib selalu gelap; dan `brand` berbalik jadi lime di mode
+       gelap, jadi teks di atas tombol brand ikut berbalik. */
+    --color-on-brand: #d7ff3a;
+    --color-on-lime: #111311;
+    --color-panel: #111311;
+    --color-on-panel: #f3f4ef;
   }
 
   .dark {
@@ -180,6 +195,23 @@
     --color-surface: #1b1d1a;
     --color-line: #2c2f2a;
     --color-line-strong: #6b7066;
+    /*
+     * Audit mode gelap 20 Des 2026. Tiga pola revamp "Saku" pecah di sini
+     * karena memakai token yang nilainya BERBALIK di mode gelap:
+     *   - `bg-brand text-lime-300` (tombol): brand jadi lime → lime di atas
+     *     lime. Pakai `text-on-brand` (lime / hitam).
+     *   - `bg-lime-300 text-ink-900|text-brand`: ink-900 dan brand jadi
+     *     terang, lime tidak → terang di atas lime. Pakai `text-on-lime`
+     *     (selalu hitam; 16,9:1).
+     *   - panel gelap `bg-brand text-paper`: jadi blok lime raksasa, dan
+     *     isinya yang `text-lime-300` hilang. Pakai `bg-panel text-on-panel`:
+     *     tetap panel gelap (sedikit lebih terang dari surface supaya
+     *     terbaca sebagai lapisan), lime di atasnya 13,1:1.
+     */
+    --color-on-brand: #111311;
+    --color-on-lime: #111311;
+    --color-panel: #262922;
+    --color-on-panel: #f1f2ec;
   }
 
   /*
@@ -229,6 +261,16 @@
 }
 
 @layer base {
+  /* Scrollbar, kontrol form bawaan, dan autofill ikut mode gelap. */
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  .terang {
+    color-scheme: light;
+  }
   * {
     @apply border-border;
   }

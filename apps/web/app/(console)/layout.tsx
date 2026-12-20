@@ -1,24 +1,25 @@
-import { Nav } from '@/components/nav';
-
-const LINKS = [
-  { href: '/mentor', label: 'Antrean validasi' },
-  { href: '/admin', label: 'Superadmin' },
-] as const;
+import { ConsoleShell } from '@/components/console-shell';
+import { SaklarTema } from '@/components/saklar-tema';
+import { TombolKeluar } from '@/components/tombol-keluar';
 
 /**
  * Layout (console) — profil kepadatan "Console": radius 8px, tanpa maskot,
- * tanpa animasi perayaan (docs/PRD.md §14.3).
- * `data-density="console"` mengaktifkan `--r-card`/`--r-ctl`/`--t-base`/
- * `--t-cel` versi Console dari app/globals.css untuk seluruh turunan
- * elemen ini (lihat komentar profil kepadatan di globals.css).
+ * tanpa animasi perayaan (docs/PRD.md §14.3). `data-density="console"`
+ * dipasang di `<main>` kerangka (components/console-shell.tsx).
  * Mentor dan Superadmin adalah DUA peran berbeda: guard memeriksa peran yang
  * tepat, bukan "minimal" — docs/PRD.md §2.3.
  */
 export default function ConsoleLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main id="konten" data-density="console">
-      <Nav links={LINKS} />
+    <ConsoleShell
+      aksi={
+        <>
+          <SaklarTema />
+          <TombolKeluar />
+        </>
+      }
+    >
       {children}
-    </main>
+    </ConsoleShell>
   );
 }
