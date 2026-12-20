@@ -2,12 +2,15 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { Button } from '@strive/ui';
 import { Card, CardContent, CardDescription, CardHeader } from '@strive/ui';
 
+import { apiBase } from '@/lib/api-base';
+import { createApiClient } from '@/lib/api-client';
 import { authClient } from '@/lib/auth-client';
+import { berandaUntukPeran } from '@/lib/console-guard';
 import { validateLogin, type LoginErrors } from '@/lib/auth-forms';
 
 /**
@@ -27,10 +30,24 @@ export default function LoginPage() {
   // Sudah punya sesi? Layar masuk tidak untuk dia — AC "refresh halaman tidak
   // melempar keluar": pengguna yang sudah masuk DIARAHKAN ke depan, bukan
   // diminta kredensial ulang.
+  const api = useMemo(() => createApiClient({ baseUrl: apiBase() }), []);
   const { data: sesi } = authClient.useSession();
+
+  // Tujuan pertama menurut PERAN dari server (GET /me), bukan dari sesi
+  // Better-Auth yang tidak memuat `role`. Superadmin dilarang di rute
+  // student, jadi /hub baginya hanya layar FORBIDDEN_ROLE. /me gagal →
+  // /hub: benar untuk mayoritas, dan API tetap penjaganya.
+  const masukKeBeranda = useCallback(async () => {
+    const peran = await api.getMe().then(
+      (me) => me.role,
+      () => undefined,
+    );
+    router.replace(berandaUntukPeran(peran));
+  }, [api, router]);
+
   useEffect(() => {
-    if (sesi) router.replace('/hub');
-  }, [sesi, router]);
+    if (sesi) void masukKeBeranda();
+  }, [sesi, masukKeBeranda]);
 
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
@@ -47,7 +64,7 @@ export default function LoginPage() {
       setGagal(pesanGagal(hasil.error.code ?? null));
       return;
     }
-    router.replace('/hub');
+    await masukKeBeranda();
   }
 
   return (
