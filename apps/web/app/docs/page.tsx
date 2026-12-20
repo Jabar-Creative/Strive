@@ -183,7 +183,11 @@ export default function DocsPage() {
                 dan selalu menjadi Student. Peran Mentor dan Superadmin hanya bisa diberikan oleh
                 operator.
               </li>
-              <li>Untuk keluar, tekan Keluar di pojok kanan atas.</li>
+              <li>
+                Tekan <strong>Akun</strong> di pojok kanan atas (
+                <span className="font-num">/akun</span>) untuk keluar, ganti password, ubah nama dan
+                zona waktu, serta memilih mode terang atau gelap.
+              </li>
             </ol>
 
             {MODE_DEMO ? (

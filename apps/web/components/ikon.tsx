@@ -95,6 +95,12 @@ const PATHS = {
       <path d="m9 14 2 2 4-4.5" />
     </>
   ),
+  orang: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
   grafik: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   gembok: (
     <>

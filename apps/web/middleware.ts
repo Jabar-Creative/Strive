@@ -46,21 +46,28 @@ const RUTE_STUDENT = [
   '/wallet',
 ] as const;
 
-function ruteStudent(pathname: string): boolean {
-  return RUTE_STUDENT.some((r) => pathname === r || pathname.startsWith(`${r}/`));
+/**
+ * Rute yang cukup butuh SESI, untuk peran apa pun: halaman Akun dipakai
+ * pelajar, mentor, dan superadmin. Peran dibaca layout-nya sendiri dari
+ * GET /me untuk memilih kerangka — bukan untuk menolak siapa pun.
+ */
+const RUTE_BERSESI = [...RUTE_STUDENT, '/akun'] as const;
+
+function ruteBersesi(pathname: string): boolean {
+  return RUTE_BERSESI.some((r) => pathname === r || pathname.startsWith(`${r}/`));
 }
 
 export async function middleware(req: NextRequest) {
   const cookie = req.headers.get('cookie');
 
-  // Rute (student): cukup periksa KEBERADAAN cookie sesi, tanpa GET /me.
+  // Rute (student) dan /akun: cukup periksa KEBERADAAN cookie sesi, tanpa GET /me.
   // Tanpanya pengunjung yang belum masuk (atau baru keluar) mendarat di
   // layar galat yang mencetak pesan mentah API ("kirim cookie sesi atau
   // header Authorization Bearer") — temuan QA demo Railway, 15 Des 2026.
   // Sesi yang ada tapi basi tetap ditangani tiap layar lewat `code`
   // UNAUTHENTICATED; menambah satu GET /me per navigasi student hanya untuk
   // kasus itu adalah harga latensi yang tidak sepadan.
-  if (ruteStudent(req.nextUrl.pathname)) {
+  if (ruteBersesi(req.nextUrl.pathname)) {
     return cookie && COOKIE_SESI.test(cookie)
       ? NextResponse.next()
       : NextResponse.redirect(new URL('/login', req.url));
@@ -122,5 +129,6 @@ export const config = {
     '/mastery/:path*',
     '/store/:path*',
     '/wallet/:path*',
+    '/akun/:path*',
   ],
 };

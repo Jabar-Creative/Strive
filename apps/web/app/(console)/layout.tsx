@@ -1,8 +1,7 @@
 import { headers } from 'next/headers';
 
 import { ConsoleShell } from '@/components/console-shell';
-import { SaklarTema } from '@/components/saklar-tema';
-import { TombolKeluar } from '@/components/tombol-keluar';
+import { TautanAkun } from '@/components/tautan-akun';
 import { HEADER_PERAN } from '@/lib/console-guard';
 
 /**
@@ -17,15 +16,8 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
   // akan menolaknya (403). Peran dari middleware, yang sudah memutuskan akses.
   const peran = (await headers()).get(HEADER_PERAN);
   return (
-    <ConsoleShell
-      denganAdmin={peran === 'superadmin'}
-      aksi={
-        <>
-          <SaklarTema />
-          <TombolKeluar />
-        </>
-      }
-    >
+    // Mode warna dan Keluar tinggal di halaman Akun (/akun).
+    <ConsoleShell denganAdmin={peran === 'superadmin'} aksi={<TautanAkun />}>
       {children}
     </ConsoleShell>
   );

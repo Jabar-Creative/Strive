@@ -123,3 +123,26 @@ describe('middleware student (QA demo 15 Des)', () => {
     }
   });
 });
+
+describe('middleware /akun (semua peran)', () => {
+  it('tanpa cookie sesi → /login', async () => {
+    const fetchMock = mockMe(200, { role: 'mentor' });
+    const res = await middleware(permintaan('/akun'));
+    expect(new URL(res.headers.get('location')!).pathname).toBe('/login');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each(['student', 'mentor', 'superadmin'])(
+    'cookie sesi peran %s → lewat (bukan 403 konsol)',
+    async (role) => {
+      mockMe(200, { role });
+      const res = await middleware(permintaan('/akun', 'better-auth.session_token=abc.def'));
+      expect(res.status).toBe(200);
+      expect(res.headers.get('location')).toBeNull();
+    },
+  );
+
+  it('dijaga matcher', () => {
+    expect(config.matcher).toContain('/akun/:path*');
+  });
+});
