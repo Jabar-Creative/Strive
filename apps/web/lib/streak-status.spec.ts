@@ -18,7 +18,27 @@ describe('statusStreak', () => {
     expect(statusStreak({ currentStreak: 0, atRiskToday: false, freezeUsedToday: false })).toEqual({
       status: 'broken',
       kop: 'Mulai lagi hari ini',
+      pertama: false,
     });
+  });
+
+  it('pengguna baru (streak 0, rekor 0) bukan "terhenti" (QA 15 Des #10)', () => {
+    const hasil = statusStreak({
+      currentStreak: 0,
+      longestStreak: 0,
+      atRiskToday: true,
+      freezeUsedToday: false,
+    });
+    expect(hasil).toEqual({ status: 'broken', kop: 'Nyalakan streak pertamamu', pertama: true });
+    // Rekor > 0 = memang pernah punya streak, jadi "mulai lagi" tetap benar.
+    expect(
+      statusStreak({
+        currentStreak: 0,
+        longestStreak: 3,
+        atRiskToday: true,
+        freezeUsedToday: false,
+      }).pertama,
+    ).toBe(false);
   });
 
   it('belum aktif hari lokal = at_risk (dengan sisa jam), bukan active', () => {

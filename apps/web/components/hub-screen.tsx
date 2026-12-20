@@ -115,6 +115,7 @@ export function HubScreen() {
 
   const st = statusStreak({
     currentStreak: hub.streak.current_streak,
+    longestStreak: hub.streak.longest_streak,
     atRiskToday: hub.streak.at_risk_today,
     freezeUsedToday: hub.streak.freeze_used_today,
   });
@@ -160,12 +161,18 @@ export function HubScreen() {
                   <p className="mt-1 font-medium text-lime-300">{st.kop}</p>
                 </div>
               </div>
-              <StreakChip
-                status={st.status}
-                className="hidden border-paper/20 bg-paper/10 text-paper sm:inline-flex"
-              />
+              {st.pertama ? null : (
+                <StreakChip
+                  status={st.status}
+                  className="hidden border-paper/20 bg-paper/10 text-paper sm:inline-flex"
+                />
+              )}
             </div>
-            {st.status === 'broken' ? (
+            {st.pertama ? (
+              <p className="mt-4 text-sm text-paper/80" data-testid="streak-pertama">
+                Selesaikan satu kartu hari ini, dan hitungan streak-mu mulai dari 1.
+              </p>
+            ) : st.status === 'broken' ? (
               <p className="mt-4 text-sm text-paper/80">
                 Satu kartu hari ini menyalakannya kembali. Rekor terpanjangmu{' '}
                 {hub.streak.longest_streak} hari tetap tersimpan.
@@ -185,7 +192,7 @@ export function HubScreen() {
               </p>
             )}
             <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-paper/70">
-              <span>Rekor {hub.streak.longest_streak} hari</span>
+              {st.pertama ? null : <span>Rekor {hub.streak.longest_streak} hari</span>}
               {hub.streak.freeze_credits > 0 ? (
                 <span>{hub.streak.freeze_credits} pembeku streak tersisa</span>
               ) : null}

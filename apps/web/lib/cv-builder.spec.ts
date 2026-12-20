@@ -13,11 +13,13 @@ import {
   pesanGalatCv,
   pilihSumber,
   pollingBerhenti,
+  profilKeBody,
+  profilKosong,
   statusTiba,
   temuanDari,
   ulangiPercobaan,
 } from './cv-builder';
-import type { CvJobResponse } from '@strive/contracts';
+import { cvProfileSchema, type CvJobResponse } from '@strive/contracts';
 
 /**
  * Mesin layar ATS CV (AI-07) — aturan yang BUKAN render hidup di sini.
@@ -55,6 +57,13 @@ describe('mesin CV — fase layar', () => {
     expect(cvSiap(kutulis, 400, 'Rina').profil.nama).toBe('R. Melati');
     // Percobaan kedua tanpa perubahan juga tidak menimpa.
     expect(cvSiap(cvSiap(mulaiCv(), 400, 'Rina'), 400, 'Rina').profil.nama).toBe('Rina');
+  });
+
+  it('cvSiap: email akun ikut di-prefill sekali (QA 15 Des #9)', () => {
+    const isi = cvSiap(mulaiCv(), 400, 'Rina', 'rina@strive.demo');
+    expect(isi.profil.email).toBe('rina@strive.demo');
+    const kutulis = { ...isi, profil: { ...isi.profil, email: 'lain@contoh.id' } };
+    expect(cvSiap(kutulis, 400, 'Rina', 'rina@strive.demo').profil.email).toBe('lain@contoh.id');
   });
 
   it('isiTargetRole: terpotong di 120 karakter (batas kontrak)', () => {
@@ -233,3 +242,55 @@ function stateBersih(s: ReturnType<typeof mulaiCv>): boolean {
     s.galatJob === null
   );
 }
+
+describe('profilKeBody — form profil → body API (QA 15 Des #9)', () => {
+  const lengkap = {
+    ...profilKosong(),
+    nama: ' Rina ',
+    email: 'rina@strive.demo',
+    telepon: '0812-3456-7890',
+    posisi: 'Staf Riset',
+    perusahaan: 'BEM UI',
+    mulaiKerja: '2024-02',
+    deskripsiKerja: '• Menyusun survei untuk 300 responden\n\n- Menganalisis data dengan Python',
+    gelar: 'S1',
+    jurusan: 'Statistika',
+    institusi: 'Universitas Indonesia',
+    mulaiStudi: '2021-08',
+    selesaiStudi: '2025-07',
+    keterampilan: 'SQL, Python, ,R',
+  };
+
+  it('mengirim kontak, satu pengalaman, dan satu pendidikan', () => {
+    const body = profilKeBody(lengkap);
+    expect(body).toEqual({
+      nama: 'Rina',
+      kontak: { email: 'rina@strive.demo', telepon: '0812-3456-7890' },
+      pengalaman: [
+        {
+          posisi: 'Staf Riset',
+          perusahaan: 'BEM UI',
+          mulai: '2024-02',
+          deskripsi: 'Menyusun survei untuk 300 responden; Menganalisis data dengan Python',
+        },
+      ],
+      pendidikan: [
+        {
+          gelar: 'S1',
+          institusi: 'Universitas Indonesia',
+          mulai: '2021-08',
+          selesai: '2025-07',
+          jurusan: 'Statistika',
+        },
+      ],
+      keterampilan: ['SQL', 'Python', 'R'],
+    });
+    expect(cvProfileSchema.safeParse(body).success).toBe(true);
+  });
+
+  it('entri setengah terisi tidak dikirim, field kosong tidak jadi string kosong', () => {
+    const body = profilKeBody({ ...profilKosong(), nama: 'Rina', posisi: 'Staf', gelar: 'S1' });
+    expect(body).toEqual({ nama: 'Rina', keterampilan: [] });
+    expect(cvProfileSchema.safeParse(body).success).toBe(true);
+  });
+});
