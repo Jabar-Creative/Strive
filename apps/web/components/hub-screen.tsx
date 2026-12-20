@@ -132,7 +132,10 @@ export function HubScreen() {
   return (
     <div className={WADAH} data-testid="hub">
       <KepalaHalaman judul="Beranda" aksi={<CoinPill amount={hub.balance} />} />
-      <StreakWarningBanner />
+      {/* Peringatan "hampir putus" hanya benar selama streak MEMANG berisiko.
+          Notifikasinya tetap belum dibaca setelah lesson selesai, jadi tanpa
+          syarat ini banner bertahan di Hub yang sudah aktif (temuan 20 Des). */}
+      {st.status === 'at_risk' ? <StreakWarningBanner /> : null}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-5">

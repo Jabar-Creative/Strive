@@ -55,7 +55,10 @@ export class StreakWarningService {
       await this.notifications.create({
         userId: c.user_id,
         kind: 'streak_warning',
-        title: `Streak ${c.current_streak} hari hampir putus`,
+        title:
+          c.current_streak > 0
+            ? `Streak ${c.current_streak} hari hampir putus`
+            : 'Belum belajar hari ini',
         body:
           c.current_streak > 0
             ? `Kamu belum belajar hari ini. Satu micro-task saja cukup untuk menjaga streak ${c.current_streak} harimu.`
@@ -85,7 +88,15 @@ export class StreakWarningService {
       local_hour: string;
     }>`
       SELECT s.user_id,
-             s.current_streak,
+             -- Streak EFEKTIF — ekspresi yang SAMA dengan HubService. Angka
+             -- tersimpan streak yang sudah putus masih angka lama, dan
+             -- "Streak 5 hari hampir putus" untuk streak yang sudah mati dua
+             -- hari lalu adalah kebohongan.
+             CASE
+               WHEN s.last_activity_date >= (now() AT TIME ZONE s.timezone)::date - 1
+               THEN s.current_streak
+               ELSE 0
+             END AS current_streak,
              to_char((now() AT TIME ZONE s.timezone)::date, 'YYYY-MM-DD') AS local_date,
              EXTRACT(hour FROM (now() AT TIME ZONE s.timezone))::text     AS local_hour
       FROM streaks s
