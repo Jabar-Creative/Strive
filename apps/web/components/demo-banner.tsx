@@ -14,7 +14,7 @@ export function DemoBanner() {
     <div
       role="note"
       data-testid="demo-banner"
-      className="bg-brand px-4 py-1.5 text-center text-xs text-paper"
+      className="bg-panel px-4 py-1.5 text-center text-xs text-on-panel"
     >
       <strong className="text-lime-300">Mode demo.</strong> Tanpa uang sungguhan. Hasil cek
       kemiripan dan AI adalah contoh.

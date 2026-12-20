@@ -35,7 +35,7 @@ export const WADAH = 'mx-auto flex w-full max-w-5xl flex-col gap-5 px-4 pb-8 pt-
 
 /** Tombol utama: hitam dengan teks lime, pil, tinggi 48px. */
 export const TOMBOL_UTAMA =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500';
 
 /** Tombol kedua: garis hitam tipis. */
 export const TOMBOL_KEDUA =

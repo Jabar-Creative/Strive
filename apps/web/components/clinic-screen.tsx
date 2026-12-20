@@ -190,7 +190,7 @@ export function ClinicScreen() {
           htmlFor="berkas-klinik"
           className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-paper px-6 py-8 text-center transition-colors hover:bg-line peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
         >
-          <span className="grid size-12 place-items-center rounded-full bg-brand text-lime-300">
+          <span className="grid size-12 place-items-center rounded-full bg-brand text-on-brand">
             <Ikon nama="unggah" />
           </span>
           <span className="font-semibold">
@@ -233,7 +233,7 @@ export function ClinicScreen() {
           type="button"
           disabled={!pilihan || !!pilihan.tolak || mengirim || biaya?.cukup === false}
           onClick={() => void kirim()}
-          className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
+          className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
           data-testid="klinik-kirim"
         >
           {mengirim ? 'Mengirim…' : 'Kirim scan'}

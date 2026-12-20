@@ -64,6 +64,29 @@ def test_susun_cv_ujung_ke_ujung_dengan_klien_demo() -> None:
     assert hasil.pemakaian is not None and hasil.pemakaian.output_tokens > 0
 
 
+def test_pendidikan_rentang_jadi_tahun_lulus_dan_bukan_telepon() -> None:
+    # QA 15 Des #9: rentang "mulai - selesai" dulu masuk utuh ke `tahun`
+    # (aturan ATS format-tanggal −4), dan tanpa telepon, rentang itu
+    # terbaca sebagai nomor telepon.
+    profil = ProfilCv(
+        nama="Rani Pratiwi",
+        ringkasan="Lulusan statistika yang suka membersihkan data berantakan.",
+        kontak=Kontak(email="rani@contoh.id"),
+        pendidikan=[
+            Pendidikan(
+                gelar="S1", institusi="Universitas Padjadjaran", mulai="2021-08", selesai="2025-07"
+            )
+        ],
+    )
+    sumber = susun_dari_profil(profil)
+    cv = StructuredCV.model_validate(susun_cv_demo(sumber))
+    bersih, temuan = validasi_keterlacakan(sumber, cv)
+
+    assert temuan == []
+    assert [d.tahun for d in bersih.pendidikan] == ["2025-07"]
+    assert bersih.kontak.telepon is None
+
+
 def test_deterministik() -> None:
     sumber = susun_dari_profil(_profil())
     assert susun_cv_demo(sumber) == susun_cv_demo(sumber)

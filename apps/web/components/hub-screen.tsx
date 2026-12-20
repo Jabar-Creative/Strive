@@ -115,6 +115,7 @@ export function HubScreen() {
 
   const st = statusStreak({
     currentStreak: hub.streak.current_streak,
+    longestStreak: hub.streak.longest_streak,
     atRiskToday: hub.streak.at_risk_today,
     freezeUsedToday: hub.streak.freeze_used_today,
   });
@@ -131,12 +132,15 @@ export function HubScreen() {
   return (
     <div className={WADAH} data-testid="hub">
       <KepalaHalaman judul="Beranda" aksi={<CoinPill amount={hub.balance} />} />
-      <StreakWarningBanner />
+      {/* Peringatan "hampir putus" hanya benar selama streak MEMANG berisiko.
+          Notifikasinya tetap belum dibaca setelah lesson selesai, jadi tanpa
+          syarat ini banner bertahan di Hub yang sudah aktif (temuan 20 Des). */}
+      {st.status === 'at_risk' ? <StreakWarningBanner /> : null}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-5">
           <section
-            className="rounded-card bg-brand p-6 text-paper"
+            className="rounded-card bg-panel p-6 text-on-panel"
             data-testid="kartu-streak"
             aria-labelledby="judul-streak"
           >
@@ -144,7 +148,9 @@ export function HubScreen() {
               <div className="flex items-center gap-4">
                 <span
                   className={`grid size-14 shrink-0 place-items-center rounded-full ${
-                    st.status === 'active' ? 'bg-flame-500 text-brand' : 'bg-paper/10 text-paper'
+                    st.status === 'active'
+                      ? 'bg-flame-500 text-on-lime'
+                      : 'bg-on-panel/10 text-on-panel'
                   }`}
                 >
                   <Ikon nama="api" isi={st.status === 'active'} className="size-7" />
@@ -160,32 +166,38 @@ export function HubScreen() {
                   <p className="mt-1 font-medium text-lime-300">{st.kop}</p>
                 </div>
               </div>
-              <StreakChip
-                status={st.status}
-                className="hidden border-paper/20 bg-paper/10 text-paper sm:inline-flex"
-              />
+              {st.pertama ? null : (
+                <StreakChip
+                  status={st.status}
+                  className="hidden border-on-panel/20 bg-on-panel/10 text-on-panel sm:inline-flex"
+                />
+              )}
             </div>
-            {st.status === 'broken' ? (
-              <p className="mt-4 text-sm text-paper/80">
+            {st.pertama ? (
+              <p className="mt-4 text-sm text-on-panel/80" data-testid="streak-pertama">
+                Selesaikan satu kartu hari ini, dan hitungan streak-mu mulai dari 1.
+              </p>
+            ) : st.status === 'broken' ? (
+              <p className="mt-4 text-sm text-on-panel/80">
                 Satu kartu hari ini menyalakannya kembali. Rekor terpanjangmu{' '}
                 {hub.streak.longest_streak} hari tetap tersimpan.
               </p>
             ) : st.status === 'frozen' ? (
-              <p className="mt-4 text-sm text-paper/80">
+              <p className="mt-4 text-sm text-on-panel/80">
                 Hari ini aman berkat pembeku streak. Hitungan lanjut besok.
               </p>
             ) : hub.streak.at_risk_today && sisaJam >= 0 ? (
-              <p className="mt-4 text-sm text-paper/80" data-testid="sisa-jam">
+              <p className="mt-4 text-sm text-on-panel/80" data-testid="sisa-jam">
                 Sisa {Math.floor(sisaJam)} jam {menit % 60 > 0 ? `${menit % 60} menit ` : ''}hari
                 ini untuk menjaga streak-mu.
               </p>
             ) : (
-              <p className="mt-4 text-sm text-paper/80">
+              <p className="mt-4 text-sm text-on-panel/80">
                 Kartu hari ini sudah selesai. Sampai besok.
               </p>
             )}
-            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-paper/70">
-              <span>Rekor {hub.streak.longest_streak} hari</span>
+            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-on-panel/70">
+              {st.pertama ? null : <span>Rekor {hub.streak.longest_streak} hari</span>}
               {hub.streak.freeze_credits > 0 ? (
                 <span>{hub.streak.freeze_credits} pembeku streak tersisa</span>
               ) : null}
@@ -209,7 +221,7 @@ export function HubScreen() {
                           <span className="block font-semibold text-ink-900">{c.lesson_title}</span>
                           <span className="block text-sm text-ink-500">{c.track_title}</span>
                         </span>
-                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-lime-300">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-on-brand">
                           <Ikon nama="panah" />
                         </span>
                       </Link>

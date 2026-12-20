@@ -335,19 +335,19 @@ function HasilAttempt({
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pb-8 pt-5 lg:pt-10">
-      <header className="rounded-card bg-brand p-6 text-center text-paper">
-        <h1 className="text-lg font-semibold text-paper/80">Hasil {lesson.title}</h1>
+      <header className="rounded-card bg-panel p-6 text-center text-on-panel">
+        <h1 className="text-lg font-semibold text-on-panel/80">Hasil {lesson.title}</h1>
         <p className="mt-2 font-num text-6xl font-extrabold tracking-tight" data-testid="skor">
           {hasil.score}
-          <span className="text-2xl font-bold text-paper/60">/100</span>
+          <span className="text-2xl font-bold text-on-panel/60">/100</span>
         </p>
-        <p className="mt-1 text-sm text-paper/80">
+        <p className="mt-1 text-sm text-on-panel/80">
           {hasil.feedback.filter((f) => f.correct).length} dari {hasil.feedback.length} jawaban
           benar
         </p>
         {hasil.rewarded ? (
           <motion.p
-            className="mt-4 inline-flex rounded-full bg-lime-300 px-4 py-1.5 font-num text-sm font-bold text-brand"
+            className="mt-4 inline-flex rounded-full bg-lime-300 px-4 py-1.5 font-num text-sm font-bold text-on-lime"
             initial={reduksi ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduksi ? 0 : T_CEL }}
@@ -355,7 +355,7 @@ function HasilAttempt({
             +{hasil.coins} koin · +{hasil.points} poin
           </motion.p>
         ) : (
-          <p className="mt-4 text-sm text-paper/80">
+          <p className="mt-4 text-sm text-on-panel/80">
             Latihan ulang. Lesson ini sudah memberi koin hari ini, jadi tidak ada koin baru.
           </p>
         )}
@@ -370,7 +370,9 @@ function HasilAttempt({
           >
             <span
               className={`grid size-7 shrink-0 place-items-center rounded-full ${
-                f.correct ? 'bg-mint-500 text-white' : 'bg-rose-500 text-white'
+                f.correct
+                  ? 'bg-success text-success-foreground'
+                  : 'bg-destructive text-destructive-foreground'
               }`}
             >
               <Ikon nama={f.correct ? 'centang' : 'silang'} className="size-4" />
@@ -395,7 +397,7 @@ function HasilAttempt({
         <button
           type="button"
           onClick={onUlang}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Ulangi latihan
         </button>
@@ -437,7 +439,7 @@ function TombolSekunder({ onClick, children }: { onClick: () => void; children: 
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
     >
       {children}
     </button>

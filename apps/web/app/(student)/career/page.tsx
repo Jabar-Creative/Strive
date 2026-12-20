@@ -50,7 +50,7 @@ export default function Page() {
           role="tab"
           aria-selected={tab === 'cv'}
           className={`min-h-11 rounded-full px-5 text-sm font-semibold ${
-            tab === 'cv' ? 'bg-brand text-lime-300' : 'text-ink-500 hover:text-ink-900'
+            tab === 'cv' ? 'bg-brand text-on-brand' : 'text-ink-500 hover:text-ink-900'
           }`}
           onClick={() => setTab('cv')}
           data-testid="tab-cv"
@@ -62,7 +62,7 @@ export default function Page() {
           role="tab"
           aria-selected={tab === 'lab'}
           className={`min-h-11 rounded-full px-5 text-sm font-semibold ${
-            tab === 'lab' ? 'bg-brand text-lime-300' : 'text-ink-500 hover:text-ink-900'
+            tab === 'lab' ? 'bg-brand text-on-brand' : 'text-ink-500 hover:text-ink-900'
           }`}
           onClick={() => setTab('lab')}
           data-testid="tab-lab"

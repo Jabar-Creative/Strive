@@ -16,7 +16,7 @@
  *     kenyamanan, bukan keamanan: server memvalidasi ulang semuanya.
  */
 
-import type { AtsFinding, CvJobResponse } from '@strive/contracts';
+import type { AtsFinding, CvJobResponse, CvProfile } from '@strive/contracts';
 
 export type CvFase = 'memuat' | 'siap' | 'gagal';
 
@@ -34,12 +34,53 @@ export interface BerkasCv {
   base64: string;
 }
 
-/** Form profil sumber `profile` — keterampilan mentah dipisah koma. */
+/**
+ * Form profil sumber `profile` — keterampilan mentah dipisah koma.
+ *
+ * Kontak, satu pengalaman, dan satu pendidikan ikut di form (QA 15 Des #9):
+ * tanpa ketiganya aturan ATS `email` (−20), `tanpa-pengalaman` (−25), dan
+ * `tanpa-pendidikan` (−8) SELALU menyala, jadi skor sumber profil terkunci
+ * di sekitar 42 apa pun isinya. Tanggal memakai `<input type="month">`, yang
+ * menghasilkan `YYYY-MM` — persis format yang diminta aturan `format-tanggal`.
+ */
 export interface ProfilFormCv {
   nama: string;
   headline: string;
   ringkasan: string;
   keterampilan: string;
+  email: string;
+  telepon: string;
+  posisi: string;
+  perusahaan: string;
+  mulaiKerja: string;
+  selesaiKerja: string;
+  deskripsiKerja: string;
+  gelar: string;
+  jurusan: string;
+  institusi: string;
+  mulaiStudi: string;
+  selesaiStudi: string;
+}
+
+export function profilKosong(): ProfilFormCv {
+  return {
+    nama: '',
+    headline: '',
+    ringkasan: '',
+    keterampilan: '',
+    email: '',
+    telepon: '',
+    posisi: '',
+    perusahaan: '',
+    mulaiKerja: '',
+    selesaiKerja: '',
+    deskripsiKerja: '',
+    gelar: '',
+    jurusan: '',
+    institusi: '',
+    mulaiStudi: '',
+    selesaiStudi: '',
+  };
 }
 
 export interface CvState {
@@ -67,7 +108,7 @@ export function mulaiCv(): CvState {
     sumber: 'upload',
     targetRole: '',
     berkas: null,
-    profil: { nama: '', headline: '', ringkasan: '', keterampilan: '' },
+    profil: profilKosong(),
     biaya: null,
     jobId: null,
     faseJob: 'idle',
@@ -78,15 +119,94 @@ export function mulaiCv(): CvState {
   };
 }
 
-export function cvSiap(state: CvState, biaya: number | null, namaProfil?: string): CvState {
-  // Nama profil hanya dipakai SEKALI saat pertama siap (prefill); pengguna
-  // boleh menimpanya dan hasil ketiknya tidak pernah ditimpa ulang.
+export function cvSiap(
+  state: CvState,
+  biaya: number | null,
+  namaProfil?: string,
+  emailAkun?: string,
+): CvState {
+  // Nama dan email akun hanya dipakai SEKALI saat pertama siap (prefill);
+  // pengguna boleh menimpanya dan hasil ketiknya tidak pernah ditimpa ulang.
+  const p = state.profil;
   return {
     ...state,
     fase: 'siap',
     biaya,
-    profil:
-      state.profil.nama === '' && namaProfil ? { ...state.profil, nama: namaProfil } : state.profil,
+    profil: {
+      ...p,
+      nama: p.nama === '' && namaProfil ? namaProfil : p.nama,
+      email: p.email === '' && emailAkun ? emailAkun : p.email,
+    },
+  };
+}
+
+/**
+ * Form → `profile` untuk `POST /career/cv`. Field kosong DIBUANG (bukan
+ * dikirim `''`): API menolak string kosong untuk field wajib entri. Entri
+ * pengalaman/pendidikan hanya dikirim kalau field wajibnya lengkap —
+ * setengah terisi lebih baik tidak dikirim daripada ditolak seluruhnya.
+ */
+export function profilKeBody(f: ProfilFormCv): CvProfile {
+  const t = (v: string): string | undefined => (v.trim() === '' ? undefined : v.trim());
+  const kontak = { email: t(f.email), telepon: t(f.telepon) };
+  const posisi = t(f.posisi);
+  const perusahaan = t(f.perusahaan);
+  const mulaiKerja = t(f.mulaiKerja);
+  const gelar = t(f.gelar);
+  const institusi = t(f.institusi);
+  const mulaiStudi = t(f.mulaiStudi);
+  // Baris deskripsi = satu poin capaian. Disatukan dengan "; " karena sumber
+  // profil disusun jadi SATU baris per pengalaman di layanan AI, dan aturan
+  // ATS memecah poin pada `.`/`;`.
+  const deskripsi = t(
+    f.deskripsiKerja
+      .split('\n')
+      .map((b) => b.trim().replace(/^[•\-*]\s*/, ''))
+      .filter((b) => b !== '')
+      .join('; '),
+  );
+  return {
+    nama: f.nama.trim(),
+    ...(t(f.headline) ? { headline: t(f.headline) } : {}),
+    ...(t(f.ringkasan) ? { ringkasan: t(f.ringkasan) } : {}),
+    ...(kontak.email || kontak.telepon
+      ? {
+          kontak: {
+            ...(kontak.email ? { email: kontak.email } : {}),
+            ...(kontak.telepon ? { telepon: kontak.telepon } : {}),
+          },
+        }
+      : {}),
+    ...(posisi && perusahaan && mulaiKerja
+      ? {
+          pengalaman: [
+            {
+              posisi,
+              perusahaan,
+              mulai: mulaiKerja,
+              ...(t(f.selesaiKerja) ? { selesai: t(f.selesaiKerja) } : {}),
+              ...(deskripsi ? { deskripsi } : {}),
+            },
+          ],
+        }
+      : {}),
+    ...(gelar && institusi && mulaiStudi
+      ? {
+          pendidikan: [
+            {
+              gelar,
+              institusi,
+              mulai: mulaiStudi,
+              ...(t(f.selesaiStudi) ? { selesai: t(f.selesaiStudi) } : {}),
+              ...(t(f.jurusan) ? { jurusan: t(f.jurusan) } : {}),
+            },
+          ],
+        }
+      : {}),
+    keterampilan: f.keterampilan
+      .split(',')
+      .map((k) => k.trim())
+      .filter((k) => k !== ''),
   };
 }
 

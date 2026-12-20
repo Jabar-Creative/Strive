@@ -75,6 +75,27 @@ const PATHS = {
   ),
   keluar: <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10" />,
   unggah: <path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />,
+  matahari: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+    </>
+  ),
+  bulan: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />,
+  layar: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </>
+  ),
+  validasi: (
+    <>
+      <path d="M9 4h6v3H9z" />
+      <path d="M7 5.5H5.5V21h13V5.5H17" />
+      <path d="m9 14 2 2 4-4.5" />
+    </>
+  ),
+  grafik: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   gembok: (
     <>
       <rect x="5" y="10" width="14" height="11" rx="2" />

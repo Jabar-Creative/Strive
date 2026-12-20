@@ -35,6 +35,10 @@ const SWATCH_BG_CLASS: Record<ColorTokenName, string> = {
   surface: 'bg-surface',
   line: 'bg-line',
   'line-strong': 'bg-line-strong',
+  'on-brand': 'bg-on-brand',
+  'on-lime': 'bg-on-lime',
+  panel: 'bg-panel',
+  'on-panel': 'bg-on-panel',
 };
 
 const COLOR_TOKEN_NAMES = Object.keys(colorTokens) as ColorTokenName[];
