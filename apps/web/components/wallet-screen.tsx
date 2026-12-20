@@ -280,20 +280,20 @@ export function WalletScreen() {
 /** Kartu saldo: komposisi token sendiri yang menaungi CoinPill (variant balance). */
 function SaldoKartu({ saldo }: { saldo: number }) {
   return (
-    <section className="rounded-card bg-brand p-6 text-paper" aria-labelledby="judul-saldo">
-      <h2 id="judul-saldo" className="text-sm font-semibold text-paper/75">
+    <section className="rounded-card bg-panel p-6 text-on-panel" aria-labelledby="judul-saldo">
+      <h2 id="judul-saldo" className="text-sm font-semibold text-on-panel/75">
         Saldo kamu
       </h2>
       <p className="mt-2 flex items-center gap-3" data-testid="dompet-saldo">
-        <span className="grid size-11 place-items-center rounded-full bg-coin-500 text-brand">
+        <span className="grid size-11 place-items-center rounded-full bg-coin-500 text-on-lime">
           <Ikon nama="koin" className="size-6" />
         </span>
         <span className="font-num text-5xl font-extrabold tracking-tight">
           {new Intl.NumberFormat('id-ID').format(saldo)}
         </span>
-        <span className="text-lg font-semibold text-paper/75">koin</span>
+        <span className="text-lg font-semibold text-on-panel/75">koin</span>
       </p>
-      <p className="mt-3 text-sm text-paper/75">
+      <p className="mt-3 text-sm text-on-panel/75">
         Dipakai untuk cek kemiripan, CV, Mastery, dan Store.
       </p>
     </section>
@@ -397,7 +397,7 @@ function PesanKosong({
 function TombolUtama({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
     <button
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
       onClick={onClick}
       type="button"
     >

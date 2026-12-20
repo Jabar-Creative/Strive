@@ -1,5 +1,6 @@
 import { NotificationBell } from '@/components/notification-bell';
 import { NotificationProvider } from '@/components/notification-provider';
+import { SaklarTema } from '@/components/saklar-tema';
 import { StudentShell } from '@/components/student-shell';
 import { TombolKeluar } from '@/components/tombol-keluar';
 
@@ -17,6 +18,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
       <StudentShell
         aksi={
           <>
+            <SaklarTema />
             <NotificationBell />
             <TombolKeluar />
           </>

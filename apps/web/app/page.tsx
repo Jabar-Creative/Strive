@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { Ikon, type NamaIkon } from '@/components/ikon';
 import { TOMBOL_UTAMA } from '@/components/kepala-halaman';
+import { SaklarTema } from '@/components/saklar-tema';
 
 export const metadata: Metadata = {
   title: { absolute: 'Strive Academy: belajar lima menit sehari untuk kuliah dan karier' },
@@ -58,6 +59,7 @@ export default async function LandingPage() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <SaklarTema />
           {sudahMasuk ? (
             <Link href="/hub" className={TOMBOL_UTAMA}>
               Buka Beranda
@@ -81,7 +83,7 @@ export default async function LandingPage() {
       <main id="konten">
         {/* Hero */}
         <section className="px-4 lg:px-8">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[32px] bg-lime-300 px-6 pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:px-14 lg:pt-14">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 terang overflow-hidden rounded-[32px] bg-lime-300 px-6 text-ink-900 pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:px-14 lg:pt-14">
             <div className="pb-2 lg:pb-14">
               <h1 className="text-[40px] font-extrabold leading-[1.02] tracking-tight sm:text-[56px] lg:text-[64px]">
                 Belajar lima menit sehari. Skripsi dan kariermu ikut maju.
@@ -120,7 +122,7 @@ export default async function LandingPage() {
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {LANGKAH.map((l, i) => (
               <li key={l.judul} className="rounded-card bg-surface p-6 ring-1 ring-line">
-                <span className="grid size-10 place-items-center rounded-full bg-brand font-num font-bold text-lime-300">
+                <span className="grid size-10 place-items-center rounded-full bg-brand font-num font-bold text-on-brand">
                   {i + 1}
                 </span>
                 <h3 className="mt-5 text-xl font-bold">{l.judul}</h3>
@@ -131,7 +133,7 @@ export default async function LandingPage() {
         </section>
 
         {/* Fitur */}
-        <section id="fitur" className="scroll-mt-8 bg-brand py-20 text-paper">
+        <section id="fitur" className="scroll-mt-8 bg-panel py-20 text-on-panel">
           <div className="mx-auto max-w-6xl px-4 lg:px-8">
             <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight lg:text-4xl">
               Satu saldo untuk urusan kuliah dan karier.
@@ -139,12 +141,12 @@ export default async function LandingPage() {
             <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
               {FITUR.map((f) => (
                 <li key={f.judul} className="flex gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-lime-300 text-brand">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-lime-300 text-on-lime">
                     <Ikon nama={f.ikon} className="size-6" />
                   </span>
                   <div>
                     <h3 className="text-xl font-bold">{f.judul}</h3>
-                    <p className="mt-1 text-paper/75">{f.teks}</p>
+                    <p className="mt-1 text-on-panel/75">{f.teks}</p>
                     <p className="mt-2 font-num text-sm font-semibold text-lime-300">{f.biaya}</p>
                   </div>
                 </li>
@@ -165,16 +167,16 @@ export default async function LandingPage() {
               <li
                 key={p.nama}
                 className={`flex flex-col rounded-card p-6 ${
-                  p.sorot ? 'bg-brand text-paper' : 'bg-surface ring-1 ring-line'
+                  p.sorot ? 'bg-panel text-on-panel' : 'bg-surface ring-1 ring-line'
                 }`}
               >
                 <h3 className="text-lg font-bold">{p.nama}</h3>
                 <p className="mt-4 font-num text-4xl font-extrabold tracking-tight">{p.harga}</p>
-                <p className={`mt-1 ${p.sorot ? 'text-paper/75' : 'text-ink-500'}`}>
+                <p className={`mt-1 ${p.sorot ? 'text-on-panel/75' : 'text-ink-500'}`}>
                   <span className="font-num">{p.koin}</span> koin · {p.perKoin}
                 </p>
                 {p.sorot ? (
-                  <p className="mt-4 inline-flex self-start rounded-full bg-lime-300 px-3 py-1 text-sm font-semibold text-brand">
+                  <p className="mt-4 inline-flex self-start rounded-full bg-lime-300 px-3 py-1 text-sm font-semibold text-on-lime">
                     Paling hemat per koin
                   </p>
                 ) : null}
@@ -204,7 +206,7 @@ export default async function LandingPage() {
 
         {/* Penutup */}
         <section className="px-4 pb-16 lg:px-8">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-[32px] bg-lime-300 p-8 md:flex-row md:items-center lg:p-12">
+          <div className="mx-auto flex max-w-6xl flex-col items-start terang justify-between gap-6 rounded-[32px] bg-lime-300 p-8 text-ink-900 md:flex-row md:items-center lg:p-12">
             <h2 className="max-w-xl text-3xl font-extrabold tracking-tight lg:text-4xl">
               Mulai dari satu kartu hari ini.
             </h2>
@@ -308,7 +310,7 @@ function ContohBeranda() {
       </figcaption>
       <div
         aria-hidden="true"
-        className="rounded-t-[40px] bg-brand px-2.5 pt-2.5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]"
+        className="rounded-t-[40px] bg-panel px-2.5 pt-2.5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]"
       >
         <div className="flex flex-col gap-3 rounded-t-[32px] bg-paper px-4 pb-6 pt-8">
           <div className="flex items-center justify-between">
@@ -318,9 +320,9 @@ function ContohBeranda() {
               <span className="font-num">1.240</span>
             </span>
           </div>
-          <div className="rounded-3xl bg-brand p-4 text-paper">
+          <div className="rounded-3xl bg-panel p-4 text-on-panel">
             <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-full bg-flame-500 text-brand">
+              <span className="grid size-11 place-items-center rounded-full bg-flame-500 text-on-lime">
                 <Ikon nama="api" isi className="size-6" />
               </span>
               <div>
@@ -347,7 +349,7 @@ function ContohBeranda() {
                 <p className="text-sm font-semibold">Mengutip tanpa plagiat</p>
                 <p className="text-xs text-ink-500">Dasar Menulis Akademik</p>
               </div>
-              <span className="grid size-8 place-items-center rounded-full bg-brand text-lime-300">
+              <span className="grid size-8 place-items-center rounded-full bg-brand text-on-brand">
                 <Ikon nama="panah" className="size-4" />
               </span>
             </div>

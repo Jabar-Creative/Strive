@@ -233,7 +233,7 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
         {state.paket.map((p) => (
           <label
             key={p.id}
-            className="flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 text-[15px] ring-1 ring-inset ring-line-strong transition-colors hover:bg-paper has-[:checked]:bg-lime-300 has-[:checked]:ring-2 has-[:checked]:ring-ink-900 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary"
+            className="flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 text-[15px] ring-1 ring-inset ring-line-strong transition-colors hover:bg-paper has-[:checked]:bg-lime-300 has-[:checked]:text-on-lime has-[:checked]:ring-2 has-[:checked]:ring-on-lime has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary"
           >
             <span className="flex items-center gap-2">
               <input
@@ -260,7 +260,7 @@ export function TopupSection({ onKoinMasuk }: { onKoinMasuk?: () => void }) {
       ) : null}
       <button
         type="button"
-        className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
+        className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
         disabled={!state.terpilih}
         onClick={bayar}
         data-testid="tombol-bayar"

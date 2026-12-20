@@ -113,6 +113,12 @@ const config: Config = {
         paper: tok('--color-paper'),
         surface: tok('--color-surface'),
         line: { DEFAULT: tok('--color-line'), strong: tok('--color-line-strong') },
+        // Pasangan teks/panel yang aman di kedua mode — audit mode gelap
+        // 20 Des 2026, alasan lengkap di blok `.dark` app/globals.css.
+        'on-brand': tok('--color-on-brand'),
+        'on-lime': tok('--color-on-lime'),
+        panel: tok('--color-panel'),
+        'on-panel': tok('--color-on-panel'),
       },
       borderRadius: {
         lg: 'var(--radius)',

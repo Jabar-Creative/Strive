@@ -178,13 +178,13 @@ export function SquadScreen() {
               key={anggota.user_id}
               className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 ${
                 anggota.rank === squad.me.rank && anggota.weekly_points === squad.me.weekly_points
-                  ? 'bg-lime-300 font-semibold'
+                  ? 'bg-lime-300 font-semibold text-on-lime'
                   : ''
               }`}
               data-testid="baris-papan"
             >
               <span className="w-6 text-center font-num text-sm font-semibold">{anggota.rank}</span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper text-sm font-semibold ring-1 ring-line">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper text-sm font-semibold text-ink-900 ring-1 ring-line">
                 {anggota.display_name.slice(0, 1).toUpperCase()}
               </span>
               <span className="flex-1 truncate text-sm">{anggota.display_name}</span>
@@ -202,7 +202,7 @@ function galatJaringan() {
 }
 
 const KELAS_TOMBOL =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500';
 
 function Pesan({
   judul,

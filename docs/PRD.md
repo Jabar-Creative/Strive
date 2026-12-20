@@ -2065,6 +2065,12 @@ Setiap warna aksen dipatok ke **satu makna** dan tidak boleh dipinjam. Ini atura
 | `surface` | `#FFFFFF` | `#1B1D1A` | Latar kartu |
 | `line` | `#E2E4DC` | `#2C2F2A` | Garis pemisah |
 | `line-strong` | `#8A8F84` | `#6B7066` | Garis kontrol (input), 3:1 |
+| `on-brand` | `#D7FF3A` | `#111311` | Teks/ikon di atas tombol `brand` (brand berbalik jadi lime di mode gelap) |
+| `on-lime` | `#111311` | `#111311` | Teks/ikon di atas `lime-300`. Selalu gelap |
+| `panel` | `#111311` | `#262922` | Panel sorotan gelap (kartu streak, saldo, angka utama konsol) |
+| `on-panel` | `#F3F4EF` | `#F1F2EC` | Teks di atas `panel` |
+
+> **Mode gelap terpasang sungguhan sejak 20 Des 2026.** Sebelumnya token gelap hanya hidup di `/_specimen`. Kelas `.dark` dipasang di `<html>` oleh skrip sebelum halaman dilukis (`apps/web/lib/tema.ts`); bawaannya ikut sistem, bisa dipatok lewat saklar di bilah atas. Empat token `on-*`/`panel` di atas ditambahkan karena `brand` dan `ink-900` berbalik nilai sementara `lime-300` tidak: `bg-brand text-lime-300` dan `bg-lime-300 text-ink-900` jadi tidak terbaca. Blok yang harus tetap terang di mode gelap (blok lime halaman depan) memakai kelas `.terang`.
 
 > **Mode gelap bukan inversi.** Setiap token punya nilai gelap yang ditulis terpisah. Uji kontras setiap aksen di kedua latar sebelum token dikunci. Kontras teks utama minimal **4,5:1**.
 

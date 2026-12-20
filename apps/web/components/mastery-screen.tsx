@@ -224,7 +224,7 @@ export function MasteryScreen() {
             aria-selected={tab === t}
             onClick={() => setTab(t)}
             className={`min-h-11 rounded-full px-5 text-sm font-semibold ${
-              tab === t ? 'bg-brand text-lime-300' : 'text-ink-500 hover:text-ink-900'
+              tab === t ? 'bg-brand text-on-brand' : 'text-ink-500 hover:text-ink-900'
             }`}
             data-testid={`tab-${t}`}
           >
@@ -265,7 +265,7 @@ export function MasteryScreen() {
                 type="button"
                 disabled={sibuk}
                 onClick={() => void mulaiWawancara()}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
                 data-testid="mulai-wawancara"
               >
                 Mulai sesi
@@ -308,7 +308,7 @@ export function MasteryScreen() {
                     type="button"
                     disabled={sibuk}
                     onClick={kirimJawaban}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
                     data-testid="kirim-jawaban"
                   >
                     {sesiWawancara.status === 'failed' ? 'Kirim ulang' : 'Kirim untuk feedback'}
@@ -377,7 +377,7 @@ export function MasteryScreen() {
                 type="button"
                 disabled={sibuk}
                 onClick={kirimStatement}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-lime-300 transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-on-brand transition-colors hover:bg-brand/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-500"
                 data-testid="kirim-statement"
               >
                 Minta review

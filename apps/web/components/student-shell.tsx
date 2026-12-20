@@ -73,7 +73,7 @@ export function StudentShell({ aksi, children }: { aksi?: ReactNode; children: R
                     }`}
                   >
                     <span
-                      className={`grid size-8 place-items-center rounded-full ${aktif ? 'bg-lime-300 text-ink-900' : ''}`}
+                      className={`grid size-8 place-items-center rounded-full ${aktif ? 'bg-lime-300 text-on-lime' : ''}`}
                     >
                       <Ikon nama={t.ikon} />
                     </span>
@@ -125,7 +125,7 @@ export function StudentShell({ aksi, children }: { aksi?: ReactNode; children: R
                   }`}
                 >
                   <span
-                    className={`grid h-7 w-12 place-items-center rounded-full ${aktif ? 'bg-lime-300' : ''}`}
+                    className={`grid h-7 w-12 place-items-center rounded-full ${aktif ? 'bg-lime-300 text-on-lime' : ''}`}
                   >
                     <Ikon nama={t.ikon} />
                   </span>
