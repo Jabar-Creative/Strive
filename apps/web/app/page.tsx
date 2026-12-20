@@ -55,6 +55,11 @@ export default async function LandingPage() {
                 Harga
               </a>
             </li>
+            <li>
+              <Link className="hover:text-ink-900" href="/docs">
+                Panduan
+              </Link>
+            </li>
           </ul>
         </nav>
         <div className="flex items-center gap-2">
@@ -218,6 +223,9 @@ export default async function LandingPage() {
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pb-10 text-sm text-ink-500 lg:px-8">
         <p>Strive Academy · untuk mahasiswa Indonesia</p>
         <div className="flex gap-4">
+          <Link href="/docs" className="inline-flex min-h-11 items-center hover:text-ink-900">
+            Panduan
+          </Link>
           <Link href="/login" className="inline-flex min-h-11 items-center hover:text-ink-900">
             Masuk
           </Link>
